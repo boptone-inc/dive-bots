@@ -26,7 +26,7 @@ function corsHeaders(req, env) {
 function respond(req, env, data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...corsHeaders(req, env) } });
 }
-const clean = (s, max) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+const clean = (s, max) => String(s == null ? "" : s).replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 
 function blocked(env, text) {
   const list = String(env.BLOCKLIST || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);

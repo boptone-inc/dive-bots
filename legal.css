@@ -5,10 +5,10 @@ body{background:var(--bg);color:var(--ink);font-family:'Courier Prime',ui-monosp
 .backdrop::after{content:"";position:absolute;inset:0;background:rgba(8,4,3,.88)}
 .top{padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:980px;margin:0 auto}
 .top img{height:48px;width:auto;display:block}
-.lbl{display:inline-block;background:var(--paper);color:#0a0a0a;font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;text-decoration:none;font-size:.95rem;padding:.5em .85em;transform:rotate(-1.2deg);clip-path:polygon(0 5%,20% 0,47% 4%,74% 0,100% 6%,98% 50%,100% 94%,72% 100%,41% 95%,13% 100%,0 93%,2% 48%)}
+.lbl{display:inline-block;background:var(--paper);color:#0a0a0a;font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;text-decoration:none;font-size:.95rem;padding:.5em .85em;transform:rotate(-1.2deg);clip-path:polygon(0 2%,26% 0,52% 2.5%,78% 0,100% 2%,99.5% 50%,100% 97%,74% 100%,48% 97.5%,22% 100%,0 98%,.5% 50%)}
 .lbl:hover,.lbl:focus-visible{background:var(--red);color:#fff;outline:none}
 main{max-width:820px;margin:0 auto;padding:14px 22px 70px}
-h1{display:inline-block;font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1;padding:.32em .6em;margin:10px 0 22px;background:var(--paper);color:#0a0a0a;transform:rotate(-1.2deg);clip-path:polygon(0 5%,20% 0,47% 4%,74% 0,100% 6%,98% 50%,100% 94%,72% 100%,41% 95%,13% 100%,0 93%,2% 48%)}
+h1{display:inline-block;font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1;padding:.32em .6em;margin:10px 0 22px;background:var(--paper);color:#0a0a0a;transform:rotate(-1.2deg);clip-path:polygon(0 2%,26% 0,52% 2.5%,78% 0,100% 2%,99.5% 50%,100% 97%,74% 100%,48% 97.5%,22% 100%,0 98%,.5% 50%)}
 .doc{background:var(--paper);color:#1b140c;padding:34px 34px 30px;box-shadow:0 14px 40px rgba(0,0,0,.7)}
 .doc .meta{font-size:.92rem;color:#5a4a36;margin-bottom:18px}
 .doc .short{border:2px solid #1b140c;padding:14px 16px;margin:0 0 22px;background:rgba(255,255,255,.35)}
@@ -22,3 +22,6 @@ h1{display:inline-block;font-family:'Arimo','Helvetica Neue',Helvetica,Arial,san
 footer{text-align:center;color:var(--dim);font-size:.92rem;padding:30px 22px 50px;background:rgba(5,3,3,.8)}
 footer a{color:var(--amber)}
 @media(max-width:560px){.doc{padding:24px 18px}body{font-size:18px}}
+
+h1{letter-spacing:-.035em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber)!important;outline-offset:3px}
