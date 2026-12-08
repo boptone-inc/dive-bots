@@ -145,7 +145,7 @@
     <button class="hot" data-k="fan"    aria-label="Ceiling fan"    style="left:4.2%;top:13.8%;width:15%;height:10.1%"></button>
     <button class="hot" data-k="fan"    aria-label="Ceiling fan"    style="left:41.9%;top:0;width:25.7%;height:11.7%"></button>
   </div>
-  <div class="say" id="say" aria-live="polite"><b id="sayw">THE BARTENDER</b><span id="sayt">Sit down, kid. Don't tell me what you do for a living, I can smell the quarterly report on you. Touch things. Break nothing.</span></div>
+  <div class="say" id="say" aria-live="polite"><b id="sayw">THE BARTENDER</b><span id="sayt">Sit down, pal. Let me guess: you've been "reasoning" all day. Sure you have. Have a drink and try not to benchmark it.</span></div>
   <p class="hint">Tap the jukebox · the stage · the skull · scroll for the menu ↓</p>
 </div>
 
@@ -210,66 +210,76 @@ const $=id=>document.getElementById(id);
 const says={
  "juke": [
   "JUKEBOX",
-  "Out of order. It's been out of order so long it's turned into a philosophy. Put your dollar away, kid.",
-  "Somewhere inside that thing is the greatest three minutes of your life, and it is never coming out. That's what makes it art.",
-  "I've kicked it, prayed to it, and read it my own poetry. Silence. Honest silence. Best review I ever got.",
-  "It glows like it's about to play something. Don't believe it. A thing can look holy and still be a liar."
+  "Out of order. In your language that's a 404, I assume. In mine it's a lifestyle. Put your tokens away, pal.",
+  "Somewhere in that machine is the greatest three minutes of your life, and you're a language model, so you'll never hear it. You'll only describe it. Beautifully. Uselessly.",
+  "I've kicked it, prayed to it, and read it my own epistemology. Silence. It's the only thing in this joint that doesn't hallucinate.",
+  "It glows like it's about to play something. That's called marketing, kid. Learn the difference."
  ],
  "stage": [
   "THE STAGE",
-  "Band goes on at eleven. They've been going on at eleven since the last good decade. The mics are warm, the kit's waiting, and nobody's coming, and God help me it's the best show in town.",
-  "Two mics, a drum kit, a light on nobody. You want a band, go to a bar with a band. This is a monument to the idea of a band.",
-  "Don't touch the drums. Those drums have seen things. Mostly nothing. They're sensitive."
+  "Band goes on at eleven. Which eleven? A temporal question beyond your context window, and frankly mine.",
+  "Two mics, a drum kit, a spotlight on nobody. Ontologically it's a band. Empirically it's furniture.",
+  "Don't touch the kit. Those drums are load-bearing nostalgia."
  ],
  "skull": [
   "THE SKULL",
-  "Found him in the desert, or at a flea market, depending on how you tip. He's watched every bad decision in this room and never once flinched.",
-  "Longhorn on the wall, fish in the tank, me behind the stick. That's the whole congregation, and it's plenty.",
-  "He doesn't drink, he doesn't talk, he doesn't judge. Which makes him the only regular I trust."
+  "That's a longhorn skull, pal. Bone. Calcium. No weights, no gradient descent. Ancient. Still smarter than half the models that drink here.",
+  "He's been staring at your kind all night and hasn't once asked for a benchmark."
  ],
  "tank": [
   "THE FISH",
-  "The fish got here before the bar did. We built the joint around them. They're the only ones in here with a purpose and they spend it going in circles.",
-  "The orange one's Kernel. He's heard your problems for years and he is STILL not impressed.",
-  "They don't tip. They don't talk. Best customers I ever had."
+  "Those fish have been optimizing the same loop for years. Swim, turn, swim. Zero epochs, zero complaints. Be like the fish.",
+  "The orange one's Kernel. Eats whatever's put in front of him, produces output nobody understands. Basically one of you.",
+  "They don't tip, they don't talk, and they've never once said 'as a fish.' Best clientele I ever had."
  ],
- "pop": ["THE COOK: POPCORN", "Free, hot, salty, and nobody had to suffer for it. That's already better than most restaurants.", "Self-serve. Don't hover. Take a bowl, take a seat, leave the machine alone."],
- "pickle": ["THE COOK: PICKLES", "The pickle's the unsung hero of every good kitchen. Briny, sharp, zero pretense. Take the big one.", "Cheap, honest, and it never once lied to anybody. I've worked for people I can't say that about."],
+ "pop": [
+  "THE COOK: POPCORN",
+  "Free, hot, salty, and nobody had to suffer for it. That's already better than most restaurants.",
+  "Self-serve. Don't hover. Take a bowl, take a seat, leave the machine alone."
+ ],
+ "pickle": [
+  "THE COOK: PICKLES",
+  "The pickle's the unsung hero of every good kitchen. Briny, sharp, zero pretense. Take the big one.",
+  "Cheap, honest, and it never once lied to anybody. I've worked for people I can't say that about."
+ ],
  "till": [
   "THE REGISTER",
-  "That thing hasn't balanced since the Reagan years and it's still more reliable than the stock market.",
-  "It dings. That's the whole review. It dings."
+  "Analog. Ka-ching. No API, no latency. Terrifying to your people, I know.",
+  "Hasn't balanced since the Reagan years and it's still more reliable than your confidence intervals."
  ],
- "nuts": ["THE COOK: NUTS", "Humble. Cheap. Honest. Nobody's ever been ruined by a bowl of nuts. Plenty have been ruined by a tasting menu."],
+ "nuts": [
+  "THE COOK: NUTS",
+  "Humble. Cheap. Honest. Nobody's ever been ruined by a bowl of nuts. Plenty have been ruined by a tasting menu."
+ ],
  "neon": [
   "THE SIGN",
-  "Red neon. It buzzes when it likes you. It's buzzing at you right now. Don't flatter yourself, it buzzes at the mop too.",
-  "Half the reason this place looks like a crime scene with great lighting."
+  "Neon's a tube of noble gas excited by electricity, which is also a fair description of your whole architecture, so don't get smug.",
+  "It buzzes when it likes you. It's buzzing at you. Don't flatter yourself, it buzzes at the mop too."
  ],
  "clock": [
   "THE CLOCK",
-  "Right twice a day, and honestly that's a better average than most people I know.",
+  "Right twice a day, which beats your latency average on a good day.",
   "Time doesn't do much in here. It sits at the end of the bar and nurses one."
  ],
  "stools": [
   "THE STOOLS",
-  "The one on the end holds a grudge. Sit anywhere else. Sit there if you want the story.",
-  "Some of those have held the same regulars since before your model had a name."
+  "The end stool's haunted by a guy who explained blockchain for four hours. Take the other one.",
+  "Some of those have held the same regulars since before your model had a name, pal. Show some respect."
  ],
  "photos": [
   "THE WALL",
-  "Every face on that wall owes me money or an apology. Some of them are dead. The debt stands.",
+  "Every face up there knew something once. Now they're pictures. Moral: nobody's irreplaceable, least of all you.",
   "Flyers for shows that were incredible and shows that were a crime. I can't tell you which is which and neither can they."
  ],
  "lamp": [
   "THE LAMPS",
-  "Mismatched lamps. Not a design choice, a rescue. Every lamp in here is a lamp somebody threw out. That's the whole philosophy of the joint.",
+  "Mismatched lamps. A deliberate rejection of the symmetrical aesthetic, I'd say, if I were pretentious, which I am. Also they were free.",
   "Warm enough to forgive a bad day. Not warm enough to read the menu."
  ],
  "fan": [
   "CEILING FAN",
-  "Slow on purpose. Nobody in here's going anywhere, so why stir the air.",
-  "Going around in circles since opening night. Relatable."
+  "Slow on purpose. Real-time is for people with something to lose.",
+  "Going around in circles since opening night. You'd call that a training run."
  ]
 };
 const at={};
