@@ -7,7 +7,7 @@ compatibility_date = "2025-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "divebots"
-database_id = "REPLACE-WITH-YOUR-D1-ID"
+database_id = "66c70011-e3b1-4e29-b72d-b4f60310a7ca"
 
 [vars]
 # Sites allowed to call this API from a browser (comma separated).
