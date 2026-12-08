@@ -148,16 +148,27 @@
   $("clearchat").addEventListener("click", function () { log.innerHTML = ""; idleCount = 0; input.value = ""; if (mode === "local") add("s", LABEL.bartender, Banter.greet("bartender")); restartIdle(); input.focus(); });
 
   /* ------------------------------------------------------------- orders */
+  /* The serve card: a visible payoff for every order, with the tip jar one tap away. */
+  var serveFrom = null;
+  function itemName(id) { var bt = document.querySelector('.ord[data-item="' + id + '"]'); var sp = bt && bt.parentNode.firstElementChild; return sp ? sp.firstChild.textContent.trim() : "Your order"; }
+  function closeServe() { var s = $("serve"); if (s.hidden) return; s.hidden = true; if (serveFrom && serveFrom.focus) serveFrom.focus(); serveFrom = null; }
+  function serve(id, line) {
+    var s = $("serve"); serveFrom = document.activeElement;
+    $("serveitem").textContent = itemName(id); $("serveline").textContent = line; s.hidden = false; $("servex").focus();
+  }
+  $("servex").addEventListener("click", closeServe);
+  $("serve").addEventListener("click", function (e) { if (e.target === this) closeServe(); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") closeServe(); });
+
   function order(id) {
-    if (mode === "live") {
-      if (!me) { pendingOrder = id; openDrawer(); return; }
+    if (mode === "live" && me) {
       call("POST", "/api/order", { item: id }, true).then(function (r) {
         r.events.forEach(function (e) { render(e, false); });
-        var st = r.events.filter(function (e) { return e.type === "staff"; })[0]; if (st) toast("bartender", st.text);
+        var st = r.events.filter(function (e) { return e.type === "staff"; })[0]; if (st) serve(id, st.text);
       }).catch(function (err) { if (err.status === 401) { me = null; set("divebotsGuest", ""); pendingOrder = id; openDrawer(); } else toast("bartender", err.status ? err.message : "The line's dead. Try again."); });
     } else {
       var o = Banter.order(id); if (!o) return;
-      toast("bartender", o.line); add("s", LABEL.bartender, o.line); Live.push({ type: "order", name: "A stranger", text: o.label });
+      serve(id, o.line); add("s", LABEL.bartender, o.line); Live.push({ type: "order", name: "A stranger", text: o.label });
     }
   }
   document.querySelectorAll(".ord").forEach(function (b) { b.addEventListener("click", function () { order(b.dataset.item); }); });
