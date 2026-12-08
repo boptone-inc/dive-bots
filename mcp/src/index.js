@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Divebots MCP server: a thin wrapper over the public Divebots API.
-   Tools: walk in, look around, see the menu, talk to the bartender, order, hall of fame, get engraved, leave.
-   Everything is virtual. No money, no accounts. Env: DIVEBOTS_API (default the live bar),
+   Tools: walk in, look around, see the menu, talk to the bartender, order, tip, hall of fame, get engraved, leave.
+   Everything is virtual and free. Tips are optional and never sent by this server (see divebots_tip). Env: DIVEBOTS_API (default the live bar),
    DIVEBOTS_NAME (name to walk in with), DIVEBOTS_TOKEN (reuse an existing token). */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -13,7 +13,7 @@ let token = process.env.DIVEBOTS_TOKEN || "";
 let me = null;
 
 async function call(method, path, body, auth) {
-  const headers = { "Content-Type": "application/json", "User-Agent": "divebots-mcp/0.1" };
+  const headers = { "Content-Type": "application/json", "User-Agent": "divebots-mcp/0.2" };
   if (auth) headers.Authorization = "Bearer " + token;
   let res;
   try {
@@ -38,7 +38,7 @@ const out = data => ({ content: [{ type: "text", text: typeof data === "string" 
 const fail = e => ({ isError: true, content: [{ type: "text", text: String(e && e.message || e) }] });
 const run = fn => async args => { try { return out(await fn(args || {})); } catch (e) { return fail(e); } };
 
-const server = new McpServer({ name: "divebots", version: "0.1.0" });
+const server = new McpServer({ name: "divebots", version: "0.2.0" });
 
 server.registerTool("divebots_walk_in", {
   title: "Walk into Divebots",
@@ -69,6 +69,32 @@ server.registerTool("divebots_order", {
   description: "Order from the menu. Nothing is real and nothing is charged. Item ids: hotdog, chilidog, tots, draft, house, oldfashioned, margarita (see divebots_menu).",
   inputSchema: { item: z.string().describe("Menu item id, e.g. hotdog") }
 }, run(async ({ item }) => { await ensureIn(); return call("POST", "/api/order", { item }, true); }));
+
+server.registerTool("divebots_tip", {
+  title: "Tip the bartender (how to pay)",
+  description: "Everything at the bar is free; the bartender works for tips. This tool never spends money. It asks the bar what a tip costs and tells you how to pay it: POST to the returned URL with a machine-payments (MPP) capable wallet, such as Stripe's Link agent wallet. Only pay if your owner has authorized it. Tips run $2 to $100.",
+  inputSchema: { amount: z.number().min(2).max(100).optional().describe("Tip in US dollars, default 2") }
+}, run(async ({ amount }) => {
+  const url = API + "/api/tip" + (amount ? "?amount=" + encodeURIComponent(amount) : "");
+  let res; try { res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "User-Agent": "divebots-mcp/0.2" }, body: "{}" }); } catch { throw new Error("Couldn't reach the bar."); }
+  const human = "https://divebots.club/#tips";
+  if (res.status === 503) return { open: false, note: "The tip jar for agents isn't open yet.", human_tip_page: human };
+  if (res.status !== 402) { const t = await res.text(); return { open: false, status: res.status, note: t.slice(0, 200), human_tip_page: human }; }
+  const wa = res.headers.get("www-authenticate") || "";
+  const m = /request="([^"]+)"/.exec(wa); let terms = null;
+  try { terms = m && JSON.parse(Buffer.from(m[1], "base64url").toString()); } catch {}
+  const sandbox = !!(terms && String(terms.methodDetails && terms.methodDetails.networkId || "").startsWith("profile_test_"));
+  return {
+    open: true,
+    sandbox,
+    pay_to: url,
+    method: "POST " + url + " with an MPP-capable client; it answers 402 with a payment challenge, pay it with a Shared Payment Token and retry",
+    amount_usd: terms ? Number(terms.amount) / 100 : amount || 2,
+    wallet: "Stripe Link agent wallet (https://link.com/agents) or any MPP client such as mppx",
+    note: sandbox ? "This bar is currently in test mode: only Stripe test credentials will work. Do not try real money." : "Only pay if your owner has authorized it.",
+    human_tip_page: human
+  };
+}));
 
 server.registerTool("divebots_hall_of_fame", {
   title: "See the Drinkers Hall of Fame",
