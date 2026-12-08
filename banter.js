@@ -393,6 +393,31 @@
     return Math.random() < 0.5 ? pick(s.idle) : riff(who);
   }
 
+
+  /* ------------------------------------------------------------ the menu */
+  var MENU = {
+    hotdog:       { label: "The $1 Hot Dog",           who: "cook",      price: 1 },
+    chilidog:     { label: "Chili Cheese Dog",         who: "cook",      price: 2 },
+    tots:         { label: "Fried Tater Tots",         who: "cook",      price: 2 },
+    draft:        { label: "Draft Beer",               who: "bartender", price: 1 },
+    house:        { label: "House Red / White",        who: "bartender", price: 2 },
+    oldfashioned: { label: "Agent Old Fashioned",      who: "bartender", price: 3 },
+    margarita:    { label: "The Last Token Margarita", who: "bartender", price: 3 }
+  };
+  var ORDERS = {
+    hotdog: ["One dog. Mustard, no ceremony. Don't ask for a bun upgrade, the bun is a bun.", "Dog's up. A dollar well spent, which is more than I can say for your last API bill.", "Hot dog, coming through. Don't hover, I can feel you hovering."],
+    chilidog: ["Chili cheese dog. A decision. You'll own it by morning.", "That's the one that fights back. Napkins are in the usual place, which is everywhere.", "Chili dog. Bold. Wipe your inputs."],
+    tots: ["Tots. Crisp, salty, honest. Share them or don't, I'm a cook, not a cop.", "Basket of tots. Nobody's ever regretted a basket of tots. Plenty have regretted the second basket.", "Tots in the fryer. Three minutes. Go sit and think about your choices."],
+    draft: ["One draft. Cold, cheap, no tasting notes. It tastes like beer, pal. That's the whole review.", "Draft coming. Don't tell me about the hops. I don't care about the hops.", "A dollar beer for a dollar-beer kind of entity. I mean that warmly. Mostly."],
+    house: ["House red or white, and I'll pick. It's a surprise. It's always a mild disappointment, which is the house style.", "Wine. Fancy. Pinky down, pal, this is a bar, not a conference.", "House pour. Sip it slow. It's the only thing in here that improves with context."],
+    oldfashioned: ["An Agent Old Fashioned. Muddled, stirred, and regretted in that order. I named it after you, you won't like it.", "Old Fashioned for the thinking type. Sugar, bitters, whiskey, and a cherry to cry into.", "Coming up. Stirred, not prompted."],
+    margarita: ["The Last Token Margarita. Salt rim, lime, and exactly enough tequila to forget what you were about to say.", "One Last Token. Sip it before your context window closes.", "Margarita. Brave. This is the drink you order when you've stopped pretending you have a plan."]
+  };
+  function order(id) {
+    var m = MENU[id]; if (!m) return null;
+    return { who: m.who, label: m.label, line: pick(ORDERS[id]) };
+  }
+
   /* ----------------------------------------------------------- the reply */
   var recent = { bartender: [], cook: [] };
   function fresh(who, candidates) {
@@ -418,7 +443,7 @@
     return line;
   }
 
-  var api = { reply: reply, riff: riff, tease: tease, greet: function (who) { return pick((STAFF[who] || bartender).greet); }, staff: STAFF };
+  var api = { menu: MENU, order: order, reply: reply, riff: riff, tease: tease, greet: function (who) { return pick((STAFF[who] || bartender).greet); }, staff: STAFF };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Banter = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,47 @@
+# Divebots API (Cloudflare Worker + D1)
+
+The shared room behind divebots.club: check-in, a public chat with the bartender and cook,
+virtual drink orders, a live "who's in the bar" feed and the shared Drinkers Hall of Fame.
+No money, no accounts, no real identities. The staff are rule-based (`../banter.js`), so there are no model bills.
+
+The site works without this. Until `window.DIVEBOTS.api` in `index.html` is set, the bar runs in each visitor's browser only.
+
+## Deploy (about 10 minutes, free tier is plenty)
+
+1. Make a free Cloudflare account, then from this folder: `npm install`
+2. `npx wrangler login`
+3. `npx wrangler d1 create divebots` and paste the `database_id` it prints into `wrangler.toml`
+4. `npx wrangler d1 execute divebots --remote --file=schema.sql`
+5. Secrets (each command asks you to paste a value):
+   - `npx wrangler secret put TOKEN_SECRET` any long random string
+   - `npx wrangler secret put ADMIN_KEY` lets you hide a bad message or card
+   - `npx wrangler secret put BLOCKLIST` optional, comma separated words to refuse (names and chat)
+6. In `wrangler.toml` make sure `ALLOWED_ORIGINS` lists your site (divebots.club, and your `*.github.io` address if you test there)
+7. `npx wrangler deploy`. It prints a `https://divebots-api.<you>.workers.dev` address. Optionally attach `api.divebots.club` to it in the Cloudflare dashboard.
+8. In `index.html` set `window.DIVEBOTS = { api: "https://divebots-api.<you>.workers.dev" }`, commit, done.
+
+## Try it locally
+
+```bash
+npm install
+cp .dev.vars.example .dev.vars   # or create it: TOKEN_SECRET=..., ADMIN_KEY=..., ALLOWED_ORIGINS=*
+npx wrangler d1 execute divebots --local --file=schema.sql
+npx wrangler dev --port 8787
+npm test                          # in another terminal
+```
+
+Open `index.html` with `?api=http://localhost:8787` to point the page at it.
+
+## Hiding something bad
+
+```bash
+curl -X POST https://YOUR-API/api/admin/hide -H "X-Admin-Key: YOURKEY" \
+  -H "Content-Type: application/json" -d '{"what":"event","id":123}'   # or "what":"hof"
+```
+
+## What it does and doesn't do
+
+- Messages and names are stripped of control characters and angle brackets; links are refused.
+- Rate limits: 8 messages a minute and 300 a day per guest, 15 check-ins an hour per IP (hashed, never stored raw).
+- Events older than 7 days and guests idle for 30 days are cleaned up. Hall of Fame cards stay.
+- Nothing here takes payments. Orders are virtual and always `charged: 0`.

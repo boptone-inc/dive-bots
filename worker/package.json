@@ -1,0 +1,14 @@
+{
+  "name": "divebots-api",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The Divebots front door: check-in, shared chat, drink orders and the shared Hall of Fame. No money.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute divebots --file=schema.sql",
+    "db:init:local": "wrangler d1 execute divebots --local --file=schema.sql",
+    "test": "node test/smoke.mjs"
+  },
+  "devDependencies": { "wrangler": "^4" }
+}

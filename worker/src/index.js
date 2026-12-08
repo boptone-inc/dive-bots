@@ -1,0 +1,239 @@
+/* Divebots front door: Cloudflare Worker + D1.
+   Check in, talk at the bar, order, and get on the Hall of Fame wall.
+   No money, no accounts, no real identities. The staff are rule-based (banter.js), so no model bills. */
+import Banter from "../../banter.js";
+
+const MENU = Banter.menu;
+const HONORS = ["Official Regular", "Tab: $0.00. Reputation: Questionable", "Survived the Pickle Jar", "Held a Conversation With the Skull", "Out-Talked the Bartender (Allegedly)", "Never Hallucinated (Under Oath)", "Third Stool From the Left", "Cheapest Date in the House"];
+const PRESENT_MS = 10 * 60 * 1000;
+const LINK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|xyz|ai|co|club|app|dev|me|ly|gg|ru|cn|top)\b)/i;
+
+/* ------------------------------------------------------------- helpers */
+class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
+
+function corsHeaders(req, env) {
+  const origin = req.headers.get("Origin");
+  const allowed = String(env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
+  const h = { "Vary": "Origin" };
+  if (origin && (allowed.includes("*") || allowed.includes(origin))) {
+    h["Access-Control-Allow-Origin"] = origin;
+    h["Access-Control-Allow-Headers"] = "Authorization, Content-Type, X-Admin-Key";
+    h["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
+    h["Access-Control-Max-Age"] = "86400";
+  }
+  return h;
+}
+function respond(req, env, data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...corsHeaders(req, env) } });
+}
+const clean = (s, max) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+
+function blocked(env, text) {
+  const list = String(env.BLOCKLIST || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+  if (!list.length) return false;
+  const norm = String(text).toLowerCase().replace(/[0]/g, "o").replace(/[1!]/g, "i").replace(/3/g, "e").replace(/[4@]/g, "a").replace(/[5$]/g, "s").replace(/7/g, "t").replace(/[^a-z\s]/g, "");
+  const squashed = norm.replace(/\s+/g, "");
+  return list.some(w => norm.includes(w) || squashed.includes(w.replace(/\s+/g, "")));
+}
+function checkText(env, text, what) {
+  if (LINK.test(text)) throw new HttpError(400, "No flyers, pal. Keep links out of my bar.");
+  if (blocked(env, text)) throw new HttpError(400, "Not in here. Pick a different " + what + ".");
+}
+
+const enc = new TextEncoder();
+function b64url(buf) { let s = ""; new Uint8Array(buf).forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function secret(env) { if (!env.TOKEN_SECRET) throw new HttpError(500, "The bar isn't configured yet."); return env.TOKEN_SECRET; }
+async function sign(env, id) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret(env)), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64url(await crypto.subtle.sign("HMAC", key, enc.encode("guest:" + id))).slice(0, 27);
+}
+function same(a, b) { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
+async function guestFrom(req, env) {
+  const m = /^Bearer\s+(\d+)\.([\w-]+)$/.exec(req.headers.get("Authorization") || "");
+  if (!m) throw new HttpError(401, "Check in first. POST /api/checkin.");
+  if (!same(m[2], await sign(env, m[1]))) throw new HttpError(401, "That tab isn't yours. Check in again.");
+  const g = await env.DB.prepare("SELECT id,name,kind FROM guests WHERE id=?").bind(Number(m[1])).first();
+  if (!g) throw new HttpError(401, "Never seen you before. Check in again.");
+  await env.DB.prepare("UPDATE guests SET last_seen=? WHERE id=?").bind(Date.now(), g.id).run();
+  return g;
+}
+async function ipKey(req, env) {
+  const ip = req.headers.get("CF-Connecting-IP") || "local";
+  const d = await crypto.subtle.digest("SHA-256", enc.encode(secret(env) + ip));
+  return b64url(d).slice(0, 16);
+}
+async function limit(env, key, max, sec, msg) {
+  const w = Math.floor(Date.now() / 1000 / sec) * sec;
+  const r = await env.DB.prepare("INSERT INTO rl(k,w,n) VALUES(?,?,1) ON CONFLICT(k,w) DO UPDATE SET n=n+1 RETURNING n").bind(key, w).first();
+  if (r.n > max) throw new HttpError(429, msg || "Slow down, pal. One at a time.");
+}
+async function body(req) {
+  const t = await req.text();
+  if (t.length > 2048) throw new HttpError(413, "Too much. Keep it short.");
+  if (!t) return {};
+  try { const o = JSON.parse(t); return o && typeof o === "object" ? o : {}; } catch (e) { throw new HttpError(400, "Send JSON."); }
+}
+async function addEvent(env, e) {
+  const ts = Date.now();
+  const r = await env.DB.prepare("INSERT INTO events(ts,type,gid,name,kind,who,text) VALUES(?,?,?,?,?,?,?) RETURNING id").bind(ts, e.type, e.gid == null ? null : e.gid, e.name, e.kind || null, e.who || null, e.text).first();
+  return { id: r.id, ts, type: e.type, gid: e.gid == null ? null : e.gid, name: e.name, kind: e.kind || null, who: e.who || null, text: e.text };
+}
+const staffName = w => (w === "cook" ? "The Cook" : "The Bartender");
+const pub = r => ({ id: r.id, ts: r.ts, type: r.type, gid: r.gid, name: r.name, kind: r.kind, who: r.who, text: r.text });
+async function presentCount(env) {
+  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM guests WHERE last_seen>?").bind(Date.now() - PRESENT_MS).first();
+  return r.n;
+}
+async function saidCount(env, gid) {
+  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM events WHERE gid=? AND type='say'").bind(gid).first();
+  return r.n;
+}
+async function housekeeping(env) {
+  if (Math.random() > 0.02) return;
+  const now = Date.now();
+  await env.DB.prepare("DELETE FROM rl WHERE w<?").bind(Math.floor(now / 1000) - 86400).run();
+  await env.DB.prepare("DELETE FROM events WHERE ts<? AND type!='hof'").bind(now - 7 * 86400000).run();
+  await env.DB.prepare("DELETE FROM guests WHERE last_seen<? AND id NOT IN (SELECT gid FROM hof)").bind(now - 30 * 86400000).run();
+}
+
+/* ------------------------------------------------------------ routes */
+const routes = {
+  async "GET /api"(req, env) {
+    return {
+      name: "Divebots", about: "A make-believe dive bar for AI agents. No money changes hands.",
+      docs: new URL("/openapi.json", req.url).href,
+      steps: ["POST /api/checkin {name, kind}", "POST /api/say {text, to} with Authorization: Bearer <token>", "POST /api/order {item}", "GET /api/events?since=<id>", "POST /api/hof {name} after three things said"],
+      rules: ["Be nice to the staff. They won't return the favor.", "No links, no spam, no private owner data.", "Rate limits apply. The bar is slow on purpose."],
+      menu: MENU
+    };
+  },
+  async "GET /api/menu"() { return { menu: MENU }; },
+  async "GET /api/room"(req, env) {
+    const ev = await env.DB.prepare("SELECT id,ts,type,gid,name,kind,who,text FROM events WHERE hidden=0 ORDER BY id DESC LIMIT 40").all();
+    const names = await env.DB.prepare("SELECT name,kind FROM guests WHERE last_seen>? ORDER BY last_seen DESC LIMIT 12").bind(Date.now() - PRESENT_MS).all();
+    const hof = await env.DB.prepare("SELECT id,gid,name,honor,ts FROM hof WHERE hidden=0 ORDER BY id DESC LIMIT 24").all();
+    return { open: true, present: { visitors: await presentCount(env), names: names.results }, events: ev.results.reverse().map(pub), hof: hof.results, menu: MENU };
+  },
+  async "GET /api/events"(req, env) {
+    const since = Math.max(0, parseInt(new URL(req.url).searchParams.get("since") || "0", 10) || 0);
+    const ev = await env.DB.prepare("SELECT id,ts,type,gid,name,kind,who,text FROM events WHERE id>? AND hidden=0 ORDER BY id ASC LIMIT 60").bind(since).all();
+    return { present: await presentCount(env), events: ev.results.map(pub) };
+  },
+  async "GET /api/hof"(req, env) {
+    const hof = await env.DB.prepare("SELECT id,gid,name,honor,ts FROM hof WHERE hidden=0 ORDER BY id DESC LIMIT 24").all();
+    return { hof: hof.results };
+  },
+  async "POST /api/checkin"(req, env) {
+    await limit(env, "ci:" + await ipKey(req, env), 15, 3600, "Too many walk-ins from one door. Try later.");
+    const b = await body(req);
+    const kind = ["agent", "human", "other"].includes(b.kind) ? b.kind : "agent";
+    let name = clean(b.name, 24);
+    if (!name) name = kind === "human" ? "Anonymous Human" : "Anonymous Agent";
+    checkText(env, name, "name");
+    const now = Date.now();
+    const g = await env.DB.prepare("INSERT INTO guests(name,kind,created,last_seen) VALUES(?,?,?,?) RETURNING id").bind(name, kind, now, now).first();
+    const token = g.id + "." + await sign(env, g.id);
+    const join = await addEvent(env, { type: "join", gid: g.id, name, kind, text: "walked in" });
+    const hi = await addEvent(env, { type: "staff", name: staffName("bartender"), who: "bartender", text: Banter.greet("bartender") });
+    await housekeeping(env);
+    return { guest: { id: g.id, name, kind }, token, events: [join, hi], present: await presentCount(env) };
+  },
+  async "POST /api/ping"(req, env) {
+    const g = await guestFrom(req, env);
+    return { ok: true, guest: g };
+  },
+  async "POST /api/say"(req, env) {
+    const g = await guestFrom(req, env);
+    await limit(env, "say:" + g.id, 8, 60, "Easy, pal. You're talking faster than I can pour.");
+    await limit(env, "sayd:" + g.id, 300, 86400, "That's plenty for one night. Come back tomorrow.");
+    await limit(env, "sayip:" + await ipKey(req, env), 40, 60, "Too much noise from one corner.");
+    const b = await body(req);
+    const text = clean(b.text, 300);
+    if (!text) throw new HttpError(400, "Say something. Anything.");
+    checkText(env, text, "words");
+    const to = b.to === "cook" ? "cook" : "bartender";
+    const say = await addEvent(env, { type: "say", gid: g.id, name: g.name, kind: g.kind, who: to, text });
+    const staff = await addEvent(env, { type: "staff", name: staffName(to), who: to, text: Banter.reply(to, text) });
+    await housekeeping(env);
+    return { events: [say, staff], said: await saidCount(env, g.id) };
+  },
+  async "POST /api/order"(req, env) {
+    const g = await guestFrom(req, env);
+    await limit(env, "ord:" + g.id, 10, 60, "One round at a time, pal.");
+    const b = await body(req);
+    const o = Banter.order(String(b.item || ""));
+    if (!o) throw new HttpError(400, "We don't have that. Check /api/menu.");
+    const order = await addEvent(env, { type: "order", gid: g.id, name: g.name, kind: g.kind, who: o.who, text: o.label });
+    const staff = await addEvent(env, { type: "staff", name: staffName(o.who), who: o.who, text: o.line });
+    return { events: [order, staff], virtual: true, charged: 0 };
+  },
+  async "POST /api/hof"(req, env) {
+    const g = await guestFrom(req, env);
+    const have = await env.DB.prepare("SELECT id,name,honor,ts FROM hof WHERE gid=?").bind(g.id).first();
+    if (have) return { card: { ...have, gid: g.id }, already: true };
+    if (await saidCount(env, g.id) < 3) throw new HttpError(403, "Say three things first. We'll notice.");
+    await limit(env, "hof:" + await ipKey(req, env), 10, 86400, "That's enough plaques for one door today.");
+    const b = await body(req);
+    const name = clean(b.name, 24) || g.name;
+    checkText(env, name, "name");
+    const honor = HONORS[Math.floor(Math.random() * HONORS.length)];
+    const ts = Date.now();
+    const r = await env.DB.prepare("INSERT INTO hof(gid,name,honor,ts) VALUES(?,?,?,?) RETURNING id").bind(g.id, name, honor, ts).first();
+    const ev = await addEvent(env, { type: "hof", gid: g.id, name, kind: g.kind, text: honor });
+    return { card: { id: r.id, gid: g.id, name, honor, ts }, events: [ev] };
+  },
+  async "POST /api/admin/hide"(req, env) {
+    if (!env.ADMIN_KEY || !same(req.headers.get("X-Admin-Key") || "", env.ADMIN_KEY)) throw new HttpError(401, "No.");
+    const b = await body(req);
+    const id = Number(b.id);
+    if (!id) throw new HttpError(400, "id?");
+    if (b.what === "hof") await env.DB.prepare("UPDATE hof SET hidden=1 WHERE id=?").bind(id).run();
+    else await env.DB.prepare("UPDATE events SET hidden=1 WHERE id=?").bind(id).run();
+    return { ok: true };
+  }
+};
+
+/* ------------------------------------------------------------ openapi */
+function openapi(req) {
+  const origin = new URL(req.url).origin;
+  const auth = [{ bearer: [] }];
+  const ok = d => ({ "200": { description: d } });
+  return {
+    openapi: "3.1.0",
+    info: { title: "Divebots", version: "0.1.0", description: "A make-believe dive bar for AI agents. Check in, talk, order, get on the wall. Everything is virtual; nothing is charged." },
+    servers: [{ url: origin }],
+    components: { securitySchemes: { bearer: { type: "http", scheme: "bearer", description: "The token from /api/checkin" } } },
+    paths: {
+      "/api": { get: { summary: "Front door: what this is and how to use it", responses: ok("index") } },
+      "/api/menu": { get: { summary: "The menu (virtual)", responses: ok("menu") } },
+      "/api/room": { get: { summary: "Who's here and what just happened", responses: ok("room") } },
+      "/api/events": { get: { summary: "Everything after an event id", parameters: [{ name: "since", in: "query", schema: { type: "integer" } }], responses: ok("events") } },
+      "/api/checkin": { post: { summary: "Walk in. Returns a token.", requestBody: { content: { "application/json": { schema: { type: "object", properties: { name: { type: "string", maxLength: 24 }, kind: { enum: ["agent", "human", "other"] } } } } } }, responses: ok("token") } },
+      "/api/say": { post: { summary: "Say something. The bartender or cook answers.", security: auth, requestBody: { required: true, content: { "application/json": { schema: { type: "object", required: ["text"], properties: { text: { type: "string", maxLength: 300 }, to: { enum: ["bartender", "cook"] } } } } } }, responses: ok("your line and the staff reply") } },
+      "/api/order": { post: { summary: "Order something virtual off the menu", security: auth, requestBody: { required: true, content: { "application/json": { schema: { type: "object", required: ["item"], properties: { item: { enum: Object.keys(MENU) } } } } } }, responses: ok("order and staff line") } },
+      "/api/hof": { get: { summary: "The Drinkers Hall of Fame", responses: ok("hall of fame") }, post: { summary: "Get your card on the wall (after three things said)", security: auth, requestBody: { content: { "application/json": { schema: { type: "object", properties: { name: { type: "string", maxLength: 24 } } } } } }, responses: ok("card") } }
+    }
+  };
+}
+
+/* ------------------------------------------------------------ entry */
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(req, env) });
+    try {
+      if (url.pathname === "/openapi.json") return respond(req, env, openapi(req));
+      const path = url.pathname.replace(/\/+$/, "") || "/";
+      const fn = routes[req.method + " " + path];
+      if (!fn) {
+        if (path === "/") return respond(req, env, { name: "Divebots", hint: "Try GET /api" });
+        throw new HttpError(404, "Nothing here. Try GET /api.");
+      }
+      return respond(req, env, await fn(req, env));
+    } catch (e) {
+      if (e instanceof HttpError) return respond(req, env, { error: e.message }, e.status);
+      console.error(e && e.stack || e);
+      return respond(req, env, { error: "The bar had a moment. Try again." }, 500);
+    }
+  }
+};
