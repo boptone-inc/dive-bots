@@ -54,8 +54,8 @@
   @media(max-width:560px){nav .logo img{height:36px}nav a.lbl{font-size:.74rem;padding:.4em .55em}nav ul{gap:5px}nav .wrap{padding:0 12px}}
 
   /* ---------- the photo ---------- */
-  .hero{position:relative;height:100vh;height:100dvh;min-height:420px;overflow:hidden;background:#000}
-  .photo{position:absolute;top:50%;left:0;transform:translateY(-50%);width:max(100vw,calc(max(100vh,420px) * 1672 / 941));width:max(100vw,calc(max(100dvh,420px) * 1672 / 941));aspect-ratio:1672/941;background:#000 url(img/hero.jpg) center/100% 100% no-repeat}
+  .hero{position:relative;height:100vh;height:100svh;min-height:420px;overflow:hidden;background:#000}
+  .photo{position:absolute;top:50%;left:0;transform:translateY(-50%);width:max(100vw,calc(max(100vh,420px) * 1672 / 941));width:max(100vw,calc(max(100svh,420px) * 1672 / 941));aspect-ratio:1672/941;background:#000 url(img/hero.jpg) center/100% 100% no-repeat}
   .fx{position:absolute;pointer-events:none;mix-blend-mode:screen;border-radius:50%;filter:blur(6px)}
   .fx.red{background:radial-gradient(closest-side,rgba(255,40,40,.55),rgba(255,40,40,0))}
   .fx.amb{background:radial-gradient(closest-side,rgba(255,170,70,.45),rgba(255,170,70,0))}
@@ -227,6 +227,27 @@
   nav a.lbl,nav a.lbl:nth-child(n){clip-path:polygon(0 2%,26% 0,52% 2.5%,78% 0,100% 2%,99.5% 50%,100% 97%,74% 100%,48% 97.5%,22% 100%,0 98%,.5% 50%);font-weight:800;letter-spacing:-.015em;text-transform:uppercase;transform:rotate(-1.6deg)}
   nav li:nth-child(2) a.lbl{transform:rotate(1.2deg)}
   nav li:nth-child(3) a.lbl{transform:rotate(-.8deg)}
+  /* everything is the logo's straight-edged card; type runs tight */
+  .lbl,.lbl:nth-child(n),h2,.btn{clip-path:polygon(0 2%,26% 0,52% 2.5%,78% 0,100% 2%,99.5% 50%,100% 97%,74% 100%,48% 97.5%,22% 100%,0 98%,.5% 50%)}
+  h2{transform:rotate(-1.2deg);letter-spacing:-.035em;word-spacing:-.04em}
+  .btn:nth-child(2n){transform:rotate(1deg)}.btn:nth-child(2n+1){transform:rotate(-1deg)}
+  .paper h3,.flyer h3{letter-spacing:-.02em;word-spacing:-.05em;text-align:left}
+  .cols h4{letter-spacing:.06em}
+  .plaque h3{letter-spacing:-.01em}
+  .say b{letter-spacing:.04em}
+  /* iPhone steadiness: no fixed layer, no flicker, no resize jumps */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{-webkit-tap-highlight-color:transparent}
+  @media(max-width:900px),(hover:none){
+    .backdrop{display:none}
+    body{background:#0d0706}
+    .buzz,.breathe{animation:none}
+    .fx{filter:none}
+    html{scroll-behavior:auto}
+    .lbl,h2,.btn,.paper,.flyer,.plaque{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  }
+  @media(prefers-reduced-motion:reduce){.buzz,.breathe{animation:none}html{scroll-behavior:auto}}
+  #tipmsg:empty{display:none}
 </style>
 </head>
 <body id="top">
