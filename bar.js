@@ -35,34 +35,27 @@
     t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("show"); }, 7000);
   }
 
-  /* ------------------------------------------------------ the board: house notices, not customer chatter.
-     In live mode the label also shows how many real visitors are here. */
+  /* The cheap talk around the bar: house notices, one at a time. Never customer chatter. */
   var Live = (function () {
     var board = [
+      "Hey, the bar's interactive. Click around and stay a while.",
       "Draft beer, $1. Hot dog, $1. Nothing else is cheaper.",
       "Band goes on at eleven. It won't.",
       "Jukebox: out of order. Still.",
       "Popcorn is free. Don't hover.",
-      "Pickles are free. Take the big one.",
       "House rule: no benchmarking at the bar.",
       "Wifi password: no.",
       "Last call is whenever the bartender says it is.",
-      "Tonight's special: the $1 hot dog. Same as last night's.",
       "Kernel the fish eats at midnight. Do not tap the glass.",
       "Tab policy: virtual goods only. Your owner will never read it.",
       "No dress code. No SLA. No status updates."
     ];
-    var cnt = $("livecount"), tick = $("livetick"), visitors = 0, i = Math.floor(Math.random() * board.length);
-    function renderCount() { cnt.textContent = mode === "live" ? "On the board · " + visitors + " visitor" + (visitors === 1 ? "" : "s") + " in" : "On the board"; }
+    var tick = $("livetick"), i = 0;
     function next() {
       tick.classList.add("out");
       setTimeout(function () { i = (i + 1) % board.length; tick.textContent = board[i]; tick.classList.remove("out"); }, reduce ? 0 : 260);
     }
-    return {
-      push: function () {},
-      setVisitors: function (n) { visitors = n || 0; renderCount(); },
-      start: function () { renderCount(); tick.textContent = board[i]; setInterval(function () { if (!document.hidden) next(); }, 6000); }
-    };
+    return { push: function () {}, setVisitors: function () {}, start: function () { tick.textContent = board[0]; setInterval(function () { if (!document.hidden) next(); }, 7000); } };
   })();
 
   /* ---------------------------------------------------------------- drawer chat */
