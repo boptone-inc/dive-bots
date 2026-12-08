@@ -10,5 +10,10 @@
     "db:init:local": "wrangler d1 execute divebots --local --file=schema.sql",
     "test": "node test/smoke.mjs"
   },
-  "devDependencies": { "wrangler": "^4" }
+  "devDependencies": {
+    "wrangler": "^4"
+  },
+  "dependencies": {
+    "mppx": "^0.22.9"
+  }
 }

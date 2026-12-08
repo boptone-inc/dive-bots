@@ -1,0 +1,18 @@
+import { handleTip, tipAmount } from "../src/tip.js";
+let bad = 0; const ok = (n, c) => { console.log((c ? "PASS " : "FAIL ") + n); if (!c) bad = 1; };
+ok("default amount", tipAmount(new URL("http://x/api/tip"), null) === "2.00");
+ok("custom amount", tipAmount(new URL("http://x/api/tip?amount=5"), null) === "5.00");
+ok("body amount", tipAmount(new URL("http://x/api/tip"), { amount: 10 }) === "10.00");
+ok("too small", tipAmount(new URL("http://x/api/tip?amount=1"), null) === null);
+ok("too big", tipAmount(new URL("http://x/api/tip?amount=1000"), null) === null);
+ok("junk", tipAmount(new URL("http://x/api/tip?amount=abc"), null) === null);
+const req = () => new Request("http://x/api/tip", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+let r = await handleTip(req(), {}, {});
+ok("503 when not configured", r.status === 503);
+r = await handleTip(req(), { STRIPE_SECRET_KEY: "rk_test_x", STRIPE_PROFILE_ID: "profile_test_61VtqA99MGo4vaK2IA6VtqA88qSQKEydoFutTt0aWPEG", MPP_SECRET_KEY: "x".repeat(44) }, { "Access-Control-Allow-Origin": "https://divebots.club" });
+ok("402 challenge", r.status === 402);
+const wa = r.headers.get("www-authenticate") || "";
+ok("WWW-Authenticate payment challenge", /payment/i.test(wa) && /stripe/i.test(wa));
+ok("cors kept on 402", r.headers.get("access-control-allow-origin") === "https://divebots.club");
+console.log(wa.slice(0, 160));
+process.exit(bad);

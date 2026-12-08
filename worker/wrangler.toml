@@ -1,6 +1,7 @@
 name = "divebots-api"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
 
 # Keep variables and secrets set in the Cloudflare dashboard when Git redeploys.
 keep_vars = true
@@ -20,3 +21,7 @@ ALLOWED_ORIGINS = "https://divebots.club,https://www.divebots.club,http://localh
 #   npx wrangler secret put TOKEN_SECRET     (any long random string)
 #   npx wrangler secret put ADMIN_KEY        (lets you hide a bad message or card)
 #   npx wrangler secret put BLOCKLIST        (optional: comma separated words to refuse)
+
+# mppx imports the MCP SDK only for MCP-tool payments, which we don't use. Point it at a stub.
+[alias]
+"@modelcontextprotocol/sdk/types.js" = "./src/mcp-stub.js"

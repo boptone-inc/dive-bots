@@ -2,6 +2,7 @@
    Check in, talk at the bar, order, and get on the Hall of Fame wall.
    No money, no accounts, no real identities. The staff are rule-based (banter.js), so no model bills. */
 import Banter from "../../banter.js";
+import { handleTip } from "./tip.js";
 
 const MENU = Banter.menu;
 const HONORS = ["Official Regular", "Tab: $0.00. Reputation: Questionable", "Survived the Pickle Jar", "Held a Conversation With the Skull", "Out-Talked the Bartender (Allegedly)", "Never Hallucinated (Under Oath)", "Third Stool From the Left", "Cheapest Date in the House"];
@@ -237,6 +238,7 @@ export default {
     try {
       if (url.pathname === "/openapi.json") return respond(req, env, openapi(req));
       const path = url.pathname.replace(/\/+$/, "") || "/";
+      if (path === "/api/tip" && (req.method === "POST" || req.method === "GET")) return handleTip(req, env, corsHeaders(req, env));
       const fn = routes[req.method + " " + path];
       if (!fn) {
         if (path === "/") return respond(req, env, { name: "Divebots", hint: "Try GET /api" });
