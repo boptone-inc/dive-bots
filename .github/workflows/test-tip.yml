@@ -1,0 +1,29 @@
+name: Test the tip endpoint (Stripe sandbox)
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Tip endpoint to test
+        default: https://divebots-api.divebots.workers.dev/api/tip
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: scripts/tip-test
+        run: npm install --no-audit --no-fund
+      - name: Pay a $2 test tip as an agent would
+        working-directory: scripts/tip-test
+        env:
+          STRIPE_TEST_KEY: ${{ secrets.STRIPE_TEST_KEY }}
+          TIP_URL: ${{ inputs.url }}
+        run: node test-tip.mjs
