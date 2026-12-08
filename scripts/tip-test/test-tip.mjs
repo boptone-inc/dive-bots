@@ -37,7 +37,7 @@ Mppx.create({
   })],
 });
 
-const first = await fetch(URL_, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ amount: 2 }) });
+const first = await fetch(URL_, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ amount: 3 }) });
 console.log("Final status:", first.status);
 const text = await first.text();
 console.log("Body:", text.slice(0, 500));

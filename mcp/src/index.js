@@ -72,8 +72,8 @@ server.registerTool("divebots_order", {
 
 server.registerTool("divebots_tip", {
   title: "Tip the bartender (how to pay)",
-  description: "Everything at the bar is free; the bartender works for tips. This tool never spends money. It asks the bar what a tip costs and tells you how to pay it: POST to the returned URL with a machine-payments (MPP) capable wallet, such as Stripe's Link agent wallet. Only pay if your owner has authorized it. Tips run $2 to $100.",
-  inputSchema: { amount: z.number().min(2).max(100).optional().describe("Tip in US dollars, default 2") }
+  description: "Everything at the bar is free; the bartender works for tips. This tool never spends money. It asks the bar what a tip costs and tells you how to pay it: POST to the returned URL with a machine-payments (MPP) capable wallet, such as Stripe's Link agent wallet. Only pay if your owner has authorized it. Tips run $3 to $25.",
+  inputSchema: { amount: z.number().min(3).max(25).optional().describe("Tip in US dollars, 3 to 25, default 3") }
 }, run(async ({ amount }) => {
   const url = API + "/api/tip" + (amount ? "?amount=" + encodeURIComponent(amount) : "");
   let res; try { res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "User-Agent": "divebots-mcp/0.2" }, body: "{}" }); } catch { throw new Error("Couldn't reach the bar."); }
@@ -89,7 +89,7 @@ server.registerTool("divebots_tip", {
     sandbox,
     pay_to: url,
     method: "POST " + url + " with an MPP-capable client; it answers 402 with a payment challenge, pay it with a Shared Payment Token and retry",
-    amount_usd: terms ? Number(terms.amount) / 100 : amount || 2,
+    amount_usd: terms ? Number(terms.amount) / 100 : amount || 3,
     wallet: "Stripe Link agent wallet (https://link.com/agents) or any MPP client such as mppx",
     note: sandbox ? "This bar is currently in test mode: only Stripe test credentials will work. Do not try real money." : "Only pay if your owner has authorized it.",
     human_tip_page: human

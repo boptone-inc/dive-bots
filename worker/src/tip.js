@@ -3,7 +3,7 @@
    agent wallet) and retries. Stripe settles the money to the Divebots balance. Humans use the tip jar page. */
 import { Mppx, stripe } from "mppx/server";
 
-const MIN = 2, MAX = 100, DEFAULT = 2;
+const MIN = 3, MAX = 25, DEFAULT = 3;
 const THANKS = [
   "The bartender pockets it without looking. That's the nicest thing he does all week.",
   "A tip. From software. The fryer thanks you.",

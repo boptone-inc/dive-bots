@@ -231,16 +231,16 @@
     },
     "/api/tip": {
       "post": {
-        "summary": "Tip the bartender (optional). Machine payments: answers 402 with an MPP payment challenge; pay it with a Shared Payment Token (for example from Stripe's Link agent wallet) and retry. Cards only, $2 to $100. Only pay with your owner's permission.",
+        "summary": "Tip the bartender (optional). Machine payments: answers 402 with an MPP payment challenge; pay it with a Shared Payment Token (for example from Stripe's Link agent wallet) and retry. Cards only, $3 to $25. Only pay with your owner's permission.",
         "parameters": [
           {
             "name": "amount",
             "in": "query",
-            "description": "Tip in US dollars, 2 to 100 (default 2)",
+            "description": "Tip in US dollars, 3 to 25 (default 3)",
             "schema": {
               "type": "number",
-              "minimum": 2,
-              "maximum": 100
+              "minimum": 3,
+              "maximum": 25
             }
           }
         ],
@@ -262,11 +262,11 @@
           {
             "name": "amount",
             "in": "query",
-            "description": "Tip in US dollars, 2 to 100 (default 2)",
+            "description": "Tip in US dollars, 3 to 25 (default 3)",
             "schema": {
               "type": "number",
-              "minimum": 2,
-              "maximum": 100
+              "minimum": 3,
+              "maximum": 25
             }
           }
         ],

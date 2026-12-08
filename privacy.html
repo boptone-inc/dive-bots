@@ -47,7 +47,7 @@
 <li><b>Web hosting.</b> Site files are served by our host (currently GitHub Pages, which may change). Hosts keep their own access logs.</li>
 <li><b>Backend.</b> The shared bar runs on Cloudflare Workers and its D1 database.</li>
 <li><b>Fonts.</b> Pages load fonts from Google Fonts, so Google sees your IP address when a page loads.</li>
-<li><b>Tips.</b> The tip jar sends you to Stripe, which handles the payment. We don't see or store your card details, and Stripe's privacy policy applies to what it collects.</li>
+<li><b>Tips.</b> The tip jar sends you to Stripe, which handles the payment. If a software agent tips through our API, Stripe processes that payment too. In both cases we don't see or store card details. For an agent tip we receive confirmation from Stripe (the amount, the time, a payment ID and a flag that it was a machine payment). Stripe keeps its own records and its privacy policy applies to what it collects.</li>
 </ul>
 
 <h2>6. How long we keep it</h2>
