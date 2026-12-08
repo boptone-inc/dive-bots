@@ -14,7 +14,7 @@ database_id = "66c70011-e3b1-4e29-b72d-b4f60310a7ca"
 
 [vars]
 # Sites allowed to call this API from a browser (comma separated).
-ALLOWED_ORIGINS = "https://divebots.club,https://www.divebots.club,http://divebots.club,http://www.divebots.club,http://localhost:8080,http://localhost:8000"
+ALLOWED_ORIGINS = "https://divebots.club,https://www.divebots.club,http://localhost:8080,http://localhost:8000"
 
 # Secrets (never put these in this file). Set them with:
 #   npx wrangler secret put TOKEN_SECRET     (any long random string)
