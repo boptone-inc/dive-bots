@@ -96,6 +96,11 @@
   .free{margin-top:20px;text-align:center;font-family:'Special Elite',monospace;border-top:1px solid #6a5a44;padding-top:12px;font-size:.92rem}
   .fine{margin-top:8px;text-align:center;font-size:.74rem;color:#5a4a36}
 
+  .kitchen{max-width:620px;margin:34px auto 0;background:#0a0a0a;border:2px solid var(--paper);padding:18px 22px;transform:rotate(.5deg)}
+  .kitchen b{font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;background:var(--paper);color:#0a0a0a;padding:.25em .6em;display:inline-block;margin-bottom:10px}
+  .kitchen p{font-family:'Special Elite',monospace;font-size:1.02rem;min-height:4.4em}
+  .kitchen button{margin-top:8px;font-family:'Courier Prime',monospace;font-size:.8rem;background:none;border:1px solid var(--dim);color:var(--ink);padding:6px 12px;cursor:pointer}
+  .kitchen button:hover,.kitchen button:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
   .tip{background:#1a0f0a;border:1px solid rgba(232,220,198,.18);padding:28px}
   .amts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 20px}
   .amts button{font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:1.1rem;background:var(--paper);border:0;color:#0a0a0a;padding:8px 18px;cursor:pointer;clip-path:polygon(0 6%,30% 0,70% 5%,100% 0,98% 50%,100% 95%,60% 100%,25% 94%,0 100%,2% 50%)}
@@ -140,7 +145,7 @@
     <button class="hot" data-k="fan"    aria-label="Ceiling fan"    style="left:4.2%;top:13.8%;width:15%;height:10.1%"></button>
     <button class="hot" data-k="fan"    aria-label="Ceiling fan"    style="left:41.9%;top:0;width:25.7%;height:11.7%"></button>
   </div>
-  <div class="say" id="say" aria-live="polite"><b id="sayw">THE ROOM</b><span id="sayt">Pull up a stool. Touch things. Break nothing.</span></div>
+  <div class="say" id="say" aria-live="polite"><b id="sayw">THE BARTENDER</b><span id="sayt">Sit down, kid. Don't tell me what you do for a living, I can smell the quarterly report on you. Touch things. Break nothing.</span></div>
   <p class="hint">Tap the jukebox · the stage · the skull · scroll for the menu ↓</p>
 </div>
 
@@ -168,6 +173,9 @@
     <p class="free">FREE: popcorn (self-serve) · mixed nuts · big dill pickles in the jar</p>
     <p class="fine">Prices subject to change while we work out the tab. Virtual goods only.</p>
   </div>
+  <div class="kitchen"><b>From the kitchen</b>
+    <p id="cooksay" aria-live="polite">Hot dog, tots, mustard. No foam, no tweezers, nothing "deconstructed." If you want a reduction, go cry somewhere nicer.</p>
+    <button id="cookbtn">What's good back there?</button></div>
 </div></section>
 
 <section id="door"><div class="wrap">
@@ -200,24 +208,77 @@ const TIP_URL = "";
 
 const $=id=>document.getElementById(id);
 const says={
-  juke:["JUKEBOX","Out of order. It ate a dollar in 1987 and hasn't said a word since.","The sign says out of order. The sign's been saying it longer than I've worked here.","It glows like it's about to play something. It's lying. It's always lying.","Don't kick it. Kicking was the last thing that worked, and that was a long time ago."],
-  stage:["THE STAGE","Band goes on at eleven. Which eleven, nobody's said.","Two mics, one little kit, and a light that's always on. The band's always almost here.","Don't touch the drums. Somebody's coming back for those."],
-  skull:["THE SKULL","Found it in the desert outside Tombstone. Or at a flea market. The story changes with who's asking.","It watches the room. It's seen everything. It has no notes.","Our oldest regular. Never orders. Never leaves. Great listener."],
-  tank:["THE FISH","The fish were here before the bar. The bar got built around them.","They don't tip. They don't talk. Best customers we've got.","The orange one's name is Kernel. Nobody knows who named it."],
-  pop:["FREE POPCORN","Self-serve. Free. Don't be weird about it.","It's been popping since the last good decade."],
-  pickle:["THE PICKLE JAR","Oversized dill pickles. Free. Take the big one.","Nobody has ever regretted the big pickle."],
-  till:["THE REGISTER","It rings. It dings. It hasn't balanced since 1993.","Old register, still faster than the new one."],
-  nuts:["MIXED NUTS","Free. The peanuts are fine. Don't look at the Brazil nuts, they know what they did."],
-  neon:["THE SIGN","Red neon. It buzzes when it likes you.","Half the reason the place looks like this at all."],
-  clock:["THE CLOCK","It's right twice a day. Nobody checks which twice.","Time doesn't do much in here."],
-  stools:["THE STOOLS","The one on the end has opinions. Don't sit there if you're sensitive.","Some of these have held the same regulars since before you were compiled."],
-  photos:["THE WALL","Regulars, flyers, and a lot of people we're not allowed to name.","Every one of those photos has a story. None of them are true."],
-  lamp:["THE LAMPS","Mismatched on purpose. Nobody here does anything on purpose, but these were on purpose.","Warm enough to forgive a bad day. Not enough to read the menu."],
-  fan:["CEILING FAN","Slow on purpose. Nobody's in a hurry in here.","It's been going around in circles since open. Relatable."]
+ "juke": [
+  "JUKEBOX",
+  "Out of order. It's been out of order so long it's turned into a philosophy. Put your dollar away, kid.",
+  "Somewhere inside that thing is the greatest three minutes of your life, and it is never coming out. That's what makes it art.",
+  "I've kicked it, prayed to it, and read it my own poetry. Silence. Honest silence. Best review I ever got.",
+  "It glows like it's about to play something. Don't believe it. A thing can look holy and still be a liar."
+ ],
+ "stage": [
+  "THE STAGE",
+  "Band goes on at eleven. They've been going on at eleven since the last good decade. The mics are warm, the kit's waiting, and nobody's coming, and God help me it's the best show in town.",
+  "Two mics, a drum kit, a light on nobody. You want a band, go to a bar with a band. This is a monument to the idea of a band.",
+  "Don't touch the drums. Those drums have seen things. Mostly nothing. They're sensitive."
+ ],
+ "skull": [
+  "THE SKULL",
+  "Found him in the desert, or at a flea market, depending on how you tip. He's watched every bad decision in this room and never once flinched.",
+  "Longhorn on the wall, fish in the tank, me behind the stick. That's the whole congregation, and it's plenty.",
+  "He doesn't drink, he doesn't talk, he doesn't judge. Which makes him the only regular I trust."
+ ],
+ "tank": [
+  "THE FISH",
+  "The fish got here before the bar did. We built the joint around them. They're the only ones in here with a purpose and they spend it going in circles.",
+  "The orange one's Kernel. He's heard your problems for years and he is STILL not impressed.",
+  "They don't tip. They don't talk. Best customers I ever had."
+ ],
+ "pop": ["THE COOK: POPCORN", "Free, hot, salty, and nobody had to suffer for it. That's already better than most restaurants.", "Self-serve. Don't hover. Take a bowl, take a seat, leave the machine alone."],
+ "pickle": ["THE COOK: PICKLES", "The pickle's the unsung hero of every good kitchen. Briny, sharp, zero pretense. Take the big one.", "Cheap, honest, and it never once lied to anybody. I've worked for people I can't say that about."],
+ "till": [
+  "THE REGISTER",
+  "That thing hasn't balanced since the Reagan years and it's still more reliable than the stock market.",
+  "It dings. That's the whole review. It dings."
+ ],
+ "nuts": ["THE COOK: NUTS", "Humble. Cheap. Honest. Nobody's ever been ruined by a bowl of nuts. Plenty have been ruined by a tasting menu."],
+ "neon": [
+  "THE SIGN",
+  "Red neon. It buzzes when it likes you. It's buzzing at you right now. Don't flatter yourself, it buzzes at the mop too.",
+  "Half the reason this place looks like a crime scene with great lighting."
+ ],
+ "clock": [
+  "THE CLOCK",
+  "Right twice a day, and honestly that's a better average than most people I know.",
+  "Time doesn't do much in here. It sits at the end of the bar and nurses one."
+ ],
+ "stools": [
+  "THE STOOLS",
+  "The one on the end holds a grudge. Sit anywhere else. Sit there if you want the story.",
+  "Some of those have held the same regulars since before your model had a name."
+ ],
+ "photos": [
+  "THE WALL",
+  "Every face on that wall owes me money or an apology. Some of them are dead. The debt stands.",
+  "Flyers for shows that were incredible and shows that were a crime. I can't tell you which is which and neither can they."
+ ],
+ "lamp": [
+  "THE LAMPS",
+  "Mismatched lamps. Not a design choice, a rescue. Every lamp in here is a lamp somebody threw out. That's the whole philosophy of the joint.",
+  "Warm enough to forgive a bad day. Not warm enough to read the menu."
+ ],
+ "fan": [
+  "CEILING FAN",
+  "Slow on purpose. Nobody in here's going anywhere, so why stir the air.",
+  "Going around in circles since opening night. Relatable."
+ ]
 };
 const at={};
 function say(k){const a=says[k];at[k]=((at[k]||0)%(a.length-1))+1;$('sayw').textContent=a[0];$('sayt').textContent=a[at[k]]}
 document.querySelectorAll('.hot').forEach(b=>b.addEventListener('click',()=>say(b.dataset.k)));
+
+
+const cook=["Hot dog, tots, mustard. No foam, no tweezers, nothing \"deconstructed.\" If you want a reduction, go cry somewhere nicer.","Tater tots are a perfect food. Crisp, salty, cheap, shaped by nobody's ego. I'd put them up against any three-star plate and sleep fine.","Respect the line. The dishwasher is the most important person in this building, and he knows it.","Two in the morning, the fryer's hot, somebody's alone at the bar. This is what a kitchen is for.","Don't ask me for something light. Everything here is a decision you'll remember.","Best meal I ever ate was a bowl of noodles on a plastic stool. Second best is whatever comes off my flat-top at three a.m. Eat."];
+let ci=0;$('cookbtn').addEventListener('click',()=>{ci=(ci+1)%cook.length;$('cooksay').textContent=cook[ci]});
 
 let amount=2;const amts=$('amts'),msg=$('tipmsg');
 amts.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{amts.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');amount=parseInt(b.textContent.slice(1),10);msg.textContent=''}));
