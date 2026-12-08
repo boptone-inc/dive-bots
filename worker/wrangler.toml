@@ -2,6 +2,9 @@ name = "divebots-api"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
 
+# Keep variables and secrets set in the Cloudflare dashboard when Git redeploys.
+keep_vars = true
+
 # Create the database once:  npx wrangler d1 create divebots
 # then paste the database_id it prints right here.
 [[d1_databases]]
