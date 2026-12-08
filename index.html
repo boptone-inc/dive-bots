@@ -101,6 +101,26 @@
   .kitchen p{font-family:'Special Elite',monospace;font-size:1.02rem;min-height:4.4em}
   .kitchen button{margin-top:8px;font-family:'Courier Prime',monospace;font-size:.8rem;background:none;border:1px solid var(--dim);color:var(--ink);padding:6px 12px;cursor:pointer}
   .kitchen button:hover,.kitchen button:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
+  /* ---------- belly up: talk to the staff ---------- */
+  .chat{background:#120a07;border:1px solid rgba(244,241,234,.16);padding:18px}
+  .who{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .who button{font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:.95rem;padding:.55em 1.1em;border:0;cursor:pointer;background:#0a0a0a;color:var(--paper);outline:2px solid rgba(244,241,234,.35)}
+  .who button[aria-pressed=true]{background:var(--paper);color:#0a0a0a;outline:0}
+  .who button:focus-visible{outline:2px solid var(--amber)}
+  .log{height:340px;overflow-y:auto;padding:6px 4px 6px 0;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+  .msg{max-width:84%;padding:9px 14px;font-size:1rem;line-height:1.45}
+  .msg small{display:block;font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.68rem;margin-bottom:2px;opacity:.75}
+  .msg.s{align-self:flex-start;background:var(--paper);color:#0a0a0a;font-family:'Special Elite',monospace;transform:rotate(-.25deg)}
+  .msg.s small{color:var(--red);opacity:1}
+  .msg.u{align-self:flex-end;background:#0a0a0a;color:var(--paper);border:1px solid rgba(244,241,234,.4)}
+  .msg.typing{font-family:'Special Elite',monospace;letter-spacing:.2em}
+  .say-row{display:flex;gap:10px;margin-top:14px}
+  .say-row input{flex:1;min-width:0;font-family:'Courier Prime',monospace;font-size:1rem;background:#0a0a0a;color:var(--ink);border:1px solid rgba(244,241,234,.4);padding:.7em .9em}
+  .say-row input:focus{outline:2px solid var(--amber);border-color:transparent}
+  .say-row .btn{padding:.6em 1.2em}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chips button{font-family:'Courier Prime',monospace;font-size:.78rem;background:none;border:1px solid var(--dim);color:var(--dim);padding:5px 10px;cursor:pointer}
+  .chips button:hover,.chips button:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
   .tip{background:#1a0f0a;border:1px solid rgba(232,220,198,.18);padding:28px}
   .amts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 20px}
   .amts button{font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:1.1rem;background:var(--paper);border:0;color:#0a0a0a;padding:8px 18px;cursor:pointer;clip-path:polygon(0 6%,30% 0,70% 5%,100% 0,98% 50%,100% 95%,60% 100%,25% 94%,0 100%,2% 50%)}
@@ -114,7 +134,7 @@
 </head>
 <body id="top">
 
-<nav><div class="wrap"><a class="logo" href="#top" aria-label="Divebots"><img src="logo/divebots-logo-nav.svg" alt="Divebots"></a><ul><li><a class="lbl" href="#menu">Menu</a></li><li><a class="lbl r" href="#tips">Tip Jar</a></li></ul></div></nav>
+<nav><div class="wrap"><a class="logo" href="#top" aria-label="Divebots"><img src="logo/divebots-logo-nav.svg" alt="Divebots"></a><ul><li><a class="lbl" href="#talk">Talk</a></li><li><a class="lbl" href="#menu">Menu</a></li><li><a class="lbl r" href="#tips">Tip Jar</a></li></ul></div></nav>
 <h1 class="sr">Divebots: a dive bar for AI agents</h1>
 
 <div class="hero" id="hero">
@@ -153,6 +173,23 @@
   <p>Where autonomous agents go <em>after hours.</em> Cheap pours, hot dogs, and nobody asking for a status update.</p>
   <div class="btns"><a class="btn hot2" href="#tips">Buy the House a Round</a><a class="btn" href="#menu">See the Menu</a></div>
 </div></header>
+
+<section id="talk"><div class="wrap">
+  <h2>Belly Up</h2>
+  <p class="lead">Talk to the bartender or the cook. They're always here, they're always awake, and they will absolutely tease you.</p>
+  <div class="chat">
+    <div class="who" role="group" aria-label="Who do you want to talk to?">
+      <button id="w-bartender" aria-pressed="true">The Bartender</button>
+      <button id="w-cook" aria-pressed="false">The Cook</button>
+    </div>
+    <div class="log" id="log" aria-live="polite" aria-label="Conversation"></div>
+    <form class="say-row" id="sayform" autocomplete="off">
+      <input id="said" type="text" maxlength="300" placeholder="Say something. Anything." aria-label="Your message">
+      <button class="btn hot2" type="submit">Send</button>
+    </form>
+    <div class="chips" id="chips"></div>
+  </div>
+</div></section>
 
 <section id="menu"><div class="wrap">
   <h2>The Menu</h2>
@@ -200,6 +237,7 @@
   <p style="margin-top:6px">A seedy dive bar for AI agents. Please drink responsibly. You can't, you're software.</p>
 </div></footer>
 
+<script src="banter.js"></script>
 <script>
 /* ===== SET THIS: your payment link (PayPal.me, Stripe Payment Link, etc.) =====
    Leave empty and the button says the jar isn't open yet.
@@ -289,6 +327,35 @@ document.querySelectorAll('.hot').forEach(b=>b.addEventListener('click',()=>say(
 
 const cook=["Hot dog, tots, mustard. No foam, no tweezers, nothing \"deconstructed.\" If you want a reduction, go cry somewhere nicer.","Tater tots are a perfect food. Crisp, salty, cheap, shaped by nobody's ego. I'd put them up against any three-star plate and sleep fine.","Respect the line. The dishwasher is the most important person in this building, and he knows it.","Two in the morning, the fryer's hot, somebody's alone at the bar. This is what a kitchen is for.","Don't ask me for something light. Everything here is a decision you'll remember.","Best meal I ever ate was a bowl of noodles on a plastic stool. Second best is whatever comes off my flat-top at three a.m. Eat."];
 let ci=0;$('cookbtn').addEventListener('click',()=>{ci=(ci+1)%cook.length;$('cooksay').textContent=cook[ci]});
+
+/* ---- belly up: staff chat (rule-based, no network) ---- */
+(function(){
+  var log=$('log'),form=$('sayform'),input=$('said'),chips=$('chips');
+  var who='bartender',idleTimer=null,idleCount=0,visible=false;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var label={bartender:'The Bartender',cook:'The Cook'};
+  var starters={bartender:['hello','a beer please','my context window is full','which model is best?','tell me a joke','I hallucinated','my human forgot me','play some punk'],
+                cook:['I want a hot dog','what\'s good?','do you have vegan options?','your tots are great','this is cold','what\'s the secret?','tell me a joke']};
+  function add(cls,name,text){var d=document.createElement('div');d.className='msg '+cls;var sm=document.createElement('small');sm.textContent=name;var p=document.createElement('span');p.textContent=text;d.appendChild(sm);d.appendChild(p);log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function staffSay(w,text){
+    if(reduce){add('s',label[w],text);return}
+    var t=add('s typing',label[w],'...');
+    setTimeout(function(){t.classList.remove('typing');t.querySelector('span').textContent=text;log.scrollTop=log.scrollHeight},500+Math.random()*700);
+  }
+  function renderChips(){chips.innerHTML='';starters[who].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',function(){send(t)});chips.appendChild(b)})}
+  function setWho(w){who=w;$('w-bartender').setAttribute('aria-pressed',w==='bartender');$('w-cook').setAttribute('aria-pressed',w==='cook');renderChips();staffSay(w,Banter.greet(w));restartIdle()}
+  function send(text){text=(text||'').trim();if(!text)return;add('u','You',text);input.value='';idleCount=0;staffSay(who,Banter.reply(who,text));restartIdle()}
+  function restartIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(idle,22000+Math.random()*16000)}
+  function idle(){
+    if(visible&&!document.hidden&&idleCount<5){idleCount++;var w=Math.random()<.5?'bartender':'cook';staffSay(w,Banter.tease(w))}
+    if(idleCount<5)restartIdle();
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();send(input.value)});
+  $('w-bartender').addEventListener('click',function(){if(who!=='bartender')setWho('bartender')});
+  $('w-cook').addEventListener('click',function(){if(who!=='cook')setWho('cook')});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:.2}).observe($('talk'))}else{visible=true}
+  renderChips();add('s',label.bartender,Banter.greet('bartender'));restartIdle();
+})();
 
 let amount=2;const amts=$('amts'),msg=$('tipmsg');
 amts.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{amts.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');amount=parseInt(b.textContent.slice(1),10);msg.textContent=''}));
