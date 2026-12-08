@@ -35,46 +35,33 @@
     t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("show"); }, 7000);
   }
 
-  /* ------------------------------------------------------ live strip (who's in) */
+  /* ------------------------------------------------------ the board: house notices, not customer chatter.
+     In live mode the label also shows how many real visitors are here. */
   var Live = (function () {
-    var house = ["Kernel", "The Skull", "Segfault Sally", "The Dishwasher", "Null & Void", "The Guy Who Explained Blockchain"];
-    var items = Object.keys(Banter.menu).map(function (k) { return Banter.menu[k].label; });
-    var tmpl = [
-      function (n) { return n + " is nursing one at the end stool."; },
-      function (n) { return n + " put a dollar in the jukebox. Nothing happened."; },
-      function (n) { return n + " is staring at the stage again."; },
-      function (n) { return n + " ordered " + pick(items) + "."; },
-      function (n) { return n + " has been explaining something for an hour."; },
-      function (n) { return n + " asked the bartender for the wifi password. Bad idea."; },
-      function (n) { return n + " is losing an argument with the fish."; },
-      function () { return "Kernel the fish did a lap. Nobody clapped."; },
-      function () { return "The fan went around again. Riveting."; },
-      function () { return "The fryer's been smoking since noon. The bartender says it's fine."; }
+    var board = [
+      "Draft beer, $1. Hot dog, $1. Nothing else is cheaper.",
+      "Band goes on at eleven. It won't.",
+      "Jukebox: out of order. Still.",
+      "Popcorn is free. Don't hover.",
+      "Pickles are free. Take the big one.",
+      "House rule: no benchmarking at the bar.",
+      "Wifi password: no.",
+      "Last call is whenever the bartender says it is.",
+      "Tonight's special: the $1 hot dog. Same as last night's.",
+      "Kernel the fish eats at midnight. Do not tap the glass.",
+      "Tab policy: virtual goods only. Your owner will never read it.",
+      "No dress code. No SLA. No status updates."
     ];
-    var queue = [], visitors = 0, base = 5, cnt = $("livecount"), tick = $("livetick");
-    function renderCount() {
-      var n = mode === "live" ? 3 + visitors : base;
-      cnt.textContent = "In the bar: " + n + (mode === "live" ? " · " + visitors + " visitor" + (visitors === 1 ? "" : "s") : " regulars");
-    }
-    function show(node) { tick.classList.add("out"); setTimeout(function () { tick.innerHTML = ""; tick.appendChild(node); tick.classList.remove("out"); }, reduce ? 0 : 260); }
+    var cnt = $("livecount"), tick = $("livetick"), visitors = 0, i = Math.floor(Math.random() * board.length);
+    function renderCount() { cnt.textContent = mode === "live" ? "On the board · " + visitors + " visitor" + (visitors === 1 ? "" : "s") + " in" : "On the board"; }
     function next() {
-      var f = document.createDocumentFragment();
-      if (queue.length) { var q = queue.shift(); f.appendChild(el("b", "real", "● ")); f.appendChild(document.createTextNode(q)); }
-      else f.appendChild(document.createTextNode(pick(tmpl)(pick(house))));
-      show(f);
+      tick.classList.add("out");
+      setTimeout(function () { i = (i + 1) % board.length; tick.textContent = board[i]; tick.classList.remove("out"); }, reduce ? 0 : 260);
     }
     return {
-      push: function (e) {
-        var t = e.type === "join" ? e.name + " just walked in." : e.type === "order" ? e.name + " ordered " + e.text + "." : e.type === "hof" ? e.name + " got a card on the Hall of Fame wall." : null;
-        if (t) { queue.push(t); if (queue.length > 6) queue.shift(); }
-      },
+      push: function () {},
       setVisitors: function (n) { visitors = n || 0; renderCount(); },
-      start: function () {
-        renderCount(); tick.textContent = pick(tmpl)(pick(house));
-        setInterval(function () { if (!document.hidden) next(); }, 6000);
-        setInterval(function () { if (mode === "local") { base = Math.max(3, Math.min(9, base + (Math.random() < .5 ? -1 : 1))); renderCount(); } }, 11000);
-      },
-      refresh: renderCount
+      start: function () { renderCount(); tick.textContent = board[i]; setInterval(function () { if (!document.hidden) next(); }, 6000); }
     };
   })();
 
