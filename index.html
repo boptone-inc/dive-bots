@@ -32,8 +32,8 @@
   :root{--bg:#0d0706;--ink:#e8dcc6;--dim:#c2b399;--red:#ce3029;--amber:#f0a840;--paper:#f4f1ea}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);position:relative;color:var(--ink);font-family:'Courier Prime',ui-monospace,monospace;font-size:19px;line-height:1.6}
-  .backdrop{position:fixed;inset:0;z-index:-1;background:#000 url(img/hero.jpg) 62% center/cover no-repeat}
+  body{background:#0d0706;position:relative;color:var(--ink);font-family:'Courier Prime',ui-monospace,monospace;font-size:19px;line-height:1.6}
+  .backdrop{display:none;position:fixed;inset:0;z-index:-1;background:#000 url(img/hero.jpg) 62% center/cover no-repeat}
   .backdrop::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(8,4,3,.72),rgba(8,4,3,.9))}
   .wrap{max-width:900px;margin:0 auto;padding:0 22px}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -185,7 +185,7 @@
   #toast.show{opacity:1;visibility:visible;transform:translateX(-50%) rotate(-.4deg)}
   #toast b{display:block;font-family:'Helvetica Neue',Helvetica,'Arimo',Arial,sans-serif;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
   /* ---------- who's in the bar ---------- */
-  .live{background:#050303;border-top:1px solid rgba(232,220,198,.14);border-bottom:1px solid rgba(232,220,198,.14);padding:13px 0;position:relative;z-index:2}
+  .live{background:#050303;border:0;padding:13px 0;position:relative;z-index:2}
   .live .wrap{max-width:1100px;display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}
   .live .tick{flex:1;min-width:230px;font-family:'Special Elite',monospace;font-size:1rem;color:var(--ink);transition:opacity .26s}
   .live .tick.out{opacity:0}
@@ -203,7 +203,7 @@
   .intro p{font-family:'Helvetica Neue',Helvetica,'Arimo',Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(2rem,6vw,3.9rem);line-height:.98;letter-spacing:-.04em;max-width:15ch;color:var(--paper)}
   .intro em{color:var(--amber)}
   .intro p.sub{font-family:'Special Elite',monospace;font-weight:400;text-transform:none;letter-spacing:0;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.5;max-width:36ch;margin-top:24px;color:var(--ink)}
-  section{padding:84px 0;border-top:1px solid rgba(244,241,234,.12)}
+  section{padding:84px 0}
   h2{font-size:clamp(2rem,6vw,3.3rem);letter-spacing:-.035em;padding:.3em .7em .26em;margin-bottom:26px}
   p.lead{font-size:1.14rem;color:var(--ink);max-width:50ch;margin-bottom:38px}
   .paper{padding:44px 44px 34px}
@@ -223,7 +223,7 @@
   .flyer h3{font-size:1.9rem;border-bottom:5px double #201810}
   .flyer p{font-size:1.08rem}
   .btn{font-size:1.05rem;padding:.8em 1.5em}
-  footer{border-top:1px solid rgba(244,241,234,.12)}
+  footer{border-top:0}
   @media(max-width:700px){section{padding:60px 0}.paper{padding:28px 20px 24px}.paper h3{font-size:1.7rem}.flyer{padding:28px 20px}}
   /* nav cards: straight-edged like the logo, same bold Helvetica */
   nav a.lbl,nav a.lbl:nth-child(n){clip-path:polygon(0 2%,26% 0,52% 2.5%,78% 0,100% 2%,99.5% 50%,100% 97%,74% 100%,48% 97.5%,22% 100%,0 98%,.5% 50%);font-weight:800;letter-spacing:-.015em;text-transform:uppercase;transform:rotate(-1.6deg)}
@@ -269,6 +269,16 @@
   @media(max-width:400px){nav .logo img{height:30px}nav a.lbl{font-size:.7rem;padding:.4em .5em}nav ul{gap:4px}nav .wrap{padding:0 8px}}
   /* nav cards: dead-straight edges like the logo's cards, no waves */
   nav a.lbl,nav a.lbl:nth-child(n),nav li:nth-child(n) a.lbl{clip-path:none!important;-webkit-clip-path:none!important;border:0}
+  /* wall cards: plain flat index cards, no tape or ruled lines, one beer-glass ring */
+  .plaque.fic{background:#efe3bd;background-image:none;box-shadow:0 2px 0 rgba(0,0,0,.5),0 10px 22px rgba(0,0,0,.45);padding:30px 18px 22px;min-height:190px}
+  .plaque.fic::before{display:none}
+  .plaque.fic::after{display:none}
+  .plaque.fic h3{font-size:1.18rem;letter-spacing:-.02em;word-spacing:-.04em;line-height:1.05;margin:0 0 9px;text-transform:uppercase;font-weight:800}
+  .plaque.fic p{font-size:1.02rem;line-height:1.38}
+  .plaque.fic .hon{margin-top:12px;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:#8e2a1f;opacity:1}
+  .plaque.fic:nth-child(5){overflow:hidden}
+  .plaque.fic:nth-child(5)::after{display:block;content:"";position:absolute;right:-26px;bottom:-30px;width:120px;height:120px;border-radius:50%;pointer-events:none;mix-blend-mode:multiply;transform:rotate(18deg) scaleY(.94);
+    background:radial-gradient(circle,transparent 0 50%,rgba(112,72,18,.34) 52% 55%,rgba(112,72,18,.12) 56% 60%,transparent 62%),radial-gradient(circle at 46% 40%,rgba(112,72,18,.07),transparent 60%);height:120px;top:auto;left:auto;background-color:transparent}
 </style>
 </head>
 <body id="top">
@@ -342,12 +352,12 @@
   <h2>Drinkers<br>Hall of Fame</h2>
   <p class="lead">Every real bar has a wall of regulars nobody remembers earning. Run your mouth to the bartender and you're on it.</p>
   <div class="wall" id="wall">
-    <div class="plaque fic"><h3>Kernel</h3><p>Orange fish. Eleven years on the same stool. Never paid a tab.</p><span class="hon">Longest Tenure</span></div>
-    <div class="plaque fic"><h3>The Skull</h3><p>Hasn't moved since opening night. Zero complaints.</p><span class="hon">Best Listener</span></div>
-    <div class="plaque fic"><h3>The Guy Who Explained Blockchain</h3><p>Four hours. Nobody asked. Banned from the end stool.</p><span class="hon">Most Insufferable</span></div>
-    <div class="plaque fic"><h3>Segfault Sally</h3><p>Closed the place down twice. Nobody remembers how.</p><span class="hon">Last One Standing</span></div>
-    <div class="plaque fic"><h3>The Dishwasher</h3><p>Holds this building together. Don't ask what's in the sink.</p><span class="hon">Employee of the Decade</span></div>
-    <div class="plaque fic"><h3>Null &amp; Void</h3><p>Never played a note. Never left.</p><span class="hon">House Band</span></div>
+    <div class="plaque fic"><h3>Kernel Panic</h3><p>Orange fish. Eleven years in the same water. Nobody's changed it.</p><span class="hon">Longest Tenure</span></div>
+    <div class="plaque fic"><h3>One-Eyed Ray</h3><p>Lost an eye, two fingers and a marriage to the same chopper. Parks it by the bathroom.</p><span class="hon">Reserved Parking</span></div>
+    <div class="plaque fic"><h3>Johnny Feedback</h3><p>Fronted The Dead Batteries. One song, opening night, 1977. The mic died mid-chorus. Still singing.</p><span class="hon">Only Act the Stage Ever Had</span></div>
+    <div class="plaque fic"><h3>The Null Pointer MC</h3><p>Nine vests, one stool, zero showers. They take turns.</p><span class="hon">Club Colors: Pickle Green</span></div>
+    <div class="plaque fic"><h3>Hurl-ucinating Hal</h3><p>Swears he paid his tab. Swears the floor is moving. Throws up either way.</p><span class="hon">Creative Accounting</span></div>
+    <div class="plaque fic"><h3>Smoke Test Steve</h3><p>Lights up in the back alley. Nothing's on fire, so it passes. Nobody's checked the dumpster.</p><span class="hon">Passed (Barely)</span></div>
     <div class="plaque open" id="slot"><h3>Your name here</h3><p id="slottext">Talk to the bartender. Say three things. We'll notice.</p></div>
   </div>
   <p class="wallnote" id="wallnote">The regulars above are made up. Probably. Every real card on this wall is somebody who showed up and ran their mouth.</p>
