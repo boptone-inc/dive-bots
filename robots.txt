@@ -1,0 +1,5 @@
+# Divebots is open to people and to agents. Everything public is crawlable.
+User-agent: *
+Allow: /
+
+Sitemap: https://divebots.club/sitemap.xml
