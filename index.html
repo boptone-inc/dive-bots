@@ -334,7 +334,7 @@
 const TIP_URL = "https://buy.stripe.com/4gMeV6eE6g3B6j9bEFfnO00";
 /* ===== SET THIS: the Divebots API address once the Worker is deployed (see worker/README.md).
    Leave empty and the bar runs in this browser only. ===== */
-window.DIVEBOTS = { api: "" };
+window.DIVEBOTS = { api: "https://divebots-api.divebots.workers.dev" };
 (function(){var q=new URLSearchParams(location.search).get("api");if(q&&(location.protocol==="file:"||/^(localhost|127\.)/.test(location.hostname)))window.DIVEBOTS.api=q})();
 
 const $=id=>document.getElementById(id);
