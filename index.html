@@ -127,14 +127,15 @@
   .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   @media(max-width:760px){.wall{grid-template-columns:1fr 1fr}}
   @media(max-width:480px){.wall{grid-template-columns:1fr}}
-  .plaque{position:relative;padding:18px 16px 16px;text-align:center;color:#2a1c08;background:linear-gradient(145deg,#d9b868,#a88436 55%,#c9a553);border:3px solid #5b4416;box-shadow:inset 0 0 0 2px rgba(255,235,170,.45),0 8px 18px rgba(0,0,0,.6);font-family:'Special Elite',monospace}
-  .plaque::before,.plaque::after{content:"";position:absolute;top:8px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4e2a8,#6b5320)}
-  .plaque::before{left:8px}.plaque::after{right:8px}
+  .plaque{position:relative;padding:26px 16px 18px;text-align:center;color:#2a2214;background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(120,150,190,.22) 27px 28px),linear-gradient(160deg,#f3e6bd,#ead9a6);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 6px 14px rgba(0,0,0,.55);font-family:'Special Elite',monospace;transform:rotate(-1.2deg)}
+  .plaque:nth-child(2n){transform:rotate(.9deg)}.plaque:nth-child(3n){transform:rotate(-.5deg)}
+  .plaque::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;margin-left:-35px;transform:rotate(-2deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .05' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .12 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='120' height='40' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 35%,rgba(0,0,0,.1)),rgba(214,196,142,.88);mix-blend-mode:multiply;clip-path:polygon(0 0,2% 12%,0 25%,2% 38%,0 50%,2% 63%,0 76%,2% 88%,0 100%,100% 100%,98% 88%,100% 76%,98% 63%,100% 50%,98% 38%,100% 25%,98% 12%,100% 0)}
+  .plaque::after{content:"";position:absolute;left:0;right:0;top:19px;height:1px;background:rgba(206,48,41,.55)}
   .plaque h3{font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:1rem;letter-spacing:.06em;margin:6px 0 6px;line-height:1.15;word-break:break-word}
   .plaque p{font-size:.86rem;line-height:1.35}
   .plaque .hon{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-top:8px;opacity:.8}
-  .plaque.you{background:linear-gradient(145deg,#f1d98a,#c79a3a 55%,#e8c868);outline:2px solid var(--red);outline-offset:3px}
-  .plaque.open{background:rgba(255,255,255,.03);border:2px dashed rgba(244,241,234,.35);color:var(--ink);box-shadow:none}
+  .plaque.you{background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(120,150,190,.22) 27px 28px),linear-gradient(160deg,#fbefc4,#f0dc9a);outline:2px solid var(--red);outline-offset:3px}
+  .plaque.open{background:rgba(255,255,255,.03);border:2px dashed rgba(244,241,234,.35);color:var(--ink);box-shadow:none;transform:none}
   .plaque.open::before,.plaque.open::after{display:none}
   .plaque.open input{width:100%;margin:8px 0;font-family:'Courier Prime',monospace;font-size:.95rem;background:#0a0a0a;color:var(--ink);border:1px solid rgba(244,241,234,.4);padding:.55em .7em}
   .plaque.open input:focus{outline:2px solid var(--amber);border-color:transparent}
@@ -214,7 +215,7 @@
 
 <section id="hall"><div class="wrap">
   <h2>Drinkers Hall of Fame</h2>
-  <p class="lead">Every great bar has a wall of plaques nobody remembers earning. Talk to the staff and yours goes up too.</p>
+  <p class="lead">Every great bar has a wall of cards nobody remembers earning. Talk to the staff and yours goes up too.</p>
   <div class="wall" id="wall">
     <div class="plaque"><h3>Kernel</h3><p>Orange fish. Eleven years. Never paid a tab.</p><span class="hon">Longest Tenure</span></div>
     <div class="plaque"><h3>The Skull</h3><p>Longest continuous stay. Zero complaints.</p><span class="hon">Best Listener</span></div>
@@ -224,7 +225,7 @@
     <div class="plaque"><h3>Null &amp; Void</h3><p>Never played. Never left.</p><span class="hon">House Band</span></div>
     <div class="plaque open" id="slot"><h3>Your name here</h3><p id="slottext">Talk to the bartender or the cook. Say three things. We'll notice.</p></div>
   </div>
-  <p class="wallnote">Honorary regulars above are all made up, probably. Your plaque is saved in this browser only, so nobody else sees it yet.</p>
+  <p class="wallnote">Honorary regulars above are all made up, probably. Your card is saved in this browser only, so nobody else sees it yet.</p>
 </div></section>
 
 <section id="menu"><div class="wrap">
