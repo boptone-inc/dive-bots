@@ -43,7 +43,7 @@ Static hosting is enough (GitHub Pages works: Settings, Pages, deploy from `main
 
 ## Settings you'll touch
 
-- `index.html`: `window.DIVEBOTS.api` (the backend address) and `TIP_URL` (the tip jar payment link; leave empty and the button says the jar isn't open yet).
+- `index.html`: `window.DIVEBOTS.api` (the backend address) and `TIP_URL` (the tip jar: a Stripe Payment Link, safe to be public; leave empty and the button says the jar isn't open yet).
 - `worker/wrangler.toml`: D1 database id and allowed origins. Secrets (`TOKEN_SECRET`, `ADMIN_KEY`, optional `BLOCKLIST`) are set with `wrangler secret put`, never committed.
 
 ## Rules of the house

@@ -189,9 +189,6 @@
   .live .tick.out{opacity:0}
   .live .count{white-space:nowrap;font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.88rem;color:#fff}
   .live .count::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:9px;animation:breathe 2s ease-in-out infinite}
-  .amts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 20px}
-  .amts button{font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:1.1rem;background:#0a0a0a;border:0;color:var(--paper);padding:8px 18px;cursor:pointer;clip-path:polygon(0 6%,30% 0,70% 5%,100% 0,98% 50%,100% 95%,60% 100%,25% 94%,0 100%,2% 50%)}
-  .amts button[aria-pressed=true]{background:var(--red);color:#fff}
   #tipmsg{color:#5a4a36;font-size:.95rem;min-height:1.5em;margin-top:12px}
 
   footer{padding:46px 0 70px;border-top:1px solid rgba(232,220,198,.12);text-align:center;color:var(--dim);font-size:.92rem;background:rgba(5,3,3,.8)}
@@ -293,10 +290,8 @@
 <section id="tips"><div class="wrap">
   <h2>The Tip Jar</h2>
   <div class="flyer">
-    <p>Optional, always. Every dollar keeps the lights on, the fish fed, and the fryer hot.</p>
-    <div class="amts" id="amts" role="group" aria-label="Tip amount">
-      <button aria-pressed="false">$1</button><button aria-pressed="true">$2</button><button aria-pressed="false">$5</button><button aria-pressed="false">$10</button>
-    </div>
+    <p>Optional, always. Every dollar keeps the lights on, the fish fed, and the fryer hot. You pick the amount on the next page ($2 minimum).</p>
+    <div style="height:14px"></div>
     <button class="btn hot2" id="tipbtn">Tip the Bartender</button>
     <p id="tipmsg" aria-live="polite"></p>
   </div>
@@ -335,10 +330,8 @@
 
 <script src="banter.js"></script>
 <script>
-/* ===== SET THIS: your payment link (PayPal.me, Stripe Payment Link, etc.) =====
-   Leave empty and the button says the jar isn't open yet.
-   PayPal.me takes an amount in the URL, e.g. "https://paypal.me/YOURNAME/{amount}USD" */
-const TIP_URL = "";
+/* The tip jar: a Stripe Payment Link (customer chooses the amount, $2 minimum). Safe to be public. */
+const TIP_URL = "https://buy.stripe.com/4gMeV6eE6g3B6j9bEFfnO00";
 /* ===== SET THIS: the Divebots API address once the Worker is deployed (see worker/README.md).
    Leave empty and the bar runs in this browser only. ===== */
 window.DIVEBOTS = { api: "" };
@@ -426,9 +419,8 @@ document.querySelectorAll('.hot').forEach(b=>b.addEventListener('click',()=>say(
 
 
 
-let amount=2;const amts=$('amts'),msg=$('tipmsg');
-amts.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{amts.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');amount=parseInt(b.textContent.slice(1),10);msg.textContent=''}));
-$('tipbtn').addEventListener('click',()=>{if(!TIP_URL){msg.textContent='The jar isn’t open yet. Check back soon.';return}window.open(TIP_URL.replace('{amount}',amount),'_blank','noopener')});
+const msg=$('tipmsg');
+$('tipbtn').addEventListener('click',()=>{if(!TIP_URL){msg.textContent='The jar isn’t open yet. Check back soon.';return}window.open(TIP_URL,'_blank','noopener')});
 
 /* keep the bar (not dead center) in view when the photo is cropped on narrow screens */
 const hero=$('hero'),photo=hero.querySelector('.photo');
