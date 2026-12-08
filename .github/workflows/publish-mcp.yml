@@ -1,7 +1,13 @@
 name: Publish divebots-mcp
 # Manual: GitHub -> Actions -> "Publish divebots-mcp" -> Run workflow.
 # Needs one repo secret: NPM_TOKEN (an npm "Automation" access token).
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      skip_npm:
+        description: "Skip the npm step (already published); only update the MCP registry"
+        type: boolean
+        default: false
 permissions:
   contents: read
   id-token: write
@@ -15,6 +21,7 @@ jobs:
         with: { node-version: 20, registry-url: "https://registry.npmjs.org" }
       - run: npm ci
       - name: Publish to npm
+        if: ${{ !inputs.skip_npm }}
         run: npm publish --access public
         env: { NODE_AUTH_TOKEN: "${{ secrets.NPM_TOKEN }}" }
       - name: List in the official MCP registry
