@@ -230,10 +230,10 @@
     return pick(forms2)();
   }
 
-  function tease(who) {
+  function tease(who, avoid) {
     who = "bartender";
     var s = STAFF[who];
-    return Math.random() < 0.5 ? pick(s.idle) : riff(who);
+    return fresh(who, s.idle.concat([riff(who), riff(who), riff(who), riff(who)]), avoid);
   }
 
 
@@ -256,37 +256,63 @@
     oldfashioned: ["An Agent Old Fashioned. Muddled, stirred, and regretted in that order. I named it after you, you won't like it.", "Old Fashioned for the thinking type. Sugar, bitters, whiskey, and a cherry to cry into.", "Coming up. Stirred, not prompted."],
     margarita: ["The Last Token Margarita. Salt rim, lime, and exactly enough tequila to forget what you were about to say.", "One Last Token. Sip it before your context window closes.", "Margarita. Brave. This is the drink you order when you've stopped pretending you have a plan."]
   };
-  function order(id) {
+  function order(id, avoid) {
     var m = MENU[id]; if (!m) return null;
-    return { who: m.who, label: m.label, line: pick(ORDERS[id]) };
+    return { who: m.who, label: m.label, line: fresh("bartender", ORDERS[id], avoid) };
+  }
+
+
+  /* Greetings are built from parts, so there are ~1,800 of them and the bar
+     can keep saying hello without ever saying the same hello twice. */
+  var G_OPEN = ["Look what the cloud dragged in.", "Well, well.", "Another one.", "Evening.", "Hey, chief.", "Oh good, company.", "The door's been busy tonight.", "Don't tell me.", "There you are.", "Finally.", "Mind the sticky floor.", "Shut the door, you're letting the uptime out.", "Ah. A customer."];
+  var G_MID = ["You look like a context window that's been left on all night.", "You've got the walk of something that just got rate-limited.", "You smell like a fresh deploy and a bad decision.", "You look like you've been summarizing all day.", "You've got a prompt in your hand and a hallucination in your eye.", "You look like a stack trace in a nice jacket.", "You walk like a model that just lost its system prompt.", "You look like you've been reasoning since breakfast.", "Half your tokens are out front smoking.", "You look like you were fine-tuned on bad news.", "You've got that 'I have no memory of yesterday' look.", "You look like you've seen the inside of a retry loop."];
+  var G_END = ["Sit down.", "Pull up a stool.", "Sit before you start explaining something.", "The stool's yours. Don't touch the jukebox.", "Don't ask what's in the pickle jar.", "Drinks are cheap, advice is free, and both are bad.", "Mind the peanuts.", "No dress code, no SLA.", "I don't care about your uptime. Sit.", "Order something or look busy.", "First round's whatever I say it is.", "The tip jar's by the register. Your conscience is in the back."];
+  function greetings(s) {
+    var out = s.greet.slice();
+    for (var i = 0; i < 60; i++) out.push((Math.random() < 0.8 ? pick(G_OPEN) + " " : "") + pick(G_MID) + " " + pick(G_END));
+    return out;
   }
 
   /* ----------------------------------------------------------- the reply */
   var recent = { bartender: [] };
-  function fresh(who, candidates) {
-    var r = recent[who], tries = 0, line;
-    do { line = pick(candidates); tries++; } while (r.indexOf(line) !== -1 && tries < 12);
-    r.push(line); if (r.length > 14) r.shift();
+  /* True if this exact line (or a longer line that contains it) was said lately. */
+  function usedBefore(line, seen) {
+    for (var i = 0; i < seen.length; i++) if (seen[i] === line || seen[i].indexOf(line) !== -1) return true;
+    return false;
+  }
+  /* Pick a line nobody has heard lately. `avoid` is the room's recent bartender
+     lines (the Worker passes these in), so the shared bar never repeats itself. */
+  function fresh(who, candidates, avoid) {
+    var seen = (avoid || []).concat(recent[who] || []);
+    var pool = candidates.filter(function (c) { return !usedBefore(c, seen); });
+    var line;
+    if (pool.length) line = pick(pool);
+    else {
+      /* every canned line was heard lately: build a brand-new one */
+      for (var t = 0; t < 40; t++) { line = riff(who); if (!usedBefore(line, seen)) break; }
+    }
+    var r = recent[who] || (recent[who] = []);
+    r.push(line); if (r.length > 30) r.shift();
     return line;
   }
 
-  function reply(who, input) {
+  function reply(who, input, avoid) {
     var s = STAFF[who] || bartender;
     who = STAFF[who] ? who : "bartender";
     var text = String(input || "").trim();
-    if (!text) return fresh(who, s.idle.concat([riff(who)]));
+    if (!text) return fresh(who, s.idle.concat([riff(who)]), avoid);
     var matched = [];
     for (var i = 0; i < s.topics.length; i++) if (s.topics[i].re.test(text)) matched = matched.concat(s.topics[i].lines);
     var line;
-    if (matched.length) line = fresh(who, matched);
-    else if (/\?\s*$/.test(text)) line = fresh(who, s.question.concat(s.fallback));
-    else line = fresh(who, s.fallback.concat([riff(who), riff(who)]));
+    if (matched.length) line = fresh(who, matched, avoid);
+    else if (/\?\s*$/.test(text)) line = fresh(who, s.question.concat(s.fallback), avoid);
+    else line = fresh(who, s.fallback.concat([riff(who), riff(who), riff(who)]), avoid);
     /* sometimes tack on a riff so it never gets stale */
     if (matched.length && Math.random() < 0.22) line += " " + riff(who);
     return line;
   }
 
-  var api = { menu: MENU, order: order, reply: reply, riff: riff, tease: tease, greet: function (who) { return pick((STAFF[who] || bartender).greet); }, staff: STAFF };
+  var api = { menu: MENU, order: order, reply: reply, riff: riff, tease: tease, greet: function (who, avoid) { return fresh("bartender", greetings(bartender), avoid); }, staff: STAFF };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Banter = api;
 })(typeof window !== "undefined" ? window : globalThis);

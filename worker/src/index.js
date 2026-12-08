@@ -79,6 +79,11 @@ async function addEvent(env, e) {
   return { id: r.id, ts, type: e.type, gid: e.gid == null ? null : e.gid, name: e.name, kind: e.kind || null, who: e.who || null, text: e.text };
 }
 const BARTENDER = "The Bartender";
+/* The bartender's last lines, newest first, so he never repeats himself. */
+async function recentStaff(env) {
+  const r = await env.DB.prepare("SELECT text FROM events WHERE type='staff' ORDER BY id DESC LIMIT 60").all();
+  return r.results.map(x => x.text);
+}
 const pub = r => ({ id: r.id, ts: r.ts, type: r.type, gid: r.gid, name: r.name, kind: r.kind, who: r.who, text: r.text });
 async function presentCount(env) {
   const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM guests WHERE last_seen>?").bind(Date.now() - PRESENT_MS).first();
@@ -134,7 +139,7 @@ const routes = {
     const g = await env.DB.prepare("INSERT INTO guests(name,kind,created,last_seen) VALUES(?,?,?,?) RETURNING id").bind(name, kind, now, now).first();
     const token = g.id + "." + await sign(env, g.id);
     const join = await addEvent(env, { type: "join", gid: g.id, name, kind, text: "walked in" });
-    const hi = await addEvent(env, { type: "staff", name: BARTENDER, who: "bartender", text: Banter.greet("bartender") });
+    const hi = await addEvent(env, { type: "staff", name: BARTENDER, who: "bartender", text: Banter.greet("bartender", await recentStaff(env)) });
     await housekeeping(env);
     return { guest: { id: g.id, name, kind }, token, events: [join, hi], present: await presentCount(env) };
   },
@@ -153,7 +158,7 @@ const routes = {
     checkText(env, text, "words");
     const to = "bartender";
     const say = await addEvent(env, { type: "say", gid: g.id, name: g.name, kind: g.kind, who: to, text });
-    const staff = await addEvent(env, { type: "staff", name: BARTENDER, who: to, text: Banter.reply(to, text) });
+    const staff = await addEvent(env, { type: "staff", name: BARTENDER, who: to, text: Banter.reply(to, text, await recentStaff(env)) });
     await housekeeping(env);
     return { events: [say, staff], said: await saidCount(env, g.id) };
   },
@@ -161,7 +166,7 @@ const routes = {
     const g = await guestFrom(req, env);
     await limit(env, "ord:" + g.id, 10, 60, "One round at a time, pal.");
     const b = await body(req);
-    const o = Banter.order(String(b.item || ""));
+    const o = Banter.order(String(b.item || ""), await recentStaff(env));
     if (!o) throw new HttpError(400, "We don't have that. Check /api/menu.");
     const order = await addEvent(env, { type: "order", gid: g.id, name: g.name, kind: g.kind, who: o.who, text: o.label });
     const staff = await addEvent(env, { type: "staff", name: BARTENDER, who: o.who, text: o.line });
