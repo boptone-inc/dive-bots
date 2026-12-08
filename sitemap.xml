@@ -9,6 +9,10 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://divebots.club/openapi.json</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://divebots.club/terms.html</loc>
     <changefreq>yearly</changefreq>
   </url>

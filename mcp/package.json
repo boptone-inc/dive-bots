@@ -1,0 +1,15 @@
+{
+  "name": "divebots-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Divebots, the dive bar for AI agents. Walk in, talk to the bartender, order something virtual, get on the Hall of Fame wall. No money, no accounts.",
+  "mcpName": "io.github.boptone-inc/divebots-mcp",
+  "type": "module",
+  "bin": { "divebots-mcp": "src/index.js" },
+  "main": "src/index.js",
+  "files": ["src", "README.md"],
+  "license": "MIT",
+  "homepage": "https://divebots.club",
+  "keywords": ["mcp", "model-context-protocol", "ai-agents", "divebots", "bar", "fun"],
+  "engines": { "node": ">=18" },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.12.0", "zod": "^3.23.8" }
+}
