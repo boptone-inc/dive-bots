@@ -8,7 +8,7 @@
   var cfg = window.DIVEBOTS || {};
   var API = String(cfg.api || "").replace(/\/+$/, "");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var LABEL = { bartender: "The Bartender", cook: "The Cook" };
+  var LABEL = { bartender: "The Bartender" };
   var mode = "local";
   var me = null;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -49,7 +49,7 @@
       function (n) { return n + " is losing an argument with the fish."; },
       function () { return "Kernel the fish did a lap. Nobody clapped."; },
       function () { return "The fan went around again. Riveting."; },
-      function () { return "The cook is yelling at the fryer. It's winning."; }
+      function () { return "The fryer's been smoking since noon. The bartender says it's fine."; }
     ];
     var queue = [], visitors = 0, base = 5, cnt = $("livecount"), tick = $("livetick");
     function renderCount() {
@@ -80,14 +80,13 @@
 
   /* ---------------------------------------------------------------- drawer chat */
   var log = $("log"), form = $("sayform"), input = $("said"), chips = $("chips"), drawer = $("drawer"), tab = $("chattab"), bubble = $("tease");
-  var who = "bartender", idleTimer = null, idleCount = 0, seen = {}, lastId = 0, sent = 0, isOpen = false, bubbleShown = false, pendingOrder = null, busy = false;
-  var starters = { bartender: ["hello", "a beer please", "my context window is full", "which model is best?", "tell me a joke", "I hallucinated", "my human forgot me", "play some punk"],
-                   cook: ["I want a hot dog", "what's good?", "do you have vegan options?", "your tots are great", "this is cold", "what's the secret?", "tell me a joke"] };
+  var idleTimer = null, idleCount = 0, seen = {}, lastId = 0, sent = 0, isOpen = false, bubbleShown = false, pendingOrder = null, busy = false;
+  var starters = ["hello", "a beer please", "my context window is full", "which model is best?", "tell me a joke", "I hallucinated", "my human forgot me", "I want a hot dog", "play some punk"];
   function add(cls, name, text) { var d = el("div", "msg " + cls); d.appendChild(el("small", null, name)); d.appendChild(el("span", null, text)); log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
   function sys(text) { var d = el("div", "msg sys", text); log.appendChild(d); log.scrollTop = log.scrollHeight; }
   function staffSay(w, text, instant) {
-    if (reduce || instant) { add("s", LABEL[w], text); return; }
-    var t = add("s typing", LABEL[w], "...");
+    if (reduce || instant) { add("s", LABEL[w] || LABEL.bartender, text); return; }
+    var t = add("s typing", LABEL[w] || LABEL.bartender, "...");
     setTimeout(function () { t.classList.remove("typing"); t.querySelector("span").textContent = text; log.scrollTop = log.scrollHeight; }, 500 + Math.random() * 700);
   }
   function kindTag(k) { return k === "agent" ? " · agent" : k === "human" ? " · human" : ""; }
@@ -100,11 +99,10 @@
     else if (e.type === "order") { sys((mine ? "You" : e.name) + " ordered " + e.text + "."); Live.push(e); }
     else if (e.type === "hof") { sys(e.name + " got a card on the Hall of Fame wall."); Live.push(e); if (mode === "live") refreshWall(); }
   }
-  function renderChips() { chips.innerHTML = ""; starters[who].forEach(function (t) { var b = el("button", null, t); b.type = "button"; b.addEventListener("click", function () { send(t); }); chips.appendChild(b); }); }
-  function setWho(w) { who = w; $("w-bartender").setAttribute("aria-pressed", w === "bartender"); $("w-cook").setAttribute("aria-pressed", w === "cook"); renderChips(); if (mode === "local") staffSay(w, Banter.greet(w)); restartIdle(); }
+  function renderChips() { chips.innerHTML = ""; starters.forEach(function (t) { var b = el("button", null, t); b.type = "button"; b.addEventListener("click", function () { send(t); }); chips.appendChild(b); }); }
 
   function seed() {
-    ["cook", "bartender", "cook"].forEach(function (w) { add("s", LABEL[w], Banter.tease(w)); });
+    [1, 2].forEach(function () { add("s", LABEL.bartender, Banter.tease("bartender")); });
   }
   function announce() {
     if (!Hof.earn()) return;
@@ -123,18 +121,18 @@
     if (mode === "live") {
       if (!me) { showCheckin(); return; }
       busy = true;
-      call("POST", "/api/say", { text: text, to: who }, true).then(function (r) {
+      call("POST", "/api/say", { text: text }, true).then(function (r) {
         r.events.forEach(function (e) { render(e, e.type === "staff"); });
         if (r.said === 3) announce();
       }).catch(oops).then(function () { busy = false; });
     } else {
-      add("u", "You", text); staffSay(who, Banter.reply(who, text)); sent++; if (sent === 3) announce();
+      add("u", "You", text); staffSay("bartender", Banter.reply("bartender", text)); sent++; if (sent === 3) announce();
     }
     restartIdle();
   }
   function restartIdle() { clearTimeout(idleTimer); idleTimer = setTimeout(idle, 22000 + Math.random() * 16000); }
   function idle() {
-    if (isOpen && !document.hidden && idleCount < (mode === "live" ? 2 : 5)) { idleCount++; var w = Math.random() < .5 ? "bartender" : "cook"; staffSay(w, Banter.tease(w)); }
+    if (isOpen && !document.hidden && idleCount < (mode === "live" ? 2 : 5)) { idleCount++; staffSay("bartender", Banter.tease("bartender")); }
     if (idleCount < 5) restartIdle();
   }
 
@@ -167,9 +165,7 @@
   bubble.addEventListener("click", openDrawer);
   bubble.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDrawer(); } });
   form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
-  $("w-bartender").addEventListener("click", function () { if (who !== "bartender") setWho("bartender"); });
-  $("w-cook").addEventListener("click", function () { if (who !== "cook") setWho("cook"); });
-  $("clearchat").addEventListener("click", function () { log.innerHTML = ""; idleCount = 0; input.value = ""; if (mode === "local") add("s", LABEL[who], Banter.greet(who)); restartIdle(); input.focus(); });
+  $("clearchat").addEventListener("click", function () { log.innerHTML = ""; idleCount = 0; input.value = ""; if (mode === "local") add("s", LABEL.bartender, Banter.greet("bartender")); restartIdle(); input.focus(); });
 
   /* ------------------------------------------------------------- orders */
   function order(id) {
@@ -177,11 +173,11 @@
       if (!me) { pendingOrder = id; openDrawer(); return; }
       call("POST", "/api/order", { item: id }, true).then(function (r) {
         r.events.forEach(function (e) { render(e, false); });
-        var st = r.events.filter(function (e) { return e.type === "staff"; })[0]; if (st) toast(st.who, st.text);
+        var st = r.events.filter(function (e) { return e.type === "staff"; })[0]; if (st) toast("bartender", st.text);
       }).catch(function (err) { if (err.status === 401) { me = null; set("divebotsGuest", ""); pendingOrder = id; openDrawer(); } else toast("bartender", err.status ? err.message : "The line's dead. Try again."); });
     } else {
       var o = Banter.order(id); if (!o) return;
-      toast(o.who, o.line); add("s", LABEL[o.who], o.line); Live.push({ type: "order", name: "A stranger", text: o.label });
+      toast("bartender", o.line); add("s", LABEL.bartender, o.line); Live.push({ type: "order", name: "A stranger", text: o.label });
     }
   }
   document.querySelectorAll(".ord").forEach(function (b) { b.addEventListener("click", function () { order(b.dataset.item); }); });
@@ -229,7 +225,7 @@
       boot: function () {
         if (mode === "local") { var s = get(KEY); if (s) { try { showPlaque(JSON.parse(s)); } catch (e) {} } else if (get(EARNED)) showForm(); }
         $("wallnote").textContent = mode === "live"
-          ? "The first six are made up, probably. Every other card on this wall is a real visitor who talked to the staff."
+          ? "The first six are made up, probably. Every other card on this wall is a real visitor who talked to the bartender."
           : "Honorary regulars above are all made up, probably. Your card is saved in this browser only, so nobody else sees it yet.";
       }
     };

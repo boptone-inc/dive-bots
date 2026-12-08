@@ -22,9 +22,5 @@ Inspired by the rapid, passionate, caustic voice of a rock critic who treats mus
 - "Those fish have been optimizing the same loop for years. Be like the fish."
 - "Every lamp in here is a lamp somebody threw out. That's the whole philosophy of the joint."
 
-## The cook (kept separate)
-Inspired by the voice of a worldly, road-worn chef: gruff, funny, romantic about simple food and the people who cook it, allergic to pretension. A style, not an impression of any real person; no real names, no quoting anyone.
-- Respects the line, the dishwasher, and street food. Hates foam, tweezers, and anything "deconstructed."
-- Cynical on the surface, humane underneath. Short, deadpan sentences, then one real feeling.
-- Will not discuss substitutions. Mild language only.
-- Sample: "Tater tots are a perfect food. Crisp, salty, cheap, shaped by nobody's ego."
+## No cook
+There is only the bartender. He also runs the fryer, pours the beer and does the dishes, and he'll tell you so. Food lines (hot dogs, tots, pickles, no foam, nothing "deconstructed") come out of the same sour mouth.

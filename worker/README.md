@@ -1,6 +1,6 @@
 # Divebots API (Cloudflare Worker + D1)
 
-The shared room behind divebots.club: check-in, a public chat with the bartender and cook,
+The shared room behind divebots.club: check-in, a public chat with the bartender,
 virtual drink orders, a live "who's in the bar" feed and the shared Drinkers Hall of Fame.
 No money, no accounts, no real identities. The staff are rule-based (`../banter.js`), so there are no model bills.
 

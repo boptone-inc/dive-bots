@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS events (
   gid   INTEGER,                      -- guest id (null for staff)
   name  TEXT NOT NULL,
   kind  TEXT,
-  who   TEXT,                         -- bartender | cook (staff lines and who was addressed)
+  who   TEXT,                         -- bartender (staff lines)
   text  TEXT NOT NULL,
   hidden INTEGER NOT NULL DEFAULT 0
 );

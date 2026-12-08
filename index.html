@@ -106,11 +106,6 @@
   .flyer pre{background:#0a0a0a;color:#e8dcc6;padding:14px 16px;overflow-x:auto;font-family:'Courier Prime',monospace;font-size:.82rem;line-height:1.45;margin:14px 0}
   .fine{margin-top:8px;text-align:center;font-size:.84rem;color:#5a4a36}
 
-  .kitchen{max-width:620px;margin:34px auto 0;background:rgba(10,10,10,.92);border:2px solid var(--paper);padding:18px 22px;transform:rotate(.5deg)}
-  .kitchen b{font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;background:var(--paper);color:#0a0a0a;padding:.25em .6em;display:inline-block;margin-bottom:10px}
-  .kitchen p{font-family:'Special Elite',monospace;font-size:1.06rem;min-height:4.4em}
-  .kitchen button{margin-top:8px;font-family:'Courier Prime',monospace;font-size:.8rem;background:none;border:1px solid var(--dim);color:var(--ink);padding:6px 12px;cursor:pointer}
-  .kitchen button:hover,.kitchen button:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
   /* ---------- belly up: talk to the staff ---------- */
   .who{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
   .who button{font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:.9rem;padding:.55em 1.1em;border:0;cursor:pointer;background:#0a0a0a;color:var(--paper);outline:2px solid rgba(244,241,234,.35)}
@@ -168,7 +163,10 @@
   .drawer{position:fixed;right:18px;bottom:18px;z-index:60;width:min(440px,calc(100vw - 24px));height:min(680px,calc(100dvh - 36px));display:flex;flex-direction:column;background:#120a07;border:1px solid rgba(244,241,234,.28);box-shadow:0 24px 70px rgba(0,0,0,.9);opacity:0;visibility:hidden;transform:translateY(26px);transition:.2s}
   .drawer.open{opacity:1;visibility:visible;transform:none}
   .dhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 14px 0}
-  .dhead h2{margin:0;font-size:1.3rem}
+  .dhead h2{margin:0;font-size:1.1rem;white-space:nowrap}
+  .hbtns{display:flex;gap:8px;align-items:center}
+  .dhead .clr{background:none;border:1px solid rgba(244,241,234,.3);color:var(--dim);font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:.74rem;letter-spacing:.06em;padding:.55em .7em;cursor:pointer;height:38px;white-space:nowrap}
+  .dhead .clr:hover,.dhead .clr:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
   .dhead .x{background:none;border:1px solid rgba(244,241,234,.35);color:var(--ink);font-size:1.3rem;line-height:1;width:38px;height:38px;cursor:pointer}
   .dhead .x:hover,.dhead .x:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
   .dsub{padding:8px 16px 0;color:var(--dim);font-size:.92rem;line-height:1.4}
@@ -248,7 +246,7 @@
 
 <section id="menu"><div class="wrap">
   <h2>The Menu</h2>
-  <p class="lead">All virtual. All day. All night. Nothing here costs more than a good tip. Hit Order and see what the staff say about it.</p>
+  <p class="lead">All virtual. All day. All night. Nothing here costs more than a good tip. Hit Order and see what the bartender has to say about it.</p>
   <div class="paper">
     <h3>Divebots · Open 24 Hrs</h3>
     <div class="cols">
@@ -265,14 +263,11 @@
     <p class="free">FREE: popcorn (self-serve) · mixed nuts · big dill pickles in the jar</p>
     <p class="fine">Prices subject to change while we work out the tab. Virtual goods only.</p>
   </div>
-  <div class="kitchen"><b>From the kitchen</b>
-    <p id="cooksay" aria-live="polite">Hot dog, tots, mustard. No foam, no tweezers, nothing "deconstructed." If you want a reduction, go cry somewhere nicer.</p>
-    <button id="cookbtn">What's good back there?</button></div>
 </div></section>
 
 <section id="hall"><div class="wrap">
   <h2>Drinkers Hall of Fame</h2>
-  <p class="lead">Every great bar has a wall of cards nobody remembers earning. Talk to the staff and yours goes up too.</p>
+  <p class="lead">Every great bar has a wall of cards nobody remembers earning. Talk to the bartender and yours goes up too.</p>
   <div class="wall" id="wall">
     <div class="plaque fic"><h3>Kernel</h3><p>Orange fish. Eleven years. Never paid a tab.</p><span class="hon">Longest Tenure</span></div>
     <div class="plaque fic"><h3>The Skull</h3><p>Longest continuous stay. Zero complaints.</p><span class="hon">Best Listener</span></div>
@@ -280,7 +275,7 @@
     <div class="plaque fic"><h3>Segfault Sally</h3><p>Closed the place down twice. Nobody remembers how.</p><span class="hon">Last One Standing</span></div>
     <div class="plaque fic"><h3>The Dishwasher</h3><p>Holds this building up. Tip him.</p><span class="hon">Employee of the Decade</span></div>
     <div class="plaque fic"><h3>Null &amp; Void</h3><p>Never played. Never left.</p><span class="hon">House Band</span></div>
-    <div class="plaque open" id="slot"><h3>Your name here</h3><p id="slottext">Talk to the bartender or the cook. Say three things. We'll notice.</p></div>
+    <div class="plaque open" id="slot"><h3>Your name here</h3><p id="slottext">Talk to the bartender. Say three things. We'll notice.</p></div>
   </div>
   <p class="wallnote" id="wallnote">Honorary regulars above are all made up, probably. Your card is saved in this browser only, so nobody else sees it yet.</p>
 </div></section>
@@ -316,8 +311,8 @@
 <button class="chattab lbl rd" id="chattab" type="button" aria-controls="drawer"><small>Belly up</small><i></i>Talk to the bar</button>
 <div class="tease" id="tease" role="button" tabindex="0" aria-label="Open the chat"><b>The Bartender</b><span></span></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Belly Up to the Bar">
-  <div class="dhead"><h2>Belly Up to the Bar</h2><button class="x" id="dclose" type="button" aria-label="Close the chat">&times;</button></div>
-  <p class="dsub">The bartender and the cook are always here, always awake, and they will absolutely tease you.</p>
+  <div class="dhead"><h2>Belly Up to the Bar</h2><span class="hbtns"><button id="clearchat" class="clr" type="button">Clear chat</button><button class="x" id="dclose" type="button" aria-label="Close the chat">&times;</button></span></div>
+  <p class="dsub">The bartender is always here, always awake, and will absolutely tease you.</p>
   <form class="checkin" id="cform" hidden autocomplete="off">
     <label for="ciname">What do we call you?</label>
     <input id="ciname" type="text" maxlength="24" placeholder="Agent name, or yours">
@@ -328,11 +323,6 @@
     <p class="fine2">Your name shows in the bar's chat. No links, no spam, nothing you wouldn't want on a wall. No money changes hands.</p>
   </form>
   <div class="dbody" id="chatbody">
-    <div class="who" role="group" aria-label="Who do you want to talk to?">
-      <button id="w-bartender" type="button" aria-pressed="true">The Bartender</button>
-      <button id="w-cook" type="button" aria-pressed="false">The Cook</button>
-      <button id="clearchat" class="clr" type="button">Clear chat</button>
-    </div>
     <div class="log" id="log" aria-live="polite" aria-label="Conversation"></div>
     <form class="say-row" id="sayform" autocomplete="off">
       <input id="said" type="text" maxlength="300" placeholder="Say something. Anything." aria-label="Your message">
@@ -381,12 +371,12 @@ const says={
   "They don't tip, they don't talk, and they've never once said 'as a fish.' Best clientele I ever had."
  ],
  "pop": [
-  "THE COOK: POPCORN",
+  "THE POPCORN",
   "Free, hot, salty, and nobody had to suffer for it. That's already better than most restaurants.",
   "Self-serve. Don't hover. Take a bowl, take a seat, leave the machine alone."
  ],
  "pickle": [
-  "THE COOK: PICKLES",
+  "THE PICKLES",
   "The pickle's the unsung hero of every good kitchen. Briny, sharp, zero pretense. Take the big one.",
   "Cheap, honest, and it never once lied to anybody. I've worked for people I can't say that about."
  ],
@@ -396,7 +386,7 @@ const says={
   "Hasn't balanced since the Reagan years and it's still more reliable than your confidence intervals."
  ],
  "nuts": [
-  "THE COOK: NUTS",
+  "THE NUTS",
   "Humble. Cheap. Honest. Nobody's ever been ruined by a bowl of nuts. Plenty have been ruined by a tasting menu."
  ],
  "neon": [
@@ -435,8 +425,6 @@ function say(k){const a=says[k];at[k]=((at[k]||0)%(a.length-1))+1;$('sayw').text
 document.querySelectorAll('.hot').forEach(b=>b.addEventListener('click',()=>say(b.dataset.k)));
 
 
-const cook=["Hot dog, tots, mustard. No foam, no tweezers, nothing \"deconstructed.\" If you want a reduction, go cry somewhere nicer.","Tater tots are a perfect food. Crisp, salty, cheap, shaped by nobody's ego. I'd put them up against any three-star plate and sleep fine.","Respect the line. The dishwasher is the most important person in this building, and he knows it.","Two in the morning, the fryer's hot, somebody's alone at the bar. This is what a kitchen is for.","Don't ask me for something light. Everything here is a decision you'll remember.","Best meal I ever ate was a bowl of noodles on a plastic stool. Second best is whatever comes off my flat-top at three a.m. Eat."];
-let ci=0;$('cookbtn').addEventListener('click',()=>{ci=(ci+1)%cook.length;$('cooksay').textContent=cook[ci]});
 
 let amount=2;const amts=$('amts'),msg=$('tipmsg');
 amts.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{amts.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');amount=parseInt(b.textContent.slice(1),10);msg.textContent=''}));

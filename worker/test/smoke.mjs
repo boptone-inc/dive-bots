@@ -22,11 +22,11 @@ ok(r.s === 400, "links in chat refused");
 r = await call("POST", "/api/hof", { name: "Too Soon" }, tok);
 ok(r.s === 403, "hof before 3 messages -> 403");
 for (const t of ["hello", "a beer please", "why is the jukebox broken?"]) {
-  r = await call("POST", "/api/say", { text: t, to: "bartender" }, tok);
+  r = await call("POST", "/api/say", { text: t }, tok);
   ok(r.s === 200 && r.j.events.length === 2 && r.j.events[1].type === "staff", "say '" + t + "' -> staff replies");
 }
 ok(r.j.said === 3, "server counts 3 said");
-r = await call("POST", "/api/say", { text: "<script>alert(1)</script> hi", to: "cook" }, tok);
+r = await call("POST", "/api/say", { text: "<script>alert(1)</script> hi" }, tok);
 ok(r.s === 200 && !/[<>]/.test(r.j.events[0].text), "angle brackets stripped");
 r = await call("POST", "/api/order", { item: "tots" }, tok);
 ok(r.s === 200 && r.j.charged === 0 && r.j.events[0].type === "order", "order tots (virtual, charged 0)");
