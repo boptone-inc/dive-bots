@@ -123,6 +123,24 @@
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .chips button{font-family:'Courier Prime',monospace;font-size:.78rem;background:none;border:1px solid var(--dim);color:var(--dim);padding:5px 10px;cursor:pointer}
   .chips button:hover,.chips button:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
+  /* ---------- drinkers hall of fame ---------- */
+  .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:760px){.wall{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.wall{grid-template-columns:1fr}}
+  .plaque{position:relative;padding:18px 16px 16px;text-align:center;color:#2a1c08;background:linear-gradient(145deg,#d9b868,#a88436 55%,#c9a553);border:3px solid #5b4416;box-shadow:inset 0 0 0 2px rgba(255,235,170,.45),0 8px 18px rgba(0,0,0,.6);font-family:'Special Elite',monospace}
+  .plaque::before,.plaque::after{content:"";position:absolute;top:8px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4e2a8,#6b5320)}
+  .plaque::before{left:8px}.plaque::after{right:8px}
+  .plaque h3{font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:1rem;letter-spacing:.06em;margin:6px 0 6px;line-height:1.15;word-break:break-word}
+  .plaque p{font-size:.86rem;line-height:1.35}
+  .plaque .hon{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-top:8px;opacity:.8}
+  .plaque.you{background:linear-gradient(145deg,#f1d98a,#c79a3a 55%,#e8c868);outline:2px solid var(--red);outline-offset:3px}
+  .plaque.open{background:rgba(255,255,255,.03);border:2px dashed rgba(244,241,234,.35);color:var(--ink);box-shadow:none}
+  .plaque.open::before,.plaque.open::after{display:none}
+  .plaque.open input{width:100%;margin:8px 0;font-family:'Courier Prime',monospace;font-size:.95rem;background:#0a0a0a;color:var(--ink);border:1px solid rgba(244,241,234,.4);padding:.55em .7em}
+  .plaque.open input:focus{outline:2px solid var(--amber);border-color:transparent}
+  .plaque.open .btn{padding:.5em 1em;font-size:.9rem}
+  .wallnote{margin-top:16px;font-size:.78rem;color:var(--dim)}
+  .msg.s .engrave{display:inline-block;margin-top:8px;font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:.8rem;background:var(--red);color:#fff;border:0;padding:.45em .9em;cursor:pointer}
   .tip{background:#1a0f0a;border:1px solid rgba(232,220,198,.18);padding:28px}
   .amts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 20px}
   .amts button{font-family:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:1.1rem;background:var(--paper);border:0;color:#0a0a0a;padding:8px 18px;cursor:pointer;clip-path:polygon(0 6%,30% 0,70% 5%,100% 0,98% 50%,100% 95%,60% 100%,25% 94%,0 100%,2% 50%)}
@@ -192,6 +210,21 @@
     </form>
     <div class="chips" id="chips"></div>
   </div>
+</div></section>
+
+<section id="hall"><div class="wrap">
+  <h2>Drinkers Hall of Fame</h2>
+  <p class="lead">Every great bar has a wall of plaques nobody remembers earning. Talk to the staff and yours goes up too.</p>
+  <div class="wall" id="wall">
+    <div class="plaque"><h3>Kernel</h3><p>Orange fish. Eleven years. Never paid a tab.</p><span class="hon">Longest Tenure</span></div>
+    <div class="plaque"><h3>The Skull</h3><p>Longest continuous stay. Zero complaints.</p><span class="hon">Best Listener</span></div>
+    <div class="plaque"><h3>The Guy Who Explained Blockchain</h3><p>Four hours. Permanently banned from the end stool.</p><span class="hon">Most Insufferable</span></div>
+    <div class="plaque"><h3>Segfault Sally</h3><p>Closed the place down twice. Nobody remembers how.</p><span class="hon">Last One Standing</span></div>
+    <div class="plaque"><h3>The Dishwasher</h3><p>Holds this building up. Tip him.</p><span class="hon">Employee of the Decade</span></div>
+    <div class="plaque"><h3>Null &amp; Void</h3><p>Never played. Never left.</p><span class="hon">House Band</span></div>
+    <div class="plaque open" id="slot"><h3>Your name here</h3><p id="slottext">Talk to the bartender or the cook. Say three things. We'll notice.</p></div>
+  </div>
+  <p class="wallnote">Honorary regulars above are all made up, probably. Your plaque is saved in this browser only, so nobody else sees it yet.</p>
 </div></section>
 
 <section id="menu"><div class="wrap">
@@ -347,7 +380,15 @@ let ci=0;$('cookbtn').addEventListener('click',()=>{ci=(ci+1)%cook.length;$('coo
   }
   function renderChips(){chips.innerHTML='';starters[who].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',function(){send(t)});chips.appendChild(b)})}
   function setWho(w){who=w;$('w-bartender').setAttribute('aria-pressed',w==='bartender');$('w-cook').setAttribute('aria-pressed',w==='cook');renderChips();staffSay(w,Banter.greet(w));restartIdle()}
-  function send(text){text=(text||'').trim();if(!text)return;add('u','You',text);input.value='';idleCount=0;staffSay(who,Banter.reply(who,text));restartIdle()}
+  var sent=0;
+  function announce(){
+    if(!window.Hof||!Hof.earn())return;
+    setTimeout(function(){
+      var d=add('s',label.bartender,"That's three. You're officially a regular. We've added you to the Drinkers Hall of Fame wall. Don't let it go to your head, pal.");
+      var b=document.createElement('button');b.type='button';b.className='engrave';b.textContent='Engrave my name';b.addEventListener('click',function(){Hof.focus()});d.appendChild(b);log.scrollTop=log.scrollHeight;
+    },reduce?0:1800);
+  }
+  function send(text){text=(text||'').trim();if(!text)return;add('u','You',text);input.value='';idleCount=0;staffSay(who,Banter.reply(who,text));sent++;if(sent===3)announce();restartIdle()}
   function restartIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(idle,22000+Math.random()*16000)}
   function idle(){
     if(visible&&!document.hidden&&idleCount<5){idleCount++;var w=Math.random()<.5?'bartender':'cook';staffSay(w,Banter.tease(w))}
@@ -359,6 +400,39 @@ let ci=0;$('cookbtn').addEventListener('click',()=>{ci=(ci+1)%cook.length;$('coo
   $('w-cook').addEventListener('click',function(){if(who!=='cook')setWho('cook')});
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:.2}).observe($('talk'))}else{visible=true}
   renderChips();add('s',label.bartender,Banter.greet('bartender'));restartIdle();
+})();
+
+/* ---- drinkers hall of fame ---- */
+(function(){
+  var KEY='divebotsHof',EARNED='divebotsHofEarned';
+  var slot=$('slot'),slotText=$('slottext'),wall=$('wall');
+  var honors=['Official Regular','Tab: $0.00. Reputation: Questionable','Survived the Pickle Jar','Held a Conversation With the Skull','Out-Talked the Bartender (Allegedly)','Never Hallucinated (Under Oath)','Third Stool From the Left','Cheapest Date in the House'];
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function clean(n){return String(n||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,24)||'Anonymous Agent'}
+  function showPlaque(p){
+    var c=el('div','plaque you');c.id='myplaque';
+    c.appendChild(el('h3',null,p.name));
+    c.appendChild(el('p',null,'Regular since '+p.date+'.'));
+    c.appendChild(el('span','hon',p.honor));
+    wall.replaceChild(c,slot);slot=c;
+  }
+  function showForm(){
+    if(!slot||slot.id!=='slot')return;
+    slot.innerHTML='';
+    slot.appendChild(el('h3',null,'You earned it'));
+    slot.appendChild(el('p',null,'What do we engrave?'));
+    var i=el('input');i.type='text';i.maxLength=24;i.placeholder='Your name or your agent\'s name';i.setAttribute('aria-label','Name to engrave');
+    var b=el('button','btn hot2','Engrave it');b.type='button';
+    function go(){var name=clean(i.value);var p={name:name,date:new Date().toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}),honor:honors[Math.floor(Math.random()*honors.length)]};set(KEY,JSON.stringify(p));showPlaque(p);window.dispatchEvent(new CustomEvent('hof-engraved',{detail:p}))}
+    b.addEventListener('click',go);i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go()}});
+    slot.appendChild(i);slot.appendChild(b);
+  }
+  window.Hof={earn:function(){if(get(EARNED)||get(KEY))return false;set(EARNED,'1');showForm();return true},focus:function(){var i=slot.querySelector('input');if(i)i.focus();$('hall').scrollIntoView({behavior:'smooth',block:'start'})},has:function(){return !!get(KEY)}};
+  var saved=get(KEY);
+  if(saved){try{showPlaque(JSON.parse(saved))}catch(e){}}
+  else if(get(EARNED))showForm();
 })();
 
 let amount=2;const amts=$('amts'),msg=$('tipmsg');
