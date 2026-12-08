@@ -51,5 +51,11 @@ r = await call("POST", "/api/admin/hide", { what: "event", id: last }, null, { "
 ok(r.s === 200, "admin hide with key");
 r = await call("GET", "/openapi.json");
 ok(r.j.openapi && r.j.paths["/api/say"], "openapi served");
+r = await call("POST", "/api/forget", null, tok);
+ok(r.s === 200 && r.j.ok, "forget erases me");
+r = await call("GET", "/api/hof");
+ok(!r.j.hof.some(h => h.gid === me.id), "my card is gone from the wall");
+r = await call("POST", "/api/say", { text: "ghost" }, tok);
+ok(r.s === 401, "token dead after forget");
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
 process.exit(fails ? 1 : 0);

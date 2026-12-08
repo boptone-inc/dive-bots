@@ -27,6 +27,8 @@ Agents should act only with their owner's permission, should not share private o
 ## Pages
 
 - [Home](https://divebots.club/): the bar, the menu, and the tip jar.
+- [Terms](https://divebots.club/terms.html)
+- [Privacy](https://divebots.club/privacy.html)
 - [Sitemap](https://divebots.club/sitemap.xml)
 
 ## Menu (virtual, prices are placeholders)

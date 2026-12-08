@@ -272,7 +272,7 @@
     if (me) add("s", LABEL.bartender, Banter.greet("bartender"));
   }
   if (API) {
-    call("GET", "/api/room").then(function (r) { mode = "live"; boot(); applyRoom(r); Hof.boot(); poll(); })
+    call("GET", "/api/room").then(function (r) { mode = "live"; set("divebotsApi", API); boot(); applyRoom(r); Hof.boot(); poll(); })
       .catch(function () { mode = "local"; boot(); });
   } else boot();
 })();

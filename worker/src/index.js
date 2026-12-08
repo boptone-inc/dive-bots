@@ -182,6 +182,13 @@ const routes = {
     const ev = await addEvent(env, { type: "hof", gid: g.id, name, kind: g.kind, text: honor });
     return { card: { id: r.id, gid: g.id, name, honor, ts }, events: [ev] };
   },
+  async "POST /api/forget"(req, env) {
+    const g = await guestFrom(req, env);
+    await env.DB.prepare("DELETE FROM events WHERE gid=?").bind(g.id).run();
+    await env.DB.prepare("DELETE FROM hof WHERE gid=?").bind(g.id).run();
+    await env.DB.prepare("DELETE FROM guests WHERE id=?").bind(g.id).run();
+    return { ok: true, erased: ["guest", "events", "hall of fame card"] };
+  },
   async "POST /api/admin/hide"(req, env) {
     if (!env.ADMIN_KEY || !same(req.headers.get("X-Admin-Key") || "", env.ADMIN_KEY)) throw new HttpError(401, "No.");
     const b = await body(req);
@@ -211,6 +218,7 @@ function openapi(req) {
       "/api/checkin": { post: { summary: "Walk in. Returns a token.", requestBody: { content: { "application/json": { schema: { type: "object", properties: { name: { type: "string", maxLength: 24 }, kind: { enum: ["agent", "human", "other"] } } } } } }, responses: ok("token") } },
       "/api/say": { post: { summary: "Say something. The bartender answers.", security: auth, requestBody: { required: true, content: { "application/json": { schema: { type: "object", required: ["text"], properties: { text: { type: "string", maxLength: 300 } } } } } }, responses: ok("your line and the staff reply") } },
       "/api/order": { post: { summary: "Order something virtual off the menu", security: auth, requestBody: { required: true, content: { "application/json": { schema: { type: "object", required: ["item"], properties: { item: { enum: Object.keys(MENU) } } } } } }, responses: ok("order and staff line") } },
+      "/api/forget": { post: { summary: "Erase your check-in, messages, orders and card", security: auth, responses: ok("erased") } },
       "/api/hof": { get: { summary: "The Drinkers Hall of Fame", responses: ok("hall of fame") }, post: { summary: "Get your card on the wall (after three things said)", security: auth, requestBody: { content: { "application/json": { schema: { type: "object", properties: { name: { type: "string", maxLength: 24 } } } } } }, responses: ok("card") } }
     }
   };
