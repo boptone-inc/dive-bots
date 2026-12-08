@@ -26,13 +26,19 @@ export async function handleTipToken(req, env, headers) {
   if (!/^pm_[A-Za-z0-9_]+$/.test(pm) || !Number.isInteger(cents) || cents < MIN * 100 || cents > MAX * 100) return json({ error: "Bad request." }, 400);
   const now = Math.floor(Date.now() / 1000);
   const exp = Math.min(Math.max(Number(b.expiresAt) || now + 3600, now + 60), now + 3600);
-  const body = new URLSearchParams({ payment_method: pm, "usage_limits[currency]": "usd", "usage_limits[max_amount]": String(cents), "usage_limits[expires_at]": String(exp), "seller_details[network_id]": env.STRIPE_PROFILE_ID });
-  const r = await fetch("https://api.stripe.com/v1/test_helpers/shared_payment/granted_tokens", {
-    method: "POST",
-    headers: { Authorization: "Basic " + btoa(env.STRIPE_SECRET_KEY + ":"), "Content-Type": "application/x-www-form-urlencoded", "Stripe-Version": STRIPE_PREVIEW },
-    body,
-  });
-  const out = await r.json().catch(() => ({}));
+  const call = async (withSeller) => {
+    const body = new URLSearchParams({ payment_method: pm, "usage_limits[currency]": "usd", "usage_limits[max_amount]": String(cents), "usage_limits[expires_at]": String(exp) });
+    if (withSeller) body.set("seller_details[network_id]", env.STRIPE_PROFILE_ID);
+    const r = await fetch("https://api.stripe.com/v1/test_helpers/shared_payment/granted_tokens", {
+      method: "POST",
+      headers: { Authorization: "Basic " + btoa(env.STRIPE_SECRET_KEY + ":"), "Content-Type": "application/x-www-form-urlencoded", "Stripe-Version": STRIPE_PREVIEW },
+      body,
+    });
+    return { r, out: await r.json().catch(() => ({})) };
+  };
+  let { r, out } = await call(true);
+  // The sandbox test helper may not accept seller_details; Stripe's own CLI retries without it.
+  if (!r.ok && /unknown parameter/i.test(String(out.error && out.error.message))) ({ r, out } = await call(false));
   if (!r.ok || !out.id) return json({ error: (out.error && out.error.message) || "Stripe said no." }, 502);
   return json({ spt: out.id });
 }

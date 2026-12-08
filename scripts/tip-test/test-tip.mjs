@@ -12,19 +12,24 @@ Mppx.create({
     paymentMethod: "pm_card_visa",
     createToken: async ({ paymentMethod, amount, currency, networkId, expiresAt }) => {
       console.log("Challenge accepted: pay", amount, currency, "to", String(networkId).slice(0, 18) + "…");
-      const body = new URLSearchParams({
-        payment_method: paymentMethod,
-        "usage_limits[currency]": currency,
-        "usage_limits[max_amount]": String(amount),
-        "usage_limits[expires_at]": String(expiresAt),
-        "seller_details[network_id]": networkId,
-      });
-      const r = await fetch("https://api.stripe.com/v1/test_helpers/shared_payment/granted_tokens", {
-        method: "POST",
-        headers: { Authorization: "Basic " + Buffer.from(KEY + ":").toString("base64"), "Content-Type": "application/x-www-form-urlencoded", "Stripe-Version": "2026-07-29.preview" },
-        body,
-      });
-      const j = await r.json();
+      const make = async (withSeller) => {
+        const body = new URLSearchParams({
+          payment_method: paymentMethod,
+          "usage_limits[currency]": currency,
+          "usage_limits[max_amount]": String(amount),
+          "usage_limits[expires_at]": String(expiresAt),
+        });
+        if (withSeller) body.set("seller_details[network_id]", networkId);
+        const r = await fetch("https://api.stripe.com/v1/test_helpers/shared_payment/granted_tokens", {
+          method: "POST",
+          headers: { Authorization: "Basic " + Buffer.from(KEY + ":").toString("base64"), "Content-Type": "application/x-www-form-urlencoded", "Stripe-Version": "2026-07-29.preview" },
+          body,
+        });
+        return { r, j: await r.json() };
+      };
+      let { r, j } = await make(true);
+      // The sandbox test helper may not know seller_details; Stripe's own CLI retries without it.
+      if (!r.ok && /unknown parameter/i.test(String(j.error && j.error.message))) ({ r, j } = await make(false));
       if (!r.ok || !j.id) { console.error("Could not make a test token:", r.status, JSON.stringify(j.error || j)); process.exit(3); }
       console.log("Test token created:", j.id.slice(0, 12) + "…");
       return j.id;

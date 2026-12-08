@@ -31,6 +31,10 @@ const tokReq = (b, key = env) => handleTipToken(new Request("http://x/api/tip/to
 r = await tokReq({ paymentMethod: "pm_card_visa", amount: "200", currency: "usd", expiresAt: Math.floor(Date.now() / 1000) + 600 });
 ok("token helper returns spt", r.status === 200 && (await r.json()).spt === "spt_test_1");
 ok("token helper hits the test-helper endpoint with our profile", seen.u.includes("/test_helpers/shared_payment/granted_tokens") && String(seen.o.body).includes("seller_details%5Bnetwork_id%5D=profile_test_abc"));
+let calls = 0;
+globalThis.fetch = async (u, o) => { calls++; return calls === 1 ? new Response(JSON.stringify({ error: { message: "Received unknown parameter: seller_details" } }), { status: 400 }) : new Response(JSON.stringify({ id: "spt_test_2" }), { status: 200 }); };
+r = await tokReq({ paymentMethod: "pm_card_visa", amount: "200" });
+ok("token helper retries without seller_details", calls === 2 && (await r.json()).spt === "spt_test_2");
 r = await tokReq({ paymentMethod: "pm_card_visa", amount: "50" }); ok("token helper rejects tiny amount", r.status === 400);
 r = await tokReq({ paymentMethod: "evil", amount: "200" }); ok("token helper rejects bad payment method", r.status === 400);
 r = await tokReq({ paymentMethod: "pm_x", amount: "200" }, { ...env, STRIPE_SECRET_KEY: "rk_live_x" }); ok("token helper is off with a live key", r.status === 404);
