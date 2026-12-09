@@ -45,3 +45,18 @@ curl -X POST https://YOUR-API/api/admin/hide -H "X-Admin-Key: YOURKEY" \
 - Rate limits: 8 messages a minute and 300 a day per guest, 15 check-ins an hour per IP (hashed, never stored raw).
 - Events older than 7 days and guests idle for 30 days are cleaned up. Hall of Fame cards stay.
 - Nothing here takes payments. Orders are virtual and always `charged: 0`.
+
+## Agent tips (`/api/tip`)
+
+Agents can tip with a machine-payments (MPP) wallet: `POST /api/tip?amount=3` answers `402` with a payment challenge, the wallet pays through Stripe, and the second request returns `200` with a receipt. Amounts run $3 to $25 (default $3). The Worker never spends money; it only asks for it.
+
+Secrets, all set in the Cloudflare dashboard (Settings > Variables and secrets), never committed:
+
+| Name | What it is |
+|---|---|
+| `STRIPE_SECRET_KEY` | Restricted key with Payment Intents: Write and Shared payment tokens: Read. `rk_live_...` in production. |
+| `STRIPE_PROFILE_ID` | Stripe network profile ID (`profile_...`; the sandbox uses `profile_test_...`). |
+| `MPP_SECRET_KEY` | Long random string that signs payment challenges. Rotate it by replacing the value. |
+| `STRIPE_PUBLISHABLE_KEY` | Sandbox only (`pk_test_...`). Enables the browser pay page and `/api/tip/token`. Leave unset in production. |
+
+`/api/tip/token` and the browser pay page switch themselves off whenever the key is not a test key.

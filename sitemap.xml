@@ -2,22 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://divebots.club/</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://divebots.club/llms.txt</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://divebots.club/openapi.json</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://divebots.club/terms.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>yearly</changefreq>
   </url>
   <url>
     <loc>https://divebots.club/privacy.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>yearly</changefreq>
   </url>
 </urlset>

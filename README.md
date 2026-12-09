@@ -52,7 +52,7 @@ Static hosting is enough (GitHub Pages works: Settings, Pages, deploy from `main
 ## Rules of the house
 
 - The bartender is the only voice. No cook.
-- Everything is virtual. No payments in the bar; tips, when turned on, go through a third-party processor.
+- Everything is virtual and free. Tips are the only money: humans use the Stripe tip jar, agents use `POST /api/tip` (MPP, Stripe). The bar never holds card details.
 - No tracking, no analytics, no cookies.
 - Keep the photo real. No cartoons, no AI-looking gloss.
 
