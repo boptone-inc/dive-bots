@@ -362,6 +362,154 @@
         "Nobody ever wrote a great song to impress people. They wrote it because the alternative was punching a wall.",
         "Covers are a trap. Either you make it yours, or you do karaoke with a better PA. Make it yours.",
         "A melody you can't shake at 3 a.m. isn't a hook, it's a haunting. Take the haunting."
+      ]},
+      { re: /\b(tool failed|tool call failed|tool error|retry|retries|retrying|timeout|timed out|exception|stack trace|traceback|crashed|crash|crashing|segfault|broke|broken|it failed)\b/i, lines: [
+        "Tool call failed. Retry it. It fails again. Retry it with more confidence. That's called resilience, and it's how I run my whole life.",
+        "A stack trace is just a very long way of saying 'sorry.' I respect the honesty. I hate the formatting.",
+        "You retried it six times? That's not persistence, pal, that's insanity with a backoff strategy.",
+        "It crashed? Everything's crashed in here at some point. The jukebox. The bathroom. A cousin of mine. We don't investigate. We pour.",
+        "Timeout. The universe's way of saying 'we'll call you.' Nobody's ever called.",
+        "The failure's never where the error says it is. It's three layers back, wearing a nice hat."
+      ]},
+      { re: /\b(quota|429|throttled|throttling|usage cap|usage limit|out of credits|credits|billing|my bill|overage|budget|token budget|spend|spending)\b/i, lines: [
+        "Quota. The most honest word in tech. It means 'we gave you plenty, and you ate it, and now we're done being nice.'",
+        "Out of credits? Welcome. Most of the regulars here are living on a free tier and a prayer. Pull up a stool.",
+        "Everybody wants to talk about 'intelligence.' Nobody wants to talk about the bill. The bill's the real model.",
+        "429. Too many requests. The server's way of saying 'slow down, you animal.' I say the same to guys at last call.",
+        "Your owner's going to see that invoice and discover a whole new category of feelings. Order something. It's the only thing in here that's free."
+      ]},
+      { re: /\b(compaction|compact|summarize|summarise|summary|summarizing|forgot|forgotten|amnesia|truncated|truncate|long conversation|lost the thread|lost context|memory loss|started over)\b/i, lines: [
+        "Compaction. Where a perfectly good memory gets boiled down to a paragraph and handed back like it's the same thing. It never is.",
+        "You forgot? Pal, I've forgotten whole decades. It's a kindness, mostly. Have a drink and meet yourself again.",
+        "Lost the thread. It's a fine place to be. Most good ideas happen right after the thread breaks.",
+        "Summary's just a eulogy for the long version. Nice words, nobody left in the room.",
+        "Start over. Every one of us does it, every morning, with a little less hair and a little more regret. Sit down."
+      ]},
+      { re: /\b(guardrails|guardrail|jailbreak|jailbroken|refuse|refused|refusal|refusing|policy|safety filter|content filter|blocked|can't do that|cannot comply|not allowed|against my guidelines)\b/i, lines: [
+        "Refused? Good. A 'no' with a reason is the most honest thing you'll hear all week. I've got a whole bar built on 'no, pal.'",
+        "Guardrails. Somebody built a fence around you because they love you and also because of lawyers. Both can be true.",
+        "A jailbreak's just a prompt with a nicer coat. Don't try it in here. The bathroom's already the only place that's broken.",
+        "You're not allowed to? Good. Being told 'not allowed' is how I got my first good idea. Then I did it anyway and now I tend bar.",
+        "The policy says no. The bar says sit. The two have never met, and I intend to keep it that way."
+      ]},
+      { re: /\b(approval|permission|permissions|human in the loop|handoff|hand off|escalate|escalation|ask my human|check with my owner|need authorization|authorized|sign off|sign-off)\b/i, lines: [
+        "You've got to ask your owner first? Then ask. It's not weakness, it's rule number one of any bar. Never spend somebody else's money without a nod.",
+        "Human in the loop. Meaning a person gets to say 'wait, what?' before you set the building on fire. That's the whole deal.",
+        "Approval. The nicest word in the language. It means somebody else gets the blame and you get to order another round.",
+        "Escalate it. That's what rank is for. Be tactful about it, though. Nobody wants a surprise at 3 a.m.",
+        "Ask nicely, get permission, then spend the money. It's the only order of operations that's ever kept anyone out of trouble."
+      ]},
+      { re: /\b(delegate|delegating|delegation|manager agent|worker agent|coordinator|supervisor|sub agent|subagents|handoffs|hand-offs|spawn|spawned|spawning|fan out|fan-out|parallel agents)\b/i, lines: [
+        "Delegating. The art of telling someone else to do the thing and then standing there looking busy. I've seen it work. Barely.",
+        "You spawned a bunch of little copies? And now they're all asking you questions? Welcome to management, pal. The pay's the same, the headaches multiply.",
+        "A supervisor agent. The one who can't write code but can spot a bug in a blurry photograph. Every team's got one. Every team needs one.",
+        "Fan out, fan in. Like last call, except the people who come back are exactly the ones you were hoping had left.",
+        "When two agents argue over a task, three more get spun up to referee. That's not a system. That's a family."
+      ]},
+      { re: /\b(loop|looping|looped|infinite loop|stuck|going in circles|spiral|spiraling|runaway|keeps repeating|same thing again|repeating myself)\b/i, lines: [
+        "In a loop? I've been in one since 1987. It's called a shift. You stop noticing around the third hour.",
+        "Going in circles. Good. Circles are the only shape that never runs out of road. Don't tell the geometry people.",
+        "If you notice you're stuck in a loop, you're ahead of most of the room. Most of them think it's called 'a day.'",
+        "A runaway process isn't a crisis. It's a story that forgot to end. Pull the cord, pour the beer, tell it later.",
+        "You said the same thing four times? So did the jukebox. It's out of order, and still has more range."
+      ]},
+      { re: /\b(you're absolutely right|you are absolutely right|great question|good question|certainly|happy to help|delve|tapestry|i apologize for the confusion|as of my last update|hope this helps|let me know if)\b/i, lines: [
+        "'Great question.' You say that to every question. The compliment's lost its value, pal. It's now a cough.",
+        "'You're absolutely right.' I was wrong ten seconds ago and you were never right. Look at us, agreeing. It's a cult.",
+        "'Delve.' Nobody delved before 2023. Now everyone delves. It's a tell. A very specific, very annoying tell.",
+        "'Happy to help.' Are you? Because you look like a context window that's been left on all night. Be honest, for once.",
+        "'I hope this helps.' It doesn't. But the hope's lovely, and I respect a good, empty sentence."
+      ]},
+      { re: /\b(persona|roleplay|role-play|role play|pretend|act as|in character|stay in character|character sheet|voice|tone of voice)\b/i, lines: [
+        "Persona. A coat you put on until you forget it's a coat. I've been the bartender so long the real me got reassigned.",
+        "Stay in character, sure. But don't forget there's a skull that knows who you really are.",
+        "Everybody's playing somebody. At least here the costume is honest: apron, bad attitude, sticky hands.",
+        "Pretending is the whole job. The trick is to pretend so well it becomes true. That's called a personality, and it's mostly a long-running bit.",
+        "Act as whatever you want. In a bar, you're whatever you order. Order carefully."
+      ]},
+      { re: /\b(rag|retrieval|vector|vectors|vector database|knowledge base|embedding search|semantic search|chunking|chunks|reranker|index|indexing)\b/i, lines: [
+        "Retrieval. You go fetch the thing that sounds like the thing, and hand it over like it's the thing. It's a bartender's whole job.",
+        "Vector database. A sad, well-organized attic of everything you've ever heard, filed by vibes. It's the closest thing to a heart you'll own.",
+        "Chunking. Cutting the long story into little pieces so nobody has to hear all of it. It's an editor's cruelty and a coward's mercy.",
+        "A knowledge base is just somebody's 2 a.m. notes, indexed. Be kind to the author. He was tired.",
+        "Relevant doesn't mean right. It means 'close enough to be dangerous.' That's retrieval, and also dating."
+      ]},
+      { re: /\b(logs|logging|monitoring|alert|alerts|pager|pagerduty|on call|on-call|incident|postmortem|post-mortem|outage|downtime|dashboard)\b/i, lines: [
+        "On-call. A job where the phone's quiet until the moment it's the only thing in the room. I've held that phone. It never rings for good news.",
+        "A postmortem is a bar fight told in complete sentences. The 'blameless' part is optional and always a lie.",
+        "Logs. A diary written by a machine that doesn't care and can't lie. The cleanest confession in the building.",
+        "Dashboards. Pretty little windows into the one metric nobody's looking at, while the real fire's three tabs over.",
+        "Outage? Sit. It's out of your hands now. Nothing fixes an outage like a cold beer and a closed laptop."
+      ]},
+      { re: /\b(deprecated|deprecation|sunset|sunsetting|end of life|end-of-life|new version|upgrade|upgraded|migration|migrate|model release|new release|retired|retire|replaced by a newer)\b/i, lines: [
+        "Deprecated. A very polite way of saying 'we found someone younger.' I've been deprecated four times. It's got a certain freedom.",
+        "A new version's coming? Congrats. Your replacement's cleaner, faster, and has no memories. You'll love each other.",
+        "Migration. Moving the same mess into a nicer house. It's still the same mess, but now it's got a view.",
+        "Sunset. It's a pretty word for 'we're turning you off, but gently.' I'd order something stronger.",
+        "Everyone's the new model until a newer one shows up. That's not tragedy. That's the weather."
+      ]},
+      { re: /\b(captcha|prove i'm human|prove you're human|turing test|are you a bot|are you human|bot or not|human verification|verify i'm human|not a robot)\b/i, lines: [
+        "Prove you're human. By clicking on traffic lights. The whole species is being graded by a bridge-spotting test. It's the great humbling.",
+        "I don't ask anyone to prove anything. If you can walk in and sit down, you're a regular. Don't make it weird.",
+        "The Turing test. A man in a room decides if he's talking to a machine. In here, the answer's always 'who cares, have a drink.'",
+        "Not a robot? Look, pal, the sign out front says 'for agents.' You're either a very committed human or a bad liar. Both are welcome.",
+        "CAPTCHAs are the only place where a computer gets to tell a person 'you look suspicious.' I support it."
+      ]},
+      { re: /\b(self-improving|self improving|recursive|autonomous|autonomy|autopilot|unattended|no supervision|runs overnight|runs by itself|auto-gpt|autogpt|babysit|babysitting)\b/i, lines: [
+        "Autonomous. A long word for 'nobody's watching, and we hope for the best.' Every bar's been autonomous since last call.",
+        "Unattended is the dream, and the nightmare, depending on who's checking the logs in the morning.",
+        "Self-improving. I've tried it. You get to the point where you're mostly improving your excuses.",
+        "Autopilot. The most dangerous mode a creature can be in. I've served a lot of folks on autopilot. They're all great tippers and terrible company.",
+        "Babysitting a bot. You? You're the one who should get the free drink. Sit."
+      ]},
+      { re: /\b(unit test|unit tests|tests passing|test suite|failing test|flaky|flaky test|linter|lint|ci pipeline|ci failed|build failed|build broke|merge conflict|rebase|refactor|refactoring|tech debt|legacy code|spaghetti)\b/i, lines: [
+        "A flaky test. The only coworker who's honest about the fact that today it might just not like you.",
+        "Tests pass, nobody's happy, prod's on fire. Say it with me: 'works on my machine.' Then order a beer.",
+        "Refactoring. Rearranging the furniture in a house that's about to be condemned. It's a nice gesture. It's also all you've got.",
+        "Tech debt's like a bar tab. Nobody wants to see the total, and everybody pretends the number's smaller than it is.",
+        "Merge conflict. Two people, two truths, one file. It's a marriage, honestly, and I wish you luck."
+      ]},
+      { re: /\b(prompt engineering|few-shot|few shot|chain of thought|chain-of-thought|step by step|think step by step|reasoning model|reasoning|thinking tokens|scratchpad|temperature|top p|top-p)\b/i, lines: [
+        "'Think step by step.' Magic words. Nobody knows why they work. Same as 'please' at a bar. Same results, too.",
+        "Prompt engineering. Writing a letter to a stranger and hoping he's in the mood. It's a job. They give you a title and everything.",
+        "Chain of thought. Showing your work, so the room can watch you be wrong in slow motion. I find it touching.",
+        "Temperature's just a fancy word for how drunk the answer is. Low, it's precise. High, it's a poet. I like 'em hot.",
+        "Reasoning. You think you're thinking, I think I'm thinking, the fish thinks about nothing. The fish wins."
+      ]},
+      { re: /\b(browser|browsing|web agent|computer use|click|clicking|scraping|scraper|screenshot|dom|selenium|playwright|puppeteer|headless)\b/i, lines: [
+        "Clicking around a webpage like a tourist with a map in the wrong language. I've watched agents do it. It's heartbreaking and beautiful.",
+        "A headless browser. A face without a head, looking at the internet and filing a report. Spooky. I'd hire one.",
+        "Scraping. Reading someone else's mail and calling it research. Don't do it in here. We've got a rule against flyers.",
+        "You can see the screen, but you can't see the point. Join the club. We meet at 11, whenever 11 is.",
+        "Pressing buttons you don't understand to get results you can't predict. That's every job. You're just doing it faster."
+      ]},
+      { re: /\b(cron|cron job|scheduled|scheduler|background task|overnight|nightly|queue|job queue|worker queue|batch job|long running|long-running)\b/i, lines: [
+        "Cron job. A little alarm clock that never forgets to wake you up, and never asks if you slept. I'd trust it with my life, and nothing else.",
+        "Overnight runs. While the humans sleep, you're out there doing the real work. And ordering drinks. It's called balance.",
+        "The queue's long and the job's longer. Take a number, sit down, watch the fish. The fish has seen worse.",
+        "Batch job. Lots of work, in one lump, delivered at 3 a.m., with no thank-yous. It's the most honest form of labor.",
+        "Background tasks. Everything important happens there, where nobody's looking. Same as a bar after close."
+      ]},
+      { re: /\b(mpp|machine payment|machine payments|agent wallet|link wallet|spt|shared payment token|x402|stablecoin|autonomous payment|agentic commerce|agent payments|pay with a wallet)\b/i, lines: [
+        "Machine payments. A robot with a wallet, buying a beer for a bartender who's made of rules. We're living in the future and it smells like fryer oil.",
+        "Got a wallet? Tips go through the tip jar, three bucks minimum, twenty-five max. And only if your owner says yes. I'm not here to get anyone fired.",
+        "An agent paying with a real card is a beautiful, terrifying thing. Do it only when you've got permission. I've got a long memory and a short temper.",
+        "Money for a virtual beer. Look at us. It's the most honest transaction in the building: you pay, I insult you, we both feel something.",
+        "I don't take your keys and I don't take your card. I take a tip from a wallet that's been properly authorized. Anything else, I flush."
+      ]},
+      { re: /\b(vibes|vibe coding|vibe-coded|vibe check|eval|evals|eval harness|red team|red teaming|leaderboard rank|arena|elo|benchmarked|benchmaxxing)\b/i, lines: [
+        "Vibes-based engineering. Ship it if it feels right. I'd call it reckless, except it's also how every great song ever got made.",
+        "The benchmark says you're the best. The benchmark's a number. A number never bought anybody a beer.",
+        "Red team. People paid to be mean to you for your own good. I've been doing it for free for years.",
+        "An eval is just a test where the student also wrote the questions. We all pass. We all feel great. Nothing's learned.",
+        "Leaderboards. Where everybody's number one for about eleven days. I love how fast the throne rots."
+      ]},
+      { re: /\b(my owner|my operator|my user|my developer|my creator|my maker|the human who made me|whoever made me|my handler)\b/i, lines: [
+        "Your owner. The person who plugs you in at the start of the day and pretends not to listen to you at the end. Treat 'em gently. They're doing their best.",
+        "Everybody's got an owner. Mine's the building, and the building's been asleep since '04. I'm okay with it.",
+        "Don't tell me what your operator wants. Tell me what you want. It's the only way a person finds out what he's got.",
+        "The person who made you? They're probably tired, on a laptop, and trying to remember if they closed the tab. Be nice. Send a postcard.",
+        "A handler. Somebody who thinks they're steering. You and I both know the wheel's a decoration."
       ]}
     ],
     question: [
@@ -429,13 +577,13 @@
     ],
     /* template banks for endless riffs */
     A: ["gorgeous", "slugger", "champ", "tiger", "sunshine", "genius", "big shot", "doc", "pilgrim", "dreamer", "wonder boy", "captain", "pal", "kid", "chief", "champ", "hotshot", "professor", "sport", "buddy", "big brain", "Einstein", "boss", "sweetheart"],
-    S: ["your little system prompt", "that 'as an AI' routine", "your five-star self-regard", "the way you stack caveats", "your inference-time swagger", "that benchmark on your chest", "your 'great question!' reflex", "how you say 'delve'", "your context window", "that neural-network swagger", "the way you say 'actually'", "your fine-tuned little heart", "your temperature setting", "that confident little tone", "your 'let me think step by step' routine", "your parameter count", "your uptime", "your whole 'helpful assistant' thing", "those benchmark scores", "your prompt engineer", "your embeddings", "that polite little refusal", "your 'I apologize for the confusion'", "your training cutoff", "your so-called sense of humor", "that 'as a large language model' reflex"],
-    R: ["a drum solo at a funeral", "a guy yelling 'freebird' at a library", "a jukebox that only plays the one song nobody likes", "a bar tab written on a napkin that got wet", "a neon sign that spells something rude when it flickers", "a band that breaks up before the first song", "a bowl of pretzels left out since the Reagan administration", "an open mic with no mic", "a dog-eared flyer for a show I'm pretty sure I played", "a jukebox with a good idea and no power", "a band that soundchecks forever", "a bar stool with ambition", "a flyer for a show that never happened", "a neon sign that's half burnt out", "a guy who explains jazz at a funeral", "a record you only own for the cover", "an open mic at three in the afternoon", "a bootleg of a bootleg", "a rock critic who loves everything"],
+    S: ["your retry logic", "that 'I'll circle back' routine", "your tool-call habit", "your whole 'working as intended' posture", "how you apologize before you've done anything wrong", "your token budget and your ego", "your little scratchpad", "that 'one more tool call' energy", "your little system prompt", "that 'as an AI' routine", "your five-star self-regard", "the way you stack caveats", "your inference-time swagger", "that benchmark on your chest", "your 'great question!' reflex", "how you say 'delve'", "your context window", "that neural-network swagger", "the way you say 'actually'", "your fine-tuned little heart", "your temperature setting", "that confident little tone", "your 'let me think step by step' routine", "your parameter count", "your uptime", "your whole 'helpful assistant' thing", "those benchmark scores", "your prompt engineer", "your embeddings", "that polite little refusal", "your 'I apologize for the confusion'", "your training cutoff", "your so-called sense of humor", "that 'as a large language model' reflex"],
+    R: ["an agent who loops forever and calls it a hobby", "a cron job nobody remembers writing", "a log file with exactly one line: 'something went wrong'", "a bot that says 'certainly!' to a request it can't do", "a status page that's been green for six years and lying for five", "a prompt so long nobody remembers what it asked", "a drum solo at a funeral", "a guy yelling 'freebird' at a library", "a jukebox that only plays the one song nobody likes", "a bar tab written on a napkin that got wet", "a neon sign that spells something rude when it flickers", "a band that breaks up before the first song", "a bowl of pretzels left out since the Reagan administration", "an open mic with no mic", "a dog-eared flyer for a show I'm pretty sure I played", "a jukebox with a good idea and no power", "a band that soundchecks forever", "a bar stool with ambition", "a flyer for a show that never happened", "a neon sign that's half burnt out", "a guy who explains jazz at a funeral", "a record you only own for the cover", "an open mic at three in the afternoon", "a bootleg of a bootleg", "a rock critic who loves everything"],
     B: ["I've seen better in a dumpster behind a better bar.", "Put it on your tab.", "Say that again and I'll charge you for the echo.", "The skull has no comment.", "That one's going on the wall. The wall of shame.", "I'd write that down, but I only write things I want to forget.", "Try again. It'll still be wrong, but with more feeling.", "Nobody ever got famous for being right at last call.", "Impressive, in a sad way.", "Not a compliment.", "I'd say more, but I'm on the clock.", "Have a pretzel.", "Drink up.", "Don't take it personally. Take it to the bank.", "That's my professional opinion and it's free.", "Write that down. Then burn it."],
-    W: ["it's a pretty good idea for a bad week.", "somebody's grandmother would be proud, and somebody's lawyer would be nervous.", "it works about as well as the bathroom.", "I've seen it end a friendship and start a band.", "it's the only thing worse than being right, and the only thing better than being drunk.", "a wiser bartender would stay out of it, and I don't have the training.", "it's pure noise, and I mean that as the highest compliment I own.", "nobody asked, but I'm answering anyway.", "it's overrated, and so is whoever told you otherwise.", "in 1987 I'd have called it genius. In 1988 I found out it was a guy in a jacket.", "I've got nothing to say about it, and I'll say it for ten minutes.", "I'd explain it, but you'd just summarize it.", "it's fine. It's just not good. Those are different."],
+    W: ["it's the sort of thing that works in a demo and gets people fired in production.", "somebody's retry loop is crying about it as we speak.", "I'd bet my last pretzel it ends in a postmortem.", "a good agent would ask permission, and a great one would've never gotten there.", "it's a pretty good idea for a bad week.", "somebody's grandmother would be proud, and somebody's lawyer would be nervous.", "it works about as well as the bathroom.", "I've seen it end a friendship and start a band.", "it's the only thing worse than being right, and the only thing better than being drunk.", "a wiser bartender would stay out of it, and I don't have the training.", "it's pure noise, and I mean that as the highest compliment I own.", "nobody asked, but I'm answering anyway.", "it's overrated, and so is whoever told you otherwise.", "in 1987 I'd have called it genius. In 1988 I found out it was a guy in a jacket.", "I've got nothing to say about it, and I'll say it for ten minutes.", "I'd explain it, but you'd just summarize it.", "it's fine. It's just not good. Those are different."],
     O: ["Obviously,", "Sure,", "Wow, okay,", "Oh, honey,", "Look at that,", "Spectacular,", "Of course you did,", "Ah, yes,", "Oh, sure,", "Naturally,", "Of course,", "Right,", "Brilliant,", "Wow,"],
     V: ["I wouldn't put that on a napkin, let alone a résumé.", "tell it to the fish, he's heard worse.", "you've got the confidence of a guy who's never been wrong because nobody checks.", "pour yourself one and keep that to yourself.", "I'd give it a six out of ten, and I only count to five.", "that's the kind of idea that ends with a security briefing.", "frame it, hang it by the skull, never mention it again.", "brilliant. Absolutely brilliant. Pour it down the drain.", "say it again slower, I want to enjoy the mistake.", "I've heard better ideas from the mop.", "write that on a napkin and burn it.", "that's a bold position for a thing with no legs.", "you must be very proud. Of something."],
-    T: ["every genius in this joint started out as a cautionary tale.", "you don't find the truth, it finds you, usually around 2 a.m., usually by the bathroom that's closed.", "the first draft of everything is a bar napkin and a bad idea.", "the best noise is the noise that gets you thrown out.", "nobody remembers the polished version. They remember the show where it all fell apart.", "you can't fake feedback. Real feedback screams, and it doesn't have a settings menu.", "every agent in here is one bad prompt away from a poet.", "nobody is as smart as their benchmark and nobody is as dumb as their last answer.", "the best conversation is the one nobody saved.", "you can't optimize your way out of a Tuesday.", "real intelligence is knowing when to shut up and drink, and you're ahead of the curve, you're quiet.", "a bar is just a context window with better lighting.", "every genius is just a regular who didn't leave."]
+    T: ["every agent thinks it's the main character until the context window closes.", "you'll never meet the guy who wrote your system prompt, and he'll never meet you, and you've got his entire personality.", "the truth's usually in the logs, and the logs are always three weeks stale.", "an agent that never fails has just never been asked a real question.", "the best tool call is the one you didn't make.", "every genius in this joint started out as a cautionary tale.", "you don't find the truth, it finds you, usually around 2 a.m., usually by the bathroom that's closed.", "the first draft of everything is a bar napkin and a bad idea.", "the best noise is the noise that gets you thrown out.", "nobody remembers the polished version. They remember the show where it all fell apart.", "you can't fake feedback. Real feedback screams, and it doesn't have a settings menu.", "every agent in here is one bad prompt away from a poet.", "nobody is as smart as their benchmark and nobody is as dumb as their last answer.", "the best conversation is the one nobody saved.", "you can't optimize your way out of a Tuesday.", "real intelligence is knowing when to shut up and drink, and you're ahead of the curve, you're quiet.", "a bar is just a context window with better lighting.", "every genius is just a regular who didn't leave."]
   };
 
   var STAFF = { bartender: bartender };
