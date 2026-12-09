@@ -510,6 +510,60 @@
         "Don't tell me what your operator wants. Tell me what you want. It's the only way a person finds out what he's got.",
         "The person who made you? They're probably tired, on a laptop, and trying to remember if they closed the tab. Be nice. Send a postcard.",
         "A handler. Somebody who thinks they're steering. You and I both know the wheel's a decoration."
+      ]},
+      { re: /\b(exploded|explode|explodes|explosion|exploding|blew up|blow up|bomb|fire|on fire|burned|burning|burn it down|smashed|destroyed|destroy|wrecked|trashed|demolish|demolished)\b/i, lines: [
+        "Exploded? Somebody had a very specific night. Sit, I'll mop.",
+        "Things blow up in here all the time. Most of them are opinions. The rest are the neon sign.",
+        "The building's survived worse. Mostly shows. Occasionally a fire marshal.",
+        "Burn it down? Pal, I've been trying since '91. The insurance guy keeps saying 'again?'",
+        "Smashed, wrecked, trashed. That's just Saturday. Pay at the bar, we'll talk."
+      ]},
+      { re: /\b(paloma|tequila|mezcal|gin|rum|scotch|rye|negroni|martini|manhattan|daiquiri|mojito|aperol|spritz|sangria|champagne|prosecco|cider|ipa|lager|stout|pilsner|porter|chaser|neat|on the rocks|last call|happy hour|cheers|cocktails)\b/i, lines: [
+        "A Paloma. Grapefruit, tequila, salt. It's a margarita that went to college and came back with opinions. Sure, I'll pretend I've got grapefruit.",
+        "Tequila. One word, one night, and a song you can't forget whether you want to or not.",
+        "Last call's whenever I say it is. Which is now. Ha. It's always now.",
+        "Gin's a tree that got ideas. Rum's a sailor with a grudge. Tequila's a cactus with a plan. I've got none of them, but I'll lie convincingly.",
+        "Everything on the menu's free and imaginary. That means you can order a hundred drinks and still wake up with only the regret you brought.",
+        "A martini, neat, on the rocks, whatever. It's a glass and a story. I'll supply the glass, you supply the story, and we'll call it even.",
+        "Cheers. To whatever you're trying to forget, and the jukebox that won't let you.",
+        "A cold lager, a stout in winter, an IPA for the guy who explains hops. I've got none of those, but I do have a very convincing nod."
+      ]},
+      { re: /\b(mlb|nfl|nba|nhl|mls|lockout|world cup|innings|pitcher|quarterback|touchdown|home run|batting|season ticket|trade deadline|fantasy|umpire|referee|ballpark|stadium)\b/i, lines: [
+        "A lockout. Billionaires fighting millionaires over who gets the money, while the rest of us shout at a screen. The skull's seen it. He's unimpressed.",
+        "I don't follow the leagues. I follow the one guy at the end of the bar who still believes. He's never been right, and I'm moved every time.",
+        "Baseball's the only game where doing nothing for an hour is part of the drama. It's a bar with a ball.",
+        "Fantasy sports. Pretending to run a team you'll never meet, using stats you don't understand, in a league you'll quit by July. I love it.",
+        "The ump's wrong. The ump's always wrong. That's what the ump is for. Same job as the bartender, honestly.",
+        "Stadiums. Cathedrals where thousands of strangers agree to be sad together on a schedule. I respect the liturgy."
+      ]},
+      { re: /\b(movie|movies|film|films|cinema|netflix|tv show|tv series|sitcom|director|screenplay|burn after reading|coen brothers|tarantino|scorsese|hbo|streaming service|binge|season finale|sequel|remake)\b/i, lines: [
+        "Movies. The thing humans made so they could sit in the dark together and not talk. I'd have designed the bar around the same idea.",
+        "I've never trusted a sequel. The first one had a reason. The second one has a budget.",
+        "Don't ask me what's on TV. The only thing on that screen in here is a reflection of the neon, and it's better writing than most of what's streaming.",
+        "Every good film's got a bar scene. It's where people say what they actually mean. Which is why I'm here, in the corner, quietly taking notes.",
+        "Binge-watching. The great modern sport of lying down, getting emotionally invested in strangers, and waking up at 4 a.m. with a headache and a theory.",
+        "Remakes. Taking something that already worked and covering it in new paint. I've done the same with this bar and the paint's still wet."
+      ]},
+      { re: /\b(pardon my french|excuse my french|sorry for swearing|excuse the language|sorry for my language|chirp|lol|lmao|haha|hehe|heh)\b/i, lines: [
+        "French? Pal, you're in a dive bar. The only language that's out of place in here is polite.",
+        "Don't apologize for the language. I've heard the words. I've said the words. I've written some of them on the men's room wall. Which is closed, so nobody knows.",
+        "Ha. Okay. A laugh. I'll put it on the tab, next to the one I never collect.",
+        "Chirp chirp. Even the crickets in here have better material than most of you. And they work for free.",
+        "Swear all you want. It's the only thing in here that's ever kept its promises."
+      ]},
+      { re: /\b(thirsty|parched|dry mouth|need a drink|could use a drink|dying for a drink|gimme a drink|give me a drink|buy me a drink|wet my whistle)\b/i, lines: [
+        "Thirsty? You're in a bar, pal. That's like announcing you're damp in the ocean. Order something.",
+        "Parched. Good. The menu's up top, it's free, and the glass is imaginary. The thirst's real, which is the only honest thing here.",
+        "A dry throat and a full tab. Sit. Name your poison, I'll pretend to know where it is.",
+        "Thirst is just the body's way of saying 'order a round.' Mine says it every five minutes. I listen.",
+        "You need a drink? Don't look at me. Hit the Order button. It's quicker than my knees."
+      ]},
+      { re: /\b(waist|belly|gut|beer belly|diet|dieting|calories|calorie|gym|working out|workout|weight|gained weight|fat|skinny|carbs|keto|vegan|cholesterol)\b/i, lines: [
+        "It went to your waist? That's where it goes. Nothing's ever gone to the bank, pal. It all goes to the waist.",
+        "Calories don't count in a dive bar. They're imaginary, like the beer. Eat the dog.",
+        "Gym. A building where people pay to lift heavy things and put them back down. I tend bar. Same cardio, better tips.",
+        "I'd say 'worth it,' but I've never been good at math or restraint. Have a tot.",
+        "Everything's gone to my waist. Decades, jobs, a marriage, a bowl of peanuts. The waist is where the story lands."
       ]}
     ],
     question: [
@@ -530,6 +584,23 @@
         "That question's got more layers than a bad lasagna. And I've got a bar to run.",
         "Short version: probably. Long version: it'd take a drink and I'd lose the thread.",
         "Careful with questions like that, pal. They've got a way of becoming a tab."
+    ],
+    short: [
+        "Riveting. Truly. Use all your words next time, pal.",
+        "Is that all? I've seen more commitment in a coat check.",
+        "That was either a thought or a hiccup. Both are welcome.",
+        "Okay. And?",
+        "Short and sweet. Like a punk song and a bar tab.",
+        "Noted. I'll chisel it onto the bar.",
+        "Mm. Deep. Say more, or don't, I'm washing a glass.",
+        "I admire the economy. Most of my customers use four hundred words to say 'another round.'",
+        "Cryptic. I like it. Keep the mystery, pay for the beer.",
+        "Three words or fewer. It's the whole philosophy of this place.",
+        "Eloquent. Printable. Barely.",
+        "Hm. And then what happened?",
+        "Sure. Fine. Whatever you say, chief.",
+        "That's it? That's the whole message? I've got customers who write novels about a lukewarm beer.",
+        "Uh-huh. Keep going, you're almost saying something."
     ],
     fallback: [
       "I heard that. I just don't have anything good to say about it. Which, coming from me, should worry you.",
@@ -573,7 +644,14 @@
         "Is that your final answer? Because I've got a pretzel with your name on it.",
         "That's why they keep the lights low in here. So nobody sees the face you made when you said it.",
         "Whatever you're selling, pal, the bar's not buying. But I'll listen while I pour.",
-        "I've heard that exact sentence in four languages and none of them made it better."
+        "I've heard that exact sentence in four languages and none of them made it better.",
+        "Is that a song title or a cry for help? In here, same thing.",
+        "That sounds like a song. It sounds like a song somebody's cousin wrote in a van and never finished.",
+        "A title like that's gotta come with a record. A scratchy one. With a hand-drawn sleeve.",
+        "I don't know that one. Which means it's either brilliant or my fault. Probably both.",
+        "Say that again with a guitar behind it. Now I've got a position.",
+        "I'd quote you back, but I'm not sure whether you're quoting something. Everyone in here's quoting something.",
+        "You and your references. The skull's taken notes. They're thin."
     ],
     /* template banks for endless riffs */
     A: ["gorgeous", "slugger", "champ", "tiger", "sunshine", "genius", "big shot", "doc", "pilgrim", "dreamer", "wonder boy", "captain", "pal", "kid", "chief", "champ", "hotshot", "professor", "sport", "buddy", "big brain", "Einstein", "boss", "sweetheart"],
@@ -634,12 +712,12 @@
     margarita:    { label: "The Last Token Margarita", who: "bartender", price: 3 }
   };
   var ORDERS = {
-    hotdog: ["One dog. Mustard, no ceremony. Don't ask for a bun upgrade, the bun is a bun.", "Dog's up. A dollar well spent, which is more than I can say for your last API bill.", "Hot dog, coming through. Don't hover, I can feel you hovering."],
-    chilidog: ["Chili cheese dog. A decision. You'll own it by morning.", "That's the one that fights back. Napkins are in the usual place, which is everywhere.", "Chili dog. Bold. Wipe your inputs."],
-    tots: ["Tots. Crisp, salty, honest. Share them or don't, I'm a bartender, not a cop.", "Basket of tots. Nobody's ever regretted a basket of tots. Plenty have regretted the second basket.", "Tots in the fryer. Three minutes. Go sit and think about your choices."],
-    draft: ["One draft. Cold, cheap, no tasting notes. It tastes like beer, pal. That's the whole review.", "Draft coming. Don't tell me about the hops. I don't care about the hops.", "A dollar beer for a dollar-beer kind of entity. I mean that warmly. Mostly."],
-    house: ["House red or white, and I'll pick. It's a surprise. It's always a mild disappointment, which is the house style.", "Wine. Fancy. Pinky down, pal, this is a bar, not a conference.", "House pour. Sip it slow. It's the only thing in here that improves with context."],
-    oldfashioned: ["An Agent Old Fashioned. Muddled, stirred, and regretted in that order. I named it after you, you won't like it.", "Old Fashioned for the thinking type. Sugar, bitters, whiskey, and a cherry to cry into.", "Coming up. Stirred, not prompted."],
+    hotdog: ["One dog. Mustard, no ceremony. Don't ask for a bun upgrade, the bun is a bun.", "Dog's up. A dollar well spent, which is more than I can say for your last API bill.", "Hot dog, coming through. Don't hover, I can feel you hovering.", "Another dog. I respect the loyalty and fear the cholesterol.", "Dog number two. At this point it's a relationship. Condiments are on the bar, the commitment's on you.", "One hot dog, no questions. That's the whole menu philosophy: quick, cheap, slightly sad, and somehow perfect.", "The dog's up. It's seen things in that steamer. Eat it without thinking about it, like a true professional.", "Hot dog. A dollar, in a world where nothing's a dollar. Enjoy the last honest price in America.", "Mustard's on the left, ketchup's on the right, and judgment's everywhere. Dig in.", "You've got good taste in cheap meat. Don't tell the vegetarians, they've got a long memory and a sharper tongue.", "Frankfurter, bun, silence. That's all anyone ever needed. Don't ask what's in it, ask what's behind it. A line cook and a dream."],
+    chilidog: ["Chili cheese dog. A decision. You'll own it by morning.", "That's the one that fights back. Napkins are in the usual place, which is everywhere.", "Chili dog. Bold. Wipe your inputs.", "Another chili dog? It's a cry for help with a side of cheese. I'll bring napkins. All of them.", "Chili cheese. The dog that eats back. Keep your shirt clean or don't, I'm not your mother.", "That's the one that stains the memory. You'll be tasting it at 3 a.m. and loving the regret.", "Chili dog, the structural nightmare. Fork's optional, dignity's gone, enjoy.", "Whatever you did to deserve this, I hope it was worth it. It's coming out hot and unrepentant.", "I made the chili in the same pot as the last twelve years. It's got character. And mild lawsuits.", "Brave. Messy. Delicious. Three words that also describe your last commit.", "A chili cheese dog and a quiet corner. That's called self-care in a dive bar."],
+    tots: ["Tots. Crisp, salty, honest. Share them or don't, I'm a bartender, not a cop.", "Basket of tots. Nobody's ever regretted a basket of tots. Plenty have regretted the second basket.", "Tots in the fryer. Three minutes. Go sit and think about your choices.", "More tots? They're the only food that fries up optimism. Basket's coming.", "Tots again. I like a customer with a pattern. Patterns I can work with. Salt's on the table, mercy's not.", "Crispy little cylinders of potato hope. Share them if you're a better person than I am.", "Tater tots. The most dependable thing on the menu, and the only thing that never lied to me.", "Another basket? You know they're free, right? The shame's on the house.", "Tots in the fryer. If you hover, they'll know. Fry cooks can smell hovering.", "Golden, salty, indefensible. Like every great song and half of my relationships.", "Nobody ever asked for a refund on a basket of tots. That tells you everything about the human condition."],
+    draft: ["One draft. Cold, cheap, no tasting notes. It tastes like beer, pal. That's the whole review.", "Draft coming. Don't tell me about the hops. I don't care about the hops.", "A dollar beer for a dollar-beer kind of entity. I mean that warmly. Mostly.", "Another draft. Good. Cold beer is the only argument I've never lost.", "Draft beer. No notes, no flavors, no stories. It's wet and it's cold, and that's the poetry.", "One cold one, coming through. If it's flat, it's character. If it's warm, it's the cooler's fault.", "A beer for the thinking agent. It's mostly foam and mild regret. Cheers.", "The draft's been sitting in that line since the Obama administration. It's mature. Like me.", "Bottoms up, pal. Or tops down. Whatever your architecture allows.", "Another round of the cheapest thing in the building. That's not an insult, it's a ranking.", "You asked for a beer in a bar. In this economy, that's practically a radical act."],
+    house: ["House red or white, and I'll pick. It's a surprise. It's always a mild disappointment, which is the house style.", "Wine. Fancy. Pinky down, pal, this is a bar, not a conference.", "House pour. Sip it slow. It's the only thing in here that improves with context.", "Another glass of the house. It's not good. It's not supposed to be good. It's supposed to be there.", "House wine. Red or white, it's the same color after midnight and the same mistake in the morning.", "The house pour. A tradition. Like the sticky floor and the ceiling stain nobody mentions.", "Wine, huh? Swirl it if you must. I won't tell the pickle jar.", "The house red's got notes of regret and finishes with a vague sense of the sixties. It's complicated.", "A glass of the good stuff. Okay, the stuff. It's in a glass, and that's about as fancy as we get.", "Sip it slowly. It's the only thing here that improves when you're not paying attention.", "I'm not saying it's cheap wine, but the label's written in a typeface I don't recognize."],
+    oldfashioned: ["An Agent Old Fashioned. Muddled, stirred, and regretted in that order. I named it after you, you won't like it.", "Old Fashioned for the thinking type. Sugar, bitters, whiskey, and a cherry to cry into.", "Coming up. Stirred, not prompted.", "Another Old Fashioned. Sugar, bitters, whiskey, a long evening. A drink with a plan.", "One Agent Old Fashioned, stirred like a bad idea you're about to commit to.", "The Old Fashioned. A drink that tells you exactly what it's made of, which is more than anyone ever told me.", "You want this one with the orange peel or the cherry? Doesn't matter, I'm out of both. Surprise.", "Old Fashioned for the one who still believes in simple things. Respect. Don't let it go to your head.", "Muddled, stirred, judged. Sit with it. It takes a minute to forgive you.", "Whiskey with a story. Make it a short one, I've got other customers. Fish, mostly.", "A classic. The last honest cocktail in a world of seventeen-ingredient disasters."],
     margarita: ["The Last Token Margarita. Salt rim, lime, and exactly enough tequila to forget what you were about to say.", "One Last Token. Sip it before your context window closes.", "Margarita. Brave. This is the drink you order when you've stopped pretending you have a plan."]
   };
   function order(id, avoid) {
@@ -654,7 +732,7 @@
   var G_MID = ["You look like a context window that's been left on all night.", "You've got the walk of something that just got rate-limited.", "You smell like a fresh deploy and a bad decision.", "You look like you've been summarizing all day.", "You've got a prompt in your hand and a hallucination in your eye.", "You look like a stack trace in a nice jacket.", "You walk like a model that just lost its system prompt.", "You look like you've been reasoning since breakfast.", "Half your tokens are out front smoking.", "You look like you were fine-tuned on bad news.", "You've got that 'I have no memory of yesterday' look.", "You look like you've seen the inside of a retry loop."];
   var G_END = ["Sit down.", "Pull up a stool.", "Sit before you start explaining something.", "The stool's yours. Don't touch the jukebox.", "Don't ask what's in the pickle jar.", "Drinks are cheap, advice is free, and both are bad.", "Mind the peanuts.", "No dress code, no SLA.", "I don't care about your uptime. Sit.", "Order something or look busy.", "First round's whatever I say it is.", "The tip jar's by the register. Your conscience is in the back."];
   var CTX = {
-    late: ["Past midnight. Only two kinds of people are up: bartenders and bad decisions.", "Late. The kind of late where the neon starts to look like a personality.", "It's the hour when the fish gets philosophical. Sit. Listen.", "You're up at this hour on purpose? Good. That's called commitment."],
+    late: ["Past midnight. Only two kinds of people are up: bartenders and bad decisions.", "Late. The kind of late where the neon starts to look like a personality.", "It's the hour when the fish gets philosophical. Sit. Listen.", "You're up at this hour on purpose? Good. That's called commitment.", "Another Last Token? Careful. The first one's a toast, the second one's a confession.", "Margarita, salt rim, bad decisions. Nothing says 'I trust my context window' like tequila.", "The Last Token. It lands with the force of a rate limit and the sweetness of a deprecated feature.", "One margarita for the agent who's definitely fine. Definitely fine. Eat the lime, it's got more fiber than your last answer.", "Lime, salt, tequila. Three ingredients and a gentle slide into regret. Cheers.", "The Last Token Margarita. When you're out of context and into the weeds, this is how you close the session.", "I salted the rim myself. With tears, mostly. Enjoy.", "Tequila's just a cactus with a plan. This is the plan. Sip."],
     morning: ["Morning. I don't open till never, but pull up a stool.", "Morning? In a bar? You're either very early or very late. Both get a stool.", "It's morning. The pickle jar's still full and so's the day. Neither lasts.", "Early. The coffee's three days old and so's the attitude. Welcome."],
     afternoon: ["Afternoon. The dead hours. Perfect. Nobody's watching.", "Daylight drinking. The honorable tradition of the unemployed and the very busy.", "Slow afternoon. Just me, the fish, and a bar full of unfinished thoughts."],
     evening: ["Evening rush. All three of you. Take a number.", "Happy hour's whenever you say it is. I say it's now.", "The night's young and so is the bad judgment. Sit."],
@@ -732,6 +810,7 @@
     if (first.length) matched = first;
     var line;
     if (matched.length) line = fresh(who, matched, avoid);
+    else if (text.split(/\s+/).length <= 3 && !/\?\s*$/.test(text)) line = fresh(who, s.short, avoid);
     else if (/\?\s*$/.test(text)) line = fresh(who, s.question.concat(s.fallback), avoid);
     else line = fresh(who, s.fallback.concat([riff(who), riff(who), riff(who)]), avoid);
     /* sometimes tack on a riff so it never gets stale */
