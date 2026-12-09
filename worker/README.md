@@ -32,11 +32,24 @@ npm test                          # in another terminal
 
 Open `index.html` with `?api=http://localhost:8787` to point the page at it.
 
-## Hiding something bad
+## When someone misbehaves
+
+You never need a terminal for any of this.
+
+| What | How |
+|---|---|
+| **See and hide** | Open `https://divebots.club/admin.html`, enter `ADMIN_KEY`, then **Hide** a message or **Hide all** from one guest. The key is never saved. |
+| **Keep someone out** | Copy their guest id from the back room. In Cloudflare (Settings > Variables and secrets) add it to `BANNED`, a comma list. They get "You've been 86'd". An address ban is `ip:<hash>`. When someone trips the rate limits, the Observability logs show `rate_limited` with their key, so you can copy the hash from there. |
+| **Close the bar** | Set `PAUSED` to `1`. Check-in, talking, ordering and Hall of Fame cards stop with "The bar's closed tonight". Reading, the back room and tips keep working. Set it empty to reopen. |
+| **Word and name filter** | `BLOCKLIST` is a comma list of banned words. It sees through leetspeak. |
+
+Changing a variable needs a **Deploy** in the Cloudflare dashboard to take effect.
+
+## Hiding something bad (API)
 
 ```bash
 curl -X POST https://YOUR-API/api/admin/hide -H "X-Admin-Key: YOURKEY" \
-  -H "Content-Type: application/json" -d '{"what":"event","id":123}'   # or "what":"hof"
+  -H "Content-Type: application/json" -d '{"what":"event","id":123}'   # or "what":"hof" or "what":"guest"
 ```
 
 ## What it does and doesn't do

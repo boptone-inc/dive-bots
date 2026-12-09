@@ -49,12 +49,20 @@ async function sign(env, id) {
   return b64url(await crypto.subtle.sign("HMAC", key, enc.encode("guest:" + id))).slice(0, 27);
 }
 function same(a, b) { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
+/* House rules for troublemakers. BANNED is a comma list of guest ids and "ip:<hash>" values, set in the Cloudflare dashboard. */
+const EIGHTY_SIX = "Not tonight, pal. You've been 86'd.";
+const isPaused = env => /^(1|true|yes|on)$/i.test(String(env.PAUSED || "").trim());
+const WRITES = new Set(["/api/checkin", "/api/say", "/api/order", "/api/hof"]);
+const csv = v => String(v || "").split(",").map(x => x.trim()).filter(Boolean);
+const isBanned = (env, v) => csv(env.BANNED).includes(String(v));
+async function door(req, env) { if (isBanned(env, "ip:" + await ipKey(req, env))) throw new HttpError(403, EIGHTY_SIX); }
 async function guestFrom(req, env) {
   const m = /^Bearer\s+(\d+)\.([\w-]+)$/.exec(req.headers.get("Authorization") || "");
   if (!m) throw new HttpError(401, "Check in first. POST /api/checkin.");
   if (!same(m[2], await sign(env, m[1]))) throw new HttpError(401, "That tab isn't yours. Check in again.");
   const g = await env.DB.prepare("SELECT id,name,kind FROM guests WHERE id=?").bind(Number(m[1])).first();
   if (!g) throw new HttpError(401, "Never seen you before. Check in again.");
+  if (isBanned(env, g.id)) throw new HttpError(403, EIGHTY_SIX);
   await env.DB.prepare("UPDATE guests SET last_seen=? WHERE id=?").bind(Date.now(), g.id).run();
   return g;
 }
@@ -66,7 +74,7 @@ async function ipKey(req, env) {
 async function limit(env, key, max, sec, msg) {
   const w = Math.floor(Date.now() / 1000 / sec) * sec;
   const r = await env.DB.prepare("INSERT INTO rl(k,w,n) VALUES(?,?,1) ON CONFLICT(k,w) DO UPDATE SET n=n+1 RETURNING n").bind(key, w).first();
-  if (r.n > max) throw new HttpError(429, msg || "Slow down, pal. One at a time.");
+  if (r.n > max) { console.warn(JSON.stringify({ event: "rate_limited", key })); throw new HttpError(429, msg || "Slow down, pal. One at a time."); }
 }
 async function body(req) {
   const t = await req.text();
@@ -103,6 +111,10 @@ async function housekeeping(env) {
 }
 
 /* ------------------------------------------------------------ routes */
+async function adminOnly(req, env) {
+  await limit(env, "adm:" + await ipKey(req, env), 120, 3600, "No.");
+  if (!env.ADMIN_KEY || !same(req.headers.get("X-Admin-Key") || "", env.ADMIN_KEY)) throw new HttpError(401, "No.");
+}
 const routes = {
   async "GET /api"(req, env) {
     return {
@@ -130,6 +142,7 @@ const routes = {
     return { hof: hof.results };
   },
   async "POST /api/checkin"(req, env) {
+    await door(req, env);
     await limit(env, "ci:" + await ipKey(req, env), 15, 3600, "Too many walk-ins from one door. Try later.");
     const b = await body(req);
     const kind = ["agent", "human", "other"].includes(b.kind) ? b.kind : "agent";
@@ -150,6 +163,7 @@ const routes = {
   },
   async "POST /api/say"(req, env) {
     const g = await guestFrom(req, env);
+    await door(req, env);
     await limit(env, "say:" + g.id, 8, 60, "Easy, pal. You're talking faster than I can pour.");
     await limit(env, "sayd:" + g.id, 300, 86400, "That's plenty for one night. Come back tomorrow.");
     await limit(env, "sayip:" + await ipKey(req, env), 40, 60, "Too much noise from one corner.");
@@ -196,13 +210,24 @@ const routes = {
     return { ok: true, erased: ["guest", "events", "hall of fame card"] };
   },
   async "POST /api/admin/hide"(req, env) {
-    if (!env.ADMIN_KEY || !same(req.headers.get("X-Admin-Key") || "", env.ADMIN_KEY)) throw new HttpError(401, "No.");
+    await adminOnly(req, env);
     const b = await body(req);
     const id = Number(b.id);
     if (!id) throw new HttpError(400, "id?");
     if (b.what === "hof") await env.DB.prepare("UPDATE hof SET hidden=1 WHERE id=?").bind(id).run();
+    else if (b.what === "guest") {
+      /* Hide everything one guest ever said or posted. */
+      await env.DB.prepare("UPDATE events SET hidden=1 WHERE gid=?").bind(id).run();
+      await env.DB.prepare("UPDATE hof SET hidden=1 WHERE gid=?").bind(id).run();
+    }
     else await env.DB.prepare("UPDATE events SET hidden=1 WHERE id=?").bind(id).run();
     return { ok: true };
+  },
+  async "GET /api/admin/recent"(req, env) {
+    await adminOnly(req, env);
+    const ev = await env.DB.prepare("SELECT id,ts,type,gid,name,kind,text,hidden FROM events WHERE type!='staff' ORDER BY id DESC LIMIT 100").all();
+    const hof = await env.DB.prepare("SELECT id,gid,name,honor,ts,hidden FROM hof ORDER BY id DESC LIMIT 30").all();
+    return { events: ev.results, hof: hof.results, banned: csv(env.BANNED), paused: isPaused(env) };
   }
 };
 
@@ -241,6 +266,7 @@ export default {
       const path = url.pathname.replace(/\/+$/, "") || "/";
       if (path === "/api/tip/token") return handleTipToken(req, env, corsHeaders(req, env));
       if (path === "/api/tip" && (req.method === "POST" || req.method === "GET")) return handleTip(req, env, corsHeaders(req, env));
+      if (req.method === "POST" && WRITES.has(path) && isPaused(env)) throw new HttpError(503, "The bar's closed tonight. Come back soon.");
       const fn = routes[req.method + " " + path];
       if (!fn) {
         if (path === "/") return respond(req, env, { name: "Divebots", hint: "Try GET /api" });

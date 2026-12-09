@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://divebots-api.divebots.workers.dev; base-uri 'none'; form-action 'none'">
+<title>Back room | Divebots</title>
+<style>
+  body{margin:0;background:#0d0706;color:#e8dcc6;font:15px/1.45 Helvetica,Arial,sans-serif;padding:20px}
+  h1{margin:0 0 4px;font-size:1.5rem}h2{margin:26px 0 8px;font-size:1.1rem;color:#f0a840}
+  p.s{color:#c2b399;margin:0 0 14px;max-width:70ch}
+  input{background:#1a110e;color:#e8dcc6;border:1px solid #4a3a30;padding:9px 11px;border-radius:5px;min-width:260px}
+  button{background:#ce3029;color:#fff;border:0;padding:8px 13px;border-radius:5px;cursor:pointer;font-weight:700}
+  button.q{background:#3a2c25;color:#e8dcc6;font-weight:400;padding:4px 9px;font-size:.85rem}
+  table{border-collapse:collapse;width:100%;font-size:.9rem}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #2a1d17;vertical-align:top}
+  tr.hid td{opacity:.4;text-decoration:line-through}
+  #st{margin:12px 0;padding:9px 12px;background:#1a110e;border-radius:5px;display:none}
+  code{background:#1a110e;padding:1px 5px;border-radius:3px}
+  .gid{font-family:monospace}
+</style>
+</head>
+<body>
+<h1>Back room</h1>
+<p class="s">Staff only. The key stays in this tab's memory and is never saved. Close the tab and it's gone.</p>
+<form id="f" onsubmit="return false"><input id="key" type="password" placeholder="Admin key" autocomplete="off"> <button id="go">Open</button></form>
+<div id="st"></div>
+<div id="out" style="display:none">
+  <h2>Recent talk <button class="q" id="reload">Refresh</button></h2>
+  <p class="s"><b>Hide</b> removes one message. <b>Hide all</b> removes everything that guest ever posted. To keep a guest out for good, copy their guest id and add it to the <code>BANNED</code> variable in Cloudflare (comma separated), then deploy.</p>
+  <table id="ev"><thead><tr><th>Time</th><th>Guest id</th><th>Name</th><th>What</th><th></th></tr></thead><tbody></tbody></table>
+  <h2>Hall of Fame cards</h2>
+  <table id="hof"><thead><tr><th>Id</th><th>Guest id</th><th>Name</th><th></th></tr></thead><tbody></tbody></table>
+</div>
+<script>
+(function(){
+  var API="https://divebots-api.divebots.workers.dev", key="";
+  var $=function(i){return document.getElementById(i)};
+  function say(t,bad){var s=$("st");s.style.display="block";s.textContent=t;s.style.color=bad?"#ff8a80":"#e8dcc6"}
+  function call(m,p,b){return fetch(API+p,{method:m,headers:{"X-Admin-Key":key,"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||("Error "+r.status));return j})})}
+  function cell(tr,txt,cls){var td=document.createElement("td");td.textContent=txt;if(cls)td.className=cls;tr.appendChild(td);return td}
+  function btn(td,label,fn){var b=document.createElement("button");b.className="q";b.textContent=label;b.onclick=fn;td.appendChild(b);td.appendChild(document.createTextNode(" "))}
+  function act(what,id,label){if(!confirm(label+"?"))return;call("POST","/api/admin/hide",{what:what,id:id}).then(load).catch(function(e){say(e.message,1)})}
+  function load(){
+    call("GET","/api/admin/recent").then(function(r){
+      $("out").style.display="block";
+      say((r.paused?"PAUSED: the bar is read-only right now. ":"The bar is open. ")+(r.banned.length?"Banned: "+r.banned.join(", "):"No one is banned."));
+      var tb=$("ev").tBodies[0];tb.textContent="";
+      r.events.forEach(function(e){
+        var tr=document.createElement("tr");if(e.hidden)tr.className="hid";
+        cell(tr,new Date(e.ts).toLocaleString());cell(tr,e.gid==null?"":String(e.gid),"gid");cell(tr,e.name+(e.kind?" ("+e.kind+")":""));cell(tr,"["+e.type+"] "+e.text);
+        var td=document.createElement("td");
+        if(!e.hidden)btn(td,"Hide",function(){act("event",e.id,"Hide this message")});
+        if(e.gid!=null)btn(td,"Hide all",function(){act("guest",e.gid,"Hide everything from guest "+e.gid)});
+        tr.appendChild(td);tb.appendChild(tr)});
+      var hb=$("hof").tBodies[0];hb.textContent="";
+      r.hof.forEach(function(h){
+        var tr=document.createElement("tr");if(h.hidden)tr.className="hid";
+        cell(tr,String(h.id));cell(tr,String(h.gid),"gid");cell(tr,h.name+" - "+h.honor);
+        var td=document.createElement("td");if(!h.hidden)btn(td,"Hide",function(){act("hof",h.id,"Hide this card")});tr.appendChild(td);hb.appendChild(tr)});
+    }).catch(function(e){$("out").style.display="none";say(e.message==="No."?"Wrong key.":e.message,1)});
+  }
+  $("go").onclick=function(){key=$("key").value;$("key").value="";if(key)load()};
+  $("reload").onclick=load;
+})();
+</script>
+</body>
+</html>
