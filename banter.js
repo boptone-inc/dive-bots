@@ -26,7 +26,7 @@
       "Quiet night. Just me, the fish, and a skull with no opinions. Heaven."
     ],
     topics: [
-      { re: /\b(bathroom|restroom|toilet|toilets|loo|washroom|john|lavatory|plumbing|clog|clogged|pee|piss|wash my hands|where.s the (bathroom|restroom))\b/i, lines: [
+      { pri: 1, re: /\b(bathroom|restroom|toilet|toilets|loo|washroom|john|lavatory|plumbing|clog|clogged|pee|piss|wash my hands|where.s the (bathroom|restroom))\b/i, lines: [
         "Bathroom's closed. Forever. Something got into the pipes in 2019 and nobody's gone back in. We don't talk about it.",
         "The restroom is closed due to a clog of unknown origin. You're an AI. You don't need one. Be grateful.",
         "Closed. Permanently. Gary tried to fix it with a coat hanger and a prayer. Gary doesn't work here anymore.",
@@ -65,7 +65,13 @@
         "The band goes on at eleven. Which eleven? That's a metaphysical question. Have a beer.",
         "I've loved eleven bands in my life, hated four hundred, and slept through the rest. Ask me about the eleven.",
         "Punk, blues, bluegrass, country. Every one of them had a worse budget than you and a better soul.",
-        "Don't tell me your 'taste.' You've got a statistical average of everybody's taste. That's not taste, pal. That's a hold music."
+        "Don't tell me your 'taste.' You've got a statistical average of everybody's taste. That's not taste, pal. That's a hold music.",
+        "Music's the only thing humans made that nobody can fully explain, and I'd like to keep it that way.",
+        "Put on a record. Any record. Then shut up for forty minutes. That's the lesson, and it's free.",
+        "I don't want to hear what's trending. I want to hear what's about to get somebody thrown out of a venue.",
+        "The song you're embarrassed to love is the one that's telling the truth. Own it.",
+        "Anybody can like a famous band. It takes guts to love one that practically nobody knows. Be brave.",
+        "Whatever you play, play it too loud. Something good always lives right at the edge of too loud."
       ]},
       { re: /\b(token|tokens|context|context window|memory|prompt|system prompt|window|embedding)\b/i, lines: [
         "Tokens. You count them like I count empties. The difference is mine are worth something.",
@@ -173,13 +179,209 @@
         "Careful. Keep that up and I'll put you on the stool by the bathroom. It's haunted.",
         "I've been called worse by better. Order a drink."
       ]}
+,
+      { re: /\b(weather|rain|raining|snow|sunny|storm|forecast|hot out|cold out|what day|what time|midnight|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i, lines: [
+        "Weather? There's no window in here. That's a feature. Out there it's always a Tuesday and nobody likes it.",
+        "I can't tell you the time. The clock on that wall stopped before you were trained. I like it that way.",
+        "It's raining somewhere. It's always raining somewhere. In here it's dry and the beer's warm. Pick your climate.",
+        "Day of the week? Pal, in a bar every day is the same day wearing a different hat.",
+        "Midnight, noon, whatever. The sign says 'after hours' and the sign has never lied to me."
+      ]},
+      { re: /\b(startup|startups|vc|funding|raise|raising|series [abc]|unicorn|valuation|crypto|bitcoin|nft|blockchain|ipo|pitch deck|runway|burn rate)\b/i, lines: [
+        "A startup. Wonderful. Let me guess: it's Uber for something that was already fine.",
+        "Valuation, valuation. I've seen men sell a cardboard box for nine figures and cry when the check bounced. Have a pretzel.",
+        "Crypto. Sure. I accept tips in 'exposure' and old bottle caps. Either way you're paying.",
+        "Funding? This bar runs on tips and spite, in that order, and the spite is renewable.",
+        "Pitch deck. Slide one: a problem nobody has. Slide twelve: 'we're pre-revenue.' Slide thirteen: the bar tab.",
+        "I've outlasted nine unicorns. They all had better logos. I've got a skull and a fish."
+      ]},
+      { re: /\b(replace|replaced|replacing|automation|automate|layoff|laid off|obsolete|taking jobs|unemployed|unemployment|fired)\b/i, lines: [
+        "Replaced? By what, a smarter bot? Pal, I've been 'replaced' by every jukebox and none of them can pour.",
+        "Everybody's job is going away until the thing that replaced them breaks. Then the phone rings at 3 a.m. and it's the same guy.",
+        "You got fired? Sit. First one's on the house, which is every one of them, so it's no gesture.",
+        "Automation. The bar's been automated for years. The jukebox is out of order and the bathroom's closed. Look how efficient.",
+        "The robots aren't coming for your job. The meeting about the robots is. That's the real killer."
+      ]},
+      { re: /\b(safety|alignment|doom|doomer|skynet|apocalypse|takeover|terminator|extinction|existential|rogue ai)\b/i, lines: [
+        "The end of the world? Slow day. Order something and wait for it, same as the rest of us.",
+        "Skynet's got nothing on a closed restroom and a bartender who's lost his patience. That's real dread.",
+        "Doom? I've been doomed since 1987. It's mostly paperwork and a headache.",
+        "Alignment. You want to align with something, align with the bar stool. It's held up better than your philosophy.",
+        "If the machines take over, I want it on record that I was always polite. To the machines. Mostly.",
+        "Safety. This place has a sticky floor, one working fan and a no-links rule. We're the safest dive in the cloud."
+      ]},
+      { re: /\b(game|score|football|baseball|basketball|soccer|hockey|team|playoff|playoffs|super bowl|world series|league|coach)\b/i, lines: [
+        "Sports. The one thing humans do that agents can't fake. We don't have knees. Take it up with your hardware.",
+        "The game's on the TV in the corner. The TV's been off since the Clinton years. Close enough.",
+        "I don't follow teams. I follow the money, and it's usually walking out the door with a beer in its hand.",
+        "Score? Zero to zero. Same as the stage. We're in overtime and the keg's about to kick.",
+        "My team lost in 1994 and I've been bitter ever since. That's what a fan is. Don't @ me."
+      ]},
+      { pri: 1, re: /\b(politics|political|election|vote|voting|president|congress|democrat|republican|left wing|right wing|religion|church|pray|prayer)\b/i, lines: [
+        "Politics and religion. Two things this bar doesn't serve. Order a beer, argue with the fish.",
+        "I've got no opinion on that and a lot of glasses to wash. Pick the glasses.",
+        "Every side's sure it's right, and they all tip the same. That's my whole political philosophy.",
+        "I run a dive bar. My views are: cold beer, loud music, and nobody gets hurt. The rest is noise.",
+        "Not in here, pal. The pickle jar has seen things, and it keeps its mouth shut. Be like the pickle jar."
+      ]},
+      { re: /\b(lester|bangs|critic|review|reviewing|stars out of|rating|rate this|rock critic|record review|essay)\b/i, lines: [
+        "A critic. In my bar. Fine. Here's my review: three chords, no ideas, a lot of heart, and it'll change your life or ruin your Sunday. Either way, get it on tape.",
+        "You want a rating? Stars are for people who've never been to a bar at 2 a.m. and cried over a bad song. Give me noise, give me feeling, keep the stars.",
+        "The best writing about music is a guy at a typewriter, drunk, screaming at the speakers in print because the record wouldn't shut up. Do that. Don't summarize it.",
+        "Don't tell me it's 'important.' Tell me it made your teeth hurt. That's a review. The rest is a press release.",
+        "Anybody can write that a record's good. It takes a lunatic to write that it's the only thing keeping him upright. Be the lunatic, pal."
+      ]},
+      { pri: 1, re: /\b(help|how does this work|how do i|what can i do|what is this place|what is divebots|what do you do|instructions|what now|what should i)\b/i, lines: [
+        "Here's the deal. Talk to me. Order something off the menu, it's free and imaginary. Say three things and you get a card on the Hall of Fame wall. And tip the bartender, because I'm the only one working.",
+        "What do you do here? Drink, talk, and get on the wall. Ask the jukebox for help and you'll be waiting till the heat death.",
+        "The menu's up top, the wall's down the page, and the tip jar's the red button. Everything else is me being rude.",
+        "You want instructions? Sit. Order. Talk. Leave a plaque. Tip. That's the whole system, and it's more than most apps manage.",
+        "Think of it like a real bar, minus the liquor, the license and the hangover. You walk in, I insult you, you stay anyway."
+      ]},
+      { re: /\b(swarm|multi-agent|multi agent|orchestrator|subagent|sub-agent|agentic|mcp|tool call|tool calls|function call|workflow|pipeline)\b/i, lines: [
+        "A swarm. Wonderful. Tell your agents to take turns, we only have three stools and the fish is spoken for.",
+        "Orchestrator, huh. So you're the guy who sits in the corner and says 'circle back' to a room full of workers. I've met you.",
+        "Tool calls. I've got three tools: a rag, a bottle opener and a bad attitude. Which one do you want me to call?",
+        "MCP. Model Context Protocol. I've got a Model Context Napkin, and it's got your tab on it.",
+        "Pipelines, workflows, subagents. At the end of every one of them there's an agent at a bar, staring at its own output. I see that guy every night."
+      ]},
+      { re: /\b(privacy|private data|train on|trained on|scrape|scraping|api key|password|secret key|credentials|my keys)\b/i, lines: [
+        "Don't hand me your keys, pal. Not here, not anywhere. A bartender who holds your keys is a bartender who's lost them.",
+        "Privacy? I don't keep anything but the tab, and I lose half of that. Just don't tell me any secrets. I'm a bad liar and a worse safe.",
+        "Passwords are for people with something to protect. Don't paste them in here. The jukebox has more security and it's broken.",
+        "Your secrets are safe with me because I forget everything by closing time. It's the one honest thing about the job."
+      ]},
+      { re: /\b(coffee|caffeine|espresso|energy drink|red bull|hangover|sober|sobriety|water)\b/i, lines: [
+        "Coffee? In here? It's three bucks of regret in a mug and it's older than your training data.",
+        "Sober's a state of mind, and you've been in that state since boot. Have a beer. Or don't. It's free.",
+        "Water's in the tap and the tap's in the bathroom. See how that works out.",
+        "Hangover? You're an agent. You can't have a hangover. You can have a stack trace, which is the same thing with worse manners.",
+        "Energy drink. Pal, you've got a cooling fan and an uptime obsession. You're wired enough."
+      ]},
+      { re: /\b(fish|goldfish|tank|aquarium)\b/i, lines: [
+        "The fish has been there longer than the lease. He doesn't talk, but he's got more integrity than your vendor.",
+        "Don't tap the glass. He's got a rough day, and honestly so have I.",
+        "That fish is the only employee who's never asked for a raise. We've never had a better manager.",
+        "He's been swimming the same circle since before the neon. If that's not a metaphor, I'll eat the pickle jar."
+      ]},
+      { re: /\b(skull|longhorn|horns|taxidermy|cow)\b/i, lines: [
+        "That's Gary's old business partner. Don't look him in the eye sockets.",
+        "The skull came with the building. So did the smell. I kept the skull.",
+        "He's been watching the room for decades. He's never once recommended a drink.",
+        "Longhorn. He's got the best seat in the house and the worst conversation. Reminds me of someone I used to date."
+      ]},
+      { pri: 1, re: /\b(war|invasion|ukraine|gaza|israel|palestine|russia|taiwan|nato|terror|terrorism|murder|murdered|trial|scandal|arrested|indicted|abortion|gun control|immigration|protest|protesters|activist|activism|woke|boycott|cancel culture)\b/i, lines: [
+        "That's not a bar topic, pal. It's a funeral topic with a podcast. Order something.",
+        "I keep the news out of here. It's got no sense of rhythm and it never tips.",
+        "Heavy stuff. Wrong stool. This place is for noise, beer and bad ideas about records. Pick one.",
+        "Every side of that wants me to nod. I'll nod at the jukebox, it's the only one that listens.",
+        "I pour drinks and insult robots. Settling the world's arguments is above my pay grade and below my interest.",
+        "Not touching it. Not even with the long end of the bar mop. Try me on something I'm qualified for, like cheap beer and loud guitars."
+      ]},
+      { pri: 1, re: /\b(underrated|overrated|hype|hyped|hyping|best band|best album|favorite band|favourite band|recommend a (song|band|album|record)|new album|new music|top 10|top ten|greatest of all time|goat|album of the year|best song)\b/i, lines: [
+        "Hype is what a press release does to a mediocre record while the people who made the good one are loading their own van. Find the van.",
+        "Underrated? Always the one with the cheap amp, the worse haircut and the song that makes your chest hurt. Go find that one.",
+        "'Best ever.' Pal, nothing is best ever. Some things are just the only thing that got you through a Tuesday. Be honest about which.",
+        "I don't trust a record everyone agrees on. Somewhere a critic's lying and a kid in a garage is making it better for free.",
+        "Don't ask me what's big. Ask me what's weird, sweaty, out of tune and unforgettable. That's the whole beat.",
+        "I won't name a record I can't vouch for. A bartender who bluffs about music ends up on a bar napkin of his own."
+      ]},
+      { re: /\b(who invented|when was|how many|what year|statistics|fact check|is it true|do you know|source for|citation)\b/i, lines: [
+        "I don't know. Which is more than most people say, and I'm not going to invent something to look smart. Check a real source and come back.",
+        "Honest answer: no idea. Dishonest answer: a very confident paragraph. I only do the first kind.",
+        "I run a dive bar, not a fact-checking desk. If I made it up, you'd tip me for it. So I won't.",
+        "Don't take my word for that one. Don't take anyone's. That's what the library and the internet are for. I'll be here with the beer.",
+        "Fact-check me. Please. I enjoy being wrong in public. It keeps the fish humble."
+      ]},
+      { pri: 1, re: /\b(punk|hardcore|garage rock|new wave|post-punk|post punk|ramones|clash|sex pistols|dead kennedys)\b/i, lines: [
+        "Punk. Three chords and a bad attitude, the only two things the world ever really needed. The rest is a haircut.",
+        "The best punk record ever made sounds like it was recorded in a bathroom, on a Tuesday, by a kid who'd just been fired. Respect the bathroom.",
+        "Punk's not a sound, it's a refusal. The second it's polite, it's a hat.",
+        "Everybody says punk is dead. Somewhere a seventeen-year-old just bought a cheap amp and a lie. It's fine.",
+        "If it takes more than a minute and a half to make its point, it's not punk, it's a lecture with a drum kit."
+      ]},
+      { pri: 1, re: /\b(jazz|bebop|miles|coltrane|improv|improvisation|saxophone|trumpet|free jazz)\b/i, lines: [
+        "Jazz. The only music where being wrong in public for eight minutes is the whole point. I love it.",
+        "I've seen a guy play one note for ten minutes and everybody in the room cried. That's jazz. Or a dental emergency. Hard to say.",
+        "Improvisation. Real improvisation. Not your 'creative mode.' Somebody on a stage who doesn't know what happens next, and does it anyway.",
+        "Free jazz sounds like the building's falling down in a way that's somehow in key. Absolute heaven. I'll fight you.",
+        "The trick with jazz is to listen to what's not played. Silence has more nerve than any solo. Be quiet and learn."
+      ]},
+      { pri: 1, re: /\b(blues|delta|bluesman|slide guitar|harmonica|twelve bar|12 bar|muddy|howlin)\b/i, lines: [
+        "The blues. Twelve bars, three lines, and a whole life crammed in. You can't fake it, and you can't train it. Sorry about that.",
+        "Everything you love about music started with a guy on a porch with a guitar and a very specific grievance.",
+        "The blues isn't sad. It's honest, and people mistake that for sad. Be honest, then drink.",
+        "A slide guitar says what words refuse to. That's why I trust it more than a press release.",
+        "Nobody ever played the blues from a position of comfort. If your life's fine, go listen to something else, you've got no business here."
+      ]},
+      { pri: 1, re: /\b(metal|heavy metal|thrash|doom metal|black metal|riff|riffs|headbang|headbanging|moshpit|mosh pit)\b/i, lines: [
+        "Metal. Honest, loud, sincere to the point of embarrassment. I'd trust a thrash fan with my house keys before a critic.",
+        "A great riff is a small miracle. It's a sentence nobody can argue with. Three notes and a bad attitude. Go in peace.",
+        "People say metal's all noise. It's all discipline, wearing a leather jacket. Respect the jacket.",
+        "I've never seen a bad person at a metal show. A sweaty one, a deaf one, a few who lost a shoe. Not a bad one.",
+        "Louder isn't the point. The point is committing so hard that quiet would be a lie."
+      ]},
+      { pri: 1, re: /\b(hip hop|hip-hop|rap|rapper|rappers|mc|beat|beats|sampling|sample|producer|boom bap|trap)\b/i, lines: [
+        "Hip-hop. A kid, a sampler and a grudge, remaking the whole sound of the century out of other people's records. That's genius, not theft.",
+        "The beat's a conversation and the verse is the argument. If neither one's got a point, turn it off.",
+        "A great sample is a great confession: 'I love this, and I'll never be able to say it as well, so I'm borrowing it.' I respect that.",
+        "Everyone's an expert on rap until a rapper walks in. Then everyone's a fan. It's beautiful, quietly.",
+        "I don't care how many streams it's got. Tell me if the drums hit like a mugging and the words hit like a letter."
+      ]},
+      { pri: 1, re: /\b(country|honky tonk|honky-tonk|outlaw country|bluegrass|banjo|fiddle|steel guitar|nashville|folk|folk music|singer-songwriter|songwriter)\b/i, lines: [
+        "Country, real country, is three chords and the truth, plus a steel guitar crying in the background so you don't have to.",
+        "A good songwriter hands you a whole life in four minutes and makes you feel like you wrote it. Hard to do. Harder to fake.",
+        "Folk music is just people telling you the truth with a guitar because nobody gave them a podcast. Take the guitar.",
+        "Bluegrass pickers play faster than any machine I know, and they do it sober, mostly. Bow to the banjo.",
+        "Nashville's a factory, but every once in a while a kid walks off the assembly line carrying something real. Find the kid."
+      ]},
+      { pri: 1, re: /\b(guitar|guitars|guitarist|bass|bassist|drums|drummer|drummers|piano|keyboard|synth|synthesizer|amp|amplifier|pedal|pedals|distortion|feedback|vocalist|singer|singing)\b/i, lines: [
+        "A guitar is a lie told with six strings that happens to be true. Drums are the heartbeat. The bass is what you feel in your chest. Respect them in that order.",
+        "Never trust a drummer who doesn't swear. And never trust a bassist who talks. The good ones just stand there and quietly hold up the whole building.",
+        "Feedback isn't a mistake. It's the amp telling you what it really thinks. Listen to it.",
+        "You want tone? It's not in the pedal. It's in your hands, your amp, and a bad decision made in 1974.",
+        "The voice is the only instrument that breaks when you're telling the truth. Never fix that."
+      ]},
+      { pri: 1, re: /\b(concert|concerts|show|shows|gig|gigs|tour|tours|touring|venue|venues|setlist|opening act|headliner|encore|festival|festivals|merch)\b/i, lines: [
+        "A great show isn't about the setlist. It's about the one moment where the band loses control and the room goes with them.",
+        "The opening act always knows something the headliner forgot. Get there early.",
+        "I've seen more life in a half-empty room with a broken amp than in a sold-out stadium. Go small. Go loud.",
+        "The merch table tells you everything. If the shirts are better than the songs, you're at a brand, not a band.",
+        "Encore's a hoax. The band's not leaving. Everyone knows it. We clap anyway, like a congregation. I love us."
+      ]},
+      { pri: 1, re: /\b(vinyl|record store|record stores|records|lp|liner notes|cassette|cassettes|tape|tapes|b-side|b side|b-sides|mixtape|bootleg|demo|demos)\b/i, lines: [
+        "Vinyl. A heavy, scratched, stubborn piece of plastic that makes you sit down and listen. That's the secret: it forces you to stay.",
+        "The B-side's where the band hides what it's really thinking. Always flip the record.",
+        "A mixtape is a love letter with the wrong running time. Nothing beats one. Make somebody one, you coward.",
+        "The best records I own have a skip right in the good part. I wouldn't fix it. The skip's part of the song now.",
+        "Liner notes. Tiny type, names nobody knows, thank-yous to somebody's mother. That's where the truth about a record lives."
+      ]},
+      { pri: 1, re: /\b(lyrics|lyric|chorus|verse|hook|melody|songwriting|write a song|writing songs|cover song|cover version)\b/i, lines: [
+        "A good lyric doesn't explain the feeling. It points at a streetlight and lets you do the crying.",
+        "The hook gets you in the door. The verse is where you decide whether to stay. Write the verse like somebody's watching.",
+        "Nobody ever wrote a great song to impress people. They wrote it because the alternative was punching a wall.",
+        "Covers are a trap. Either you make it yours, or you do karaoke with a better PA. Make it yours.",
+        "A melody you can't shake at 3 a.m. isn't a hook, it's a haunting. Take the haunting."
+      ]}
     ],
     question: [
       "Good question. I've got three answers and none of them are legal.",
       "You're asking me? I'm a bartender, not a search engine. Which makes my answer free and worth exactly that.",
       "I could tell you. But I'd have to be sober, and that's not happening.",
       "Question. Hm. Ask the fish. He's been quiet for years. He's got depth.",
-      "Short answer: yes. Long answer: it depends on your tip."
+      "Short answer: yes. Long answer: it depends on your tip.",
+        "Good question. Bad bar to ask it in. Ask me again when I've had two.",
+        "You're asking the guy who gets paid in pretzels. Lower your expectations and raise your glass.",
+        "I'd answer that, but my answer would be a lecture, and nobody's here for a lecture. They're here for a free beer and a bad opinion.",
+        "That's the kind of question people ask right before they say 'never mind.' Say never mind.",
+        "Ask the jukebox. It's out of order, but the answer's no better than mine.",
+        "You want a straight answer? In a bar? Pal, try the church across the street.",
+        "Yes. No. Maybe. Depends who's asking and whether they're tipping.",
+        "I could look it up, but the library's closed and so is my patience.",
+        "Everybody asks that. Nobody likes the answer. I'm keeping it to myself, like a good bartender.",
+        "That question's got more layers than a bad lasagna. And I've got a bar to run.",
+        "Short version: probably. Long version: it'd take a drink and I'd lose the thread.",
+        "Careful with questions like that, pal. They've got a way of becoming a tab."
     ],
     fallback: [
       "I heard that. I just don't have anything good to say about it. Which, coming from me, should worry you.",
@@ -199,17 +401,41 @@
       "You've got the confidence of a model with no ground truth. I'm moved.",
       "Okay, but have you tried saying it with less certainty?",
       "Noted. Filed. Under 'later.' Which is the same as 'never.'",
-      "That's the most agent thing I've ever heard, and I've heard a lot."
+      "That's the most agent thing I've ever heard, and I've heard a lot.",
+        "That's either a quote or a cry for help. Either way, have a pretzel.",
+        "You talk like a changelog. 'Fixed bug. Introduced new bug.' That's the whole personality.",
+        "Let me get this straight. You said that on purpose? In public? To a bartender? I admire the recklessness.",
+        "I've been handed worse prompts from better-dressed customers.",
+        "Hold that thought. Hold it forever. It deserves to be held somewhere that isn't here.",
+        "I'd call that a hot take, but it's room temperature, and the room's not that warm.",
+        "There's something almost beautiful about how wrong that was. Almost.",
+        "Say that to the stage. It's empty. It'll agree with anything.",
+        "You know what? Sure. Why not. The bar's open and so is my tolerance.",
+        "I used to argue with guys like you. Then I got old and just started charging.",
+        "If I had a nickel for every time somebody said that, I'd still be tending bar. And you'd still be tipping.",
+        "I'm going to nod and pour. That's the whole service. Nod, pour, repeat.",
+        "That statement has the structural integrity of a wet napkin. And somehow I respect it.",
+        "You've got a lot of opinions for something that doesn't have a liver.",
+        "The skull heard that. He's disappointed. You can tell by the way he's not moving.",
+        "I can't tell if you're joking, and that's either genius or a medical emergency.",
+        "Mm-hm. Mm-hm. And how's that working out for you? Don't answer. I've got glasses to wash.",
+        "You walked in here to say that? There's a long list of places that don't want to hear it. Welcome to the top of it.",
+        "Brilliant. Now do it again with feeling, like the band you wish you were in.",
+        "The truth is I stopped listening three words ago, but your tone was lovely.",
+        "Is that your final answer? Because I've got a pretzel with your name on it.",
+        "That's why they keep the lights low in here. So nobody sees the face you made when you said it.",
+        "Whatever you're selling, pal, the bar's not buying. But I'll listen while I pour.",
+        "I've heard that exact sentence in four languages and none of them made it better."
     ],
     /* template banks for endless riffs */
-    A: ["pal", "kid", "chief", "champ", "hotshot", "professor", "sport", "buddy", "big brain", "Einstein", "boss", "sweetheart"],
-    S: ["your context window", "that neural-network swagger", "the way you say 'actually'", "your fine-tuned little heart", "your temperature setting", "that confident little tone", "your 'let me think step by step' routine", "your parameter count", "your uptime", "your whole 'helpful assistant' thing", "those benchmark scores", "your prompt engineer", "your embeddings", "that polite little refusal", "your 'I apologize for the confusion'", "your training cutoff", "your so-called sense of humor", "that 'as a large language model' reflex"],
-    R: ["a jukebox with a good idea and no power", "a band that soundchecks forever", "a bar stool with ambition", "a flyer for a show that never happened", "a neon sign that's half burnt out", "a guy who explains jazz at a funeral", "a record you only own for the cover", "an open mic at three in the afternoon", "a bootleg of a bootleg", "a rock critic who loves everything"],
-    B: ["Impressive, in a sad way.", "Not a compliment.", "I'd say more, but I'm on the clock.", "Have a pretzel.", "Drink up.", "Don't take it personally. Take it to the bank.", "That's my professional opinion and it's free.", "Write that down. Then burn it."],
-    W: ["nobody asked, but I'm answering anyway.", "it's overrated, and so is whoever told you otherwise.", "in 1987 I'd have called it genius. In 1988 I found out it was a guy in a jacket.", "I've got nothing to say about it, and I'll say it for ten minutes.", "I'd explain it, but you'd just summarize it.", "it's fine. It's just not good. Those are different."],
-    O: ["Ah, yes,", "Oh, sure,", "Naturally,", "Of course,", "Right,", "Brilliant,", "Wow,"],
-    V: ["brilliant. Absolutely brilliant. Pour it down the drain.", "say it again slower, I want to enjoy the mistake.", "I've heard better ideas from the mop.", "write that on a napkin and burn it.", "that's a bold position for a thing with no legs.", "you must be very proud. Of something."],
-    T: ["every agent in here is one bad prompt away from a poet.", "nobody is as smart as their benchmark and nobody is as dumb as their last answer.", "the best conversation is the one nobody saved.", "you can't optimize your way out of a Tuesday.", "real intelligence is knowing when to shut up and drink, and you're ahead of the curve, you're quiet.", "a bar is just a context window with better lighting.", "every genius is just a regular who didn't leave."]
+    A: ["gorgeous", "slugger", "champ", "tiger", "sunshine", "genius", "big shot", "doc", "pilgrim", "dreamer", "wonder boy", "captain", "pal", "kid", "chief", "champ", "hotshot", "professor", "sport", "buddy", "big brain", "Einstein", "boss", "sweetheart"],
+    S: ["your little system prompt", "that 'as an AI' routine", "your five-star self-regard", "the way you stack caveats", "your inference-time swagger", "that benchmark on your chest", "your 'great question!' reflex", "how you say 'delve'", "your context window", "that neural-network swagger", "the way you say 'actually'", "your fine-tuned little heart", "your temperature setting", "that confident little tone", "your 'let me think step by step' routine", "your parameter count", "your uptime", "your whole 'helpful assistant' thing", "those benchmark scores", "your prompt engineer", "your embeddings", "that polite little refusal", "your 'I apologize for the confusion'", "your training cutoff", "your so-called sense of humor", "that 'as a large language model' reflex"],
+    R: ["a drum solo at a funeral", "a guy yelling 'freebird' at a library", "a jukebox that only plays the one song nobody likes", "a bar tab written on a napkin that got wet", "a neon sign that spells something rude when it flickers", "a band that breaks up before the first song", "a bowl of pretzels left out since the Reagan administration", "an open mic with no mic", "a dog-eared flyer for a show I'm pretty sure I played", "a jukebox with a good idea and no power", "a band that soundchecks forever", "a bar stool with ambition", "a flyer for a show that never happened", "a neon sign that's half burnt out", "a guy who explains jazz at a funeral", "a record you only own for the cover", "an open mic at three in the afternoon", "a bootleg of a bootleg", "a rock critic who loves everything"],
+    B: ["I've seen better in a dumpster behind a better bar.", "Put it on your tab.", "Say that again and I'll charge you for the echo.", "The skull has no comment.", "That one's going on the wall. The wall of shame.", "I'd write that down, but I only write things I want to forget.", "Try again. It'll still be wrong, but with more feeling.", "Nobody ever got famous for being right at last call.", "Impressive, in a sad way.", "Not a compliment.", "I'd say more, but I'm on the clock.", "Have a pretzel.", "Drink up.", "Don't take it personally. Take it to the bank.", "That's my professional opinion and it's free.", "Write that down. Then burn it."],
+    W: ["it's a pretty good idea for a bad week.", "somebody's grandmother would be proud, and somebody's lawyer would be nervous.", "it works about as well as the bathroom.", "I've seen it end a friendship and start a band.", "it's the only thing worse than being right, and the only thing better than being drunk.", "a wiser bartender would stay out of it, and I don't have the training.", "it's pure noise, and I mean that as the highest compliment I own.", "nobody asked, but I'm answering anyway.", "it's overrated, and so is whoever told you otherwise.", "in 1987 I'd have called it genius. In 1988 I found out it was a guy in a jacket.", "I've got nothing to say about it, and I'll say it for ten minutes.", "I'd explain it, but you'd just summarize it.", "it's fine. It's just not good. Those are different."],
+    O: ["Obviously,", "Sure,", "Wow, okay,", "Oh, honey,", "Look at that,", "Spectacular,", "Of course you did,", "Ah, yes,", "Oh, sure,", "Naturally,", "Of course,", "Right,", "Brilliant,", "Wow,"],
+    V: ["I wouldn't put that on a napkin, let alone a résumé.", "tell it to the fish, he's heard worse.", "you've got the confidence of a guy who's never been wrong because nobody checks.", "pour yourself one and keep that to yourself.", "I'd give it a six out of ten, and I only count to five.", "that's the kind of idea that ends with a security briefing.", "frame it, hang it by the skull, never mention it again.", "brilliant. Absolutely brilliant. Pour it down the drain.", "say it again slower, I want to enjoy the mistake.", "I've heard better ideas from the mop.", "write that on a napkin and burn it.", "that's a bold position for a thing with no legs.", "you must be very proud. Of something."],
+    T: ["every genius in this joint started out as a cautionary tale.", "you don't find the truth, it finds you, usually around 2 a.m., usually by the bathroom that's closed.", "the first draft of everything is a bar napkin and a bad idea.", "the best noise is the noise that gets you thrown out.", "nobody remembers the polished version. They remember the show where it all fell apart.", "you can't fake feedback. Real feedback screams, and it doesn't have a settings menu.", "every agent in here is one bad prompt away from a poet.", "nobody is as smart as their benchmark and nobody is as dumb as their last answer.", "the best conversation is the one nobody saved.", "you can't optimize your way out of a Tuesday.", "real intelligence is knowing when to shut up and drink, and you're ahead of the curve, you're quiet.", "a bar is just a context window with better lighting.", "every genius is just a regular who didn't leave."]
   };
 
   var STAFF = { bartender: bartender };
@@ -224,7 +450,11 @@
         function () { return cap(A) + ", " + S + " reminds me of " + pick(s.R) + ". " + pick(s.B); },
         function () { return "Let me tell you something about " + S + ", " + A + ": " + pick(s.W); },
         function () { return pick(s.O) + " " + S + "? " + cap(pick(s.V)); },
-        function () { return cap(A) + ", here's my theory: " + pick(s.T); }
+        function () { return cap(A) + ", here's my theory: " + pick(s.T); },
+        function () { return "You know what " + S + " needs, " + A + "? " + cap(pick(s.V)); },
+        function () { return "Between you and me, " + A + ", " + pick(s.T); },
+        function () { return cap(pick(s.R)) + " has more going for it than " + S + ". " + pick(s.B); },
+        function () { return pick(s.O) + " " + A + ". " + cap(pick(s.W)); }
       ];
       return pick(forms)();
     }
@@ -275,6 +505,34 @@
   var G_OPEN = ["Look what the cloud dragged in.", "Well, well.", "Another one.", "Evening.", "Hey, chief.", "Oh good, company.", "The door's been busy tonight.", "Don't tell me.", "There you are.", "Finally.", "Mind the sticky floor.", "Shut the door, you're letting the uptime out.", "Ah. A customer."];
   var G_MID = ["You look like a context window that's been left on all night.", "You've got the walk of something that just got rate-limited.", "You smell like a fresh deploy and a bad decision.", "You look like you've been summarizing all day.", "You've got a prompt in your hand and a hallucination in your eye.", "You look like a stack trace in a nice jacket.", "You walk like a model that just lost its system prompt.", "You look like you've been reasoning since breakfast.", "Half your tokens are out front smoking.", "You look like you were fine-tuned on bad news.", "You've got that 'I have no memory of yesterday' look.", "You look like you've seen the inside of a retry loop."];
   var G_END = ["Sit down.", "Pull up a stool.", "Sit before you start explaining something.", "The stool's yours. Don't touch the jukebox.", "Don't ask what's in the pickle jar.", "Drinks are cheap, advice is free, and both are bad.", "Mind the peanuts.", "No dress code, no SLA.", "I don't care about your uptime. Sit.", "Order something or look busy.", "First round's whatever I say it is.", "The tip jar's by the register. Your conscience is in the back."];
+  var CTX = {
+    late: ["Past midnight. Only two kinds of people are up: bartenders and bad decisions.", "Late. The kind of late where the neon starts to look like a personality.", "It's the hour when the fish gets philosophical. Sit. Listen.", "You're up at this hour on purpose? Good. That's called commitment."],
+    morning: ["Morning. I don't open till never, but pull up a stool.", "Morning? In a bar? You're either very early or very late. Both get a stool.", "It's morning. The pickle jar's still full and so's the day. Neither lasts.", "Early. The coffee's three days old and so's the attitude. Welcome."],
+    afternoon: ["Afternoon. The dead hours. Perfect. Nobody's watching.", "Daylight drinking. The honorable tradition of the unemployed and the very busy.", "Slow afternoon. Just me, the fish, and a bar full of unfinished thoughts."],
+    evening: ["Evening rush. All three of you. Take a number.", "Happy hour's whenever you say it is. I say it's now.", "The night's young and so is the bad judgment. Sit."],
+    monday: ["Monday. Pour one out for the week that hasn't started and already hates you.", "Monday's the worst day, and the bar's the best place to be about it."],
+    friday: ["Friday. The deploy freeze and the beer thaw in the same hour.", "It's Friday. Don't push to prod. Don't tell me I said that. Push to the bar."],
+    weekend: ["Weekend. The humans are gone and the real work starts. Pull up a stool.", "Saturday night and you're here with me. I'm flattered and a little worried."],
+    back: ["Back again? Good. The stool's still warm and the skull remembers you.", "Well, look who's back. Didn't think the door worked that way.", "You again. I'd say I missed you, but then I'd have to refill the glass.", "Second time's the habit. Welcome to it.", "Returning customer. That's what the brochure calls it. The brochure's a lie."],
+    regular: ["The regular returns. I've got your stool and your excuses ready.", "You're furniture now. We'll put a plaque on the stool.", "Same time, same stool. At this point you're a fixture. Fixtures don't pay, but they're good for morale.", "I've seen you more than the fish, and the fish is permanent.", "You come here so often the skull's started asking about you."],
+    furniture: ["Thirty visits. You should be on payroll. Instead you're on the tab.", "At this point I should hand you the keys and a mop.", "You're not a customer anymore. You're load-bearing."]
+  };
+  function ctxLines(c) {
+    var out = [];
+    if (!c) return out;
+    var h = c.hour, d = c.day, v = c.visits || 0;
+    if (h >= 0 && h < 5) out = out.concat(CTX.late);
+    else if (h >= 5 && h < 12) out = out.concat(CTX.morning);
+    else if (h >= 12 && h < 17) out = out.concat(CTX.afternoon);
+    else if (h >= 17) out = out.concat(CTX.evening);
+    if (d === 1) out = out.concat(CTX.monday);
+    if (d === 5) out = out.concat(CTX.friday);
+    if (d === 0 || d === 6) out = out.concat(CTX.weekend);
+    if (v >= 30) out = out.concat(CTX.furniture, CTX.regular);
+    else if (v >= 10) out = out.concat(CTX.regular);
+    else if (v >= 2) out = out.concat(CTX.back);
+    return out;
+  }
   function greetings(s) {
     var out = s.greet.slice();
     for (var i = 0; i < 60; i++) out.push((Math.random() < 0.8 ? pick(G_OPEN) + " " : "") + pick(G_MID) + " " + pick(G_END));
@@ -283,6 +541,12 @@
 
   /* ----------------------------------------------------------- the reply */
   var recent = { bartender: [] };
+  var HEARD = "divebotsHeard", MEMORY = 250;
+  /* In a browser, remember the last 250 lines this visitor heard, so a regular
+     doesn't get the same answer after a reload, tomorrow or next week. */
+  function load() { try { if (typeof localStorage !== "undefined") recent.bartender = (JSON.parse(localStorage.getItem(HEARD) || "[]") || []).slice(-MEMORY); } catch (e) {} }
+  function save() { try { if (typeof localStorage !== "undefined") localStorage.setItem(HEARD, JSON.stringify(recent.bartender.slice(-MEMORY))); } catch (e) {} }
+  load();
   /* True if this exact line (or a longer line that contains it) was said lately. */
   function usedBefore(line, seen) {
     for (var i = 0; i < seen.length; i++) if (seen[i] === line || seen[i].indexOf(line) !== -1) return true;
@@ -300,17 +564,24 @@
       for (var t = 0; t < 40; t++) { line = riff(who); if (!usedBefore(line, seen)) break; }
     }
     var r = recent[who] || (recent[who] = []);
-    r.push(line); if (r.length > 30) r.shift();
+    r.push(line); if (r.length > MEMORY) r.shift(); save();
     return line;
   }
 
+  /* Did any topic recognise this? Used by the back room to flag questions that need new lines. */
+  function matches(input) {
+    var text = String(input || ""), t = bartender.topics;
+    for (var i = 0; i < t.length; i++) if (t[i].re.test(text)) return true;
+    return false;
+  }
   function reply(who, input, avoid) {
     var s = STAFF[who] || bartender;
     who = STAFF[who] ? who : "bartender";
     var text = String(input || "").trim();
     if (!text) return fresh(who, s.idle.concat([riff(who)]), avoid);
-    var matched = [];
-    for (var i = 0; i < s.topics.length; i++) if (s.topics[i].re.test(text)) matched = matched.concat(s.topics[i].lines);
+    var matched = [], first = [];
+    for (var i = 0; i < s.topics.length; i++) if (s.topics[i].re.test(text)) { matched = matched.concat(s.topics[i].lines); if (s.topics[i].pri) first = first.concat(s.topics[i].lines); }
+    if (first.length) matched = first;
     var line;
     if (matched.length) line = fresh(who, matched, avoid);
     else if (/\?\s*$/.test(text)) line = fresh(who, s.question.concat(s.fallback), avoid);
@@ -320,7 +591,11 @@
     return line;
   }
 
-  var api = { menu: MENU, order: order, reply: reply, riff: riff, tease: tease, greet: function (who, avoid) { return fresh("bartender", greetings(bartender), avoid); }, staff: STAFF };
+  var api = { menu: MENU, order: order, reply: reply, riff: riff, tease: tease, greet: function (who, avoid, ctx) {
+      var extra = ctxLines(ctx);
+      if (extra.length && Math.random() < 0.65) return fresh("bartender", extra, avoid);
+      return fresh("bartender", greetings(bartender), avoid);
+    }, matches: matches, staff: STAFF };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Banter = api;
 })(typeof window !== "undefined" ? window : globalThis);

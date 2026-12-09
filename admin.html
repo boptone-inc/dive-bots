@@ -30,6 +30,9 @@
   <h2>Recent talk <button class="q" id="reload">Refresh</button></h2>
   <p class="s"><b>Hide</b> removes one message. <b>Hide all</b> removes everything that guest ever posted. To keep a guest out for good, copy their guest id and add it to the <code>BANNED</code> variable in Cloudflare (comma separated), then deploy.</p>
   <table id="ev"><thead><tr><th>Time</th><th>Guest id</th><th>Name</th><th>What</th><th></th></tr></thead><tbody></tbody></table>
+  <h2>Questions he had no answer for <button class="q" id="copyun">Copy list</button></h2>
+  <p class="s">Things people said that matched none of his topics. He fell back to a generic line. Send me this list and I'll write him new material for the common ones.</p>
+  <ul id="un" class="s"></ul>
   <h2>Hall of Fame cards</h2>
   <table id="hof"><thead><tr><th>Id</th><th>Guest id</th><th>Name</th><th></th></tr></thead><tbody></tbody></table>
 </div>
@@ -49,11 +52,14 @@
       var tb=$("ev").tBodies[0];tb.textContent="";
       r.events.forEach(function(e){
         var tr=document.createElement("tr");if(e.hidden)tr.className="hid";
-        cell(tr,new Date(e.ts).toLocaleString());cell(tr,e.gid==null?"":String(e.gid),"gid");cell(tr,e.name+(e.kind?" ("+e.kind+")":""));cell(tr,"["+e.type+"] "+e.text);
+        cell(tr,new Date(e.ts).toLocaleString());cell(tr,e.gid==null?"":String(e.gid),"gid");cell(tr,e.name+(e.kind?" ("+e.kind+")":""));cell(tr,"["+e.type+(e.unmatched?", no topic":"")+"] "+e.text);
         var td=document.createElement("td");
         if(!e.hidden)btn(td,"Hide",function(){act("event",e.id,"Hide this message")});
         if(e.gid!=null)btn(td,"Hide all",function(){act("guest",e.gid,"Hide everything from guest "+e.gid)});
         tr.appendChild(td);tb.appendChild(tr)});
+      var un=$("un");un.textContent="";var seenQ={};window.__un=[];
+      r.events.forEach(function(e){if(e.type==="say"&&e.unmatched&&!e.hidden&&!seenQ[e.text]){seenQ[e.text]=1;window.__un.push(e.text);var li=document.createElement("li");li.textContent=e.text;un.appendChild(li)}});
+      if(!window.__un.length){var li=document.createElement("li");li.textContent="None right now.";un.appendChild(li)}
       var hb=$("hof").tBodies[0];hb.textContent="";
       r.hof.forEach(function(h){
         var tr=document.createElement("tr");if(h.hidden)tr.className="hid";
@@ -63,6 +69,7 @@
   }
   $("go").onclick=function(){key=$("key").value;$("key").value="";if(key)load()};
   $("reload").onclick=load;
+  $("copyun").onclick=function(){var t=(window.__un||[]).join("\n");if(navigator.clipboard&&t)navigator.clipboard.writeText(t).then(function(){say("Copied "+window.__un.length+" questions.")},function(){say("Couldn't copy. Select the list and copy it by hand.",1)})};
 })();
 </script>
 </body>

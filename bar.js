@@ -14,6 +14,10 @@
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   try { me = JSON.parse(get("divebotsGuest") || "null"); } catch (e) { me = null; }
+  /* Count visits (once per browser session) so the bartender can greet regulars like regulars. */
+  var visits = +get("divebotsVisits") || 0;
+  try { if (!sessionStorage.getItem("dbCounted")) { visits++; set("divebotsVisits", String(visits)); sessionStorage.setItem("dbCounted", "1"); } } catch (e) {}
+  function ctx() { var d = new Date(); return { hour: d.getHours(), day: d.getDay(), visits: visits }; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
@@ -145,7 +149,7 @@
   bubble.addEventListener("click", openDrawer);
   bubble.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDrawer(); } });
   form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
-  $("clearchat").addEventListener("click", function () { log.innerHTML = ""; idleCount = 0; input.value = ""; if (mode === "local") add("s", LABEL.bartender, Banter.greet("bartender")); restartIdle(); input.focus(); });
+  $("clearchat").addEventListener("click", function () { log.innerHTML = ""; idleCount = 0; input.value = ""; if (mode === "local") add("s", LABEL.bartender, Banter.greet("bartender", null, ctx())); restartIdle(); input.focus(); });
 
   /* ------------------------------------------------------------- orders */
   /* The serve card: a visible payoff for every order, with the tip jar one tap away. */
@@ -249,7 +253,7 @@
   /* ----------------------------------------------------------------- boot */
   function boot() {
     renderChips(); Live.start(); Hof.boot();
-    if (mode === "local") { seed(); add("s", LABEL.bartender, Banter.greet("bartender")); }
+    if (mode === "local") { seed(); add("s", LABEL.bartender, Banter.greet("bartender", null, ctx())); }
     setTimeout(function () {
       if (isOpen || bubbleShown) return; bubbleShown = true;
       bubble.querySelector("span").textContent = Banter.tease("bartender"); bubble.classList.add("show");
@@ -260,7 +264,7 @@
     if (r.events.length < 4) seed(); /* a quiet room: the staff fill the air */
     r.events.forEach(function (e) { render(e, false); });
     Live.setVisitors(r.present.visitors); Hof.list(r.hof); liveDoor();
-    if (me) add("s", LABEL.bartender, Banter.greet("bartender"));
+    if (me) add("s", LABEL.bartender, Banter.greet("bartender", null, ctx()));
   }
   if (API) {
     call("GET", "/api/room").then(function (r) { mode = "live"; set("divebotsApi", API); boot(); applyRoom(r); Hof.boot(); poll(); })

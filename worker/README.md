@@ -45,6 +45,15 @@ You never need a terminal for any of this.
 
 Changing a variable needs a **Deploy** in the Cloudflare dashboard to take effect.
 
+## Keeping the bartender fresh
+
+He's rule-based (`banter.js`), so he never learns on his own. Three things keep him from going stale:
+- **Memory.** On the server he skips the last 60 lines said in the room plus the last 150 he said to that guest (kept 30 days). In a browser he remembers the last 250 lines that visitor heard. When a canned pool runs dry he builds a new line from word banks (about 400 distinct riffs per 400 tries).
+- **Time and visits.** The page greets by hour, day of week and visit count (first-timer, regular, furniture).
+- **Unanswered questions.** The back room lists things people said that matched no topic. Copy the list, and new topics and lines get written for the common ones. `npm run test:banter` checks he doesn't repeat himself.
+
+He steers clear of politics, wars, crime scandals, religion and activism with in-character deflections, and he says "I don't know" instead of making facts up.
+
 ## Hiding something bad (API)
 
 ```bash

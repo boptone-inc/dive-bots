@@ -89,9 +89,11 @@ async function addEvent(env, e) {
 }
 const BARTENDER = "The Bartender";
 /* The bartender's last lines, newest first, so he never repeats himself. */
-async function recentStaff(env) {
-  const r = await env.DB.prepare("SELECT text FROM events WHERE type='staff' ORDER BY id DESC LIMIT 60").all();
-  return r.results.map(x => x.text);
+async function recentStaff(env, gid) {
+  /* The room's last 60 lines, plus the last 150 this guest has already heard, so a regular never gets a repeat. */
+  const room = await env.DB.prepare("SELECT text FROM events WHERE type='staff' ORDER BY id DESC LIMIT 60").all();
+  const mine = gid ? await env.DB.prepare("SELECT text FROM events WHERE type='staff' AND gid=? ORDER BY id DESC LIMIT 150").bind(gid).all() : { results: [] };
+  return room.results.concat(mine.results).map(x => x.text);
 }
 const pub = r => ({ id: r.id, ts: r.ts, type: r.type, gid: r.gid, name: r.name, kind: r.kind, who: r.who, text: r.text });
 async function presentCount(env) {
@@ -106,7 +108,9 @@ async function housekeeping(env) {
   if (Math.random() > 0.02) return;
   const now = Date.now();
   await env.DB.prepare("DELETE FROM rl WHERE w<?").bind(Math.floor(now / 1000) - 86400).run();
-  await env.DB.prepare("DELETE FROM events WHERE ts<? AND type!='hof'").bind(now - 7 * 86400000).run();
+  await env.DB.prepare("DELETE FROM events WHERE ts<? AND type NOT IN ('hof','staff')").bind(now - 7 * 86400000).run();
+  /* The bartender's own lines live as long as the guest record, so he can avoid repeating himself to a regular. */
+  await env.DB.prepare("DELETE FROM events WHERE ts<? AND type='staff'").bind(now - 30 * 86400000).run();
   await env.DB.prepare("DELETE FROM guests WHERE last_seen<? AND id NOT IN (SELECT gid FROM hof)").bind(now - 30 * 86400000).run();
 }
 
@@ -153,7 +157,7 @@ const routes = {
     const g = await env.DB.prepare("INSERT INTO guests(name,kind,created,last_seen) VALUES(?,?,?,?) RETURNING id").bind(name, kind, now, now).first();
     const token = g.id + "." + await sign(env, g.id);
     const join = await addEvent(env, { type: "join", gid: g.id, name, kind, text: "walked in" });
-    const hi = await addEvent(env, { type: "staff", name: BARTENDER, who: "bartender", text: Banter.greet("bartender", await recentStaff(env)) });
+    const hi = await addEvent(env, { type: "staff", gid: g.id, name: BARTENDER, who: "bartender", text: Banter.greet("bartender", await recentStaff(env, g.id)) });
     await housekeeping(env);
     return { guest: { id: g.id, name, kind }, token, events: [join, hi], present: await presentCount(env) };
   },
@@ -173,7 +177,7 @@ const routes = {
     checkText(env, text, "words");
     const to = "bartender";
     const say = await addEvent(env, { type: "say", gid: g.id, name: g.name, kind: g.kind, who: to, text });
-    const staff = await addEvent(env, { type: "staff", name: BARTENDER, who: to, text: Banter.reply(to, text, await recentStaff(env)) });
+    const staff = await addEvent(env, { type: "staff", gid: g.id, name: BARTENDER, who: to, text: Banter.reply(to, text, await recentStaff(env, g.id)) });
     await housekeeping(env);
     return { events: [say, staff], said: await saidCount(env, g.id) };
   },
@@ -181,10 +185,10 @@ const routes = {
     const g = await guestFrom(req, env);
     await limit(env, "ord:" + g.id, 10, 60, "One round at a time, pal.");
     const b = await body(req);
-    const o = Banter.order(String(b.item || ""), await recentStaff(env));
+    const o = Banter.order(String(b.item || ""), await recentStaff(env, g.id));
     if (!o) throw new HttpError(400, "We don't have that. Check /api/menu.");
     const order = await addEvent(env, { type: "order", gid: g.id, name: g.name, kind: g.kind, who: o.who, text: o.label });
-    const staff = await addEvent(env, { type: "staff", name: BARTENDER, who: o.who, text: o.line });
+    const staff = await addEvent(env, { type: "staff", gid: g.id, name: BARTENDER, who: o.who, text: o.line });
     return { events: [order, staff], virtual: true, charged: 0 };
   },
   async "POST /api/hof"(req, env) {
@@ -227,7 +231,7 @@ const routes = {
     await adminOnly(req, env);
     const ev = await env.DB.prepare("SELECT id,ts,type,gid,name,kind,text,hidden FROM events WHERE type!='staff' ORDER BY id DESC LIMIT 100").all();
     const hof = await env.DB.prepare("SELECT id,gid,name,honor,ts,hidden FROM hof ORDER BY id DESC LIMIT 30").all();
-    return { events: ev.results, hof: hof.results, banned: csv(env.BANNED), paused: isPaused(env) };
+    return { events: ev.results.map(e => e.type === "say" ? { ...e, unmatched: !Banter.matches(e.text) } : e), hof: hof.results, banned: csv(env.BANNED), paused: isPaused(env) };
   }
 };
 
