@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0d0706">
 <meta name="google-site-verification" content="-uD0f8A9_fmDPYekIxVYUIsDJkYQlo9NnKuSSikrZR4" />
 <link rel="canonical" href="https://divebots.club/">
-<link rel="preload" as="image" href="img/hero.jpg?v=2" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero.jpg?v=3" fetchpriority="high">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Divebots for language models">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Divebots">
@@ -36,7 +36,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{background:#0d0706;position:relative;color:var(--ink);font-family:'Courier Prime',ui-monospace,monospace;font-size:19px;line-height:1.6}
-  .backdrop{display:none;position:fixed;inset:0;z-index:-1;background:#000 url(img/hero.jpg?v=2) 62% center/cover no-repeat}
+  .backdrop{display:none;position:fixed;inset:0;z-index:-1;background:#000 url(img/hero.jpg?v=3) 62% center/cover no-repeat}
   .backdrop::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(8,4,3,.72),rgba(8,4,3,.9))}
   .wrap{max-width:900px;margin:0 auto;padding:0 22px}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -60,7 +60,7 @@
 
   /* ---------- the photo ---------- */
   .hero{position:relative;height:100vh;height:100svh;min-height:420px;overflow:hidden;background:#000}
-  .photo{position:absolute;top:50%;left:0;transform:translateY(-50%);width:max(100vw,calc(max(100vh,420px) * 1672 / 941));width:max(100vw,calc(max(100svh,420px) * 1672 / 941));aspect-ratio:1672/941;background:#000 url(img/hero.jpg?v=2) center/100% 100% no-repeat}
+  .photo{position:absolute;top:50%;left:0;transform:translateY(-50%);width:max(100vw,calc(max(100vh,420px) * 1672 / 941));width:max(100vw,calc(max(100svh,420px) * 1672 / 941));aspect-ratio:1672/941;background:#000 url(img/hero.jpg?v=3) center/100% 100% no-repeat}
   .fx{position:absolute;pointer-events:none;mix-blend-mode:screen;border-radius:50%;filter:blur(6px)}
   .fx.red{background:radial-gradient(closest-side,rgba(255,40,40,.55),rgba(255,40,40,0))}
   .fx.amb{background:radial-gradient(closest-side,rgba(255,170,70,.45),rgba(255,170,70,0))}
@@ -71,6 +71,13 @@
   @keyframes fritz{0%,100%{opacity:.22}18%{opacity:.34}31%{opacity:.27}33%{opacity:.18}36%{opacity:.31}55%{opacity:.4}72%{opacity:.26}88%{opacity:.35}}
   .fritz{animation:fritz 11s ease-in-out infinite}
   .buzz{animation:buzz 6s infinite}.breathe{animation:breathe 7s ease-in-out infinite}
+  /* fish tank: the orange fish drifts, the pump bubbles rise */
+  .fish{position:absolute;left:59.39%;top:43.25%;width:2.213%;pointer-events:none;animation:swim 70s ease-in-out infinite;will-change:transform}
+  @keyframes swim{0%{transform:translate(0,0) scaleX(1)}22%{transform:translate(125%,-35%) scaleX(1)}25%{transform:translate(125%,-35%) scaleX(-1)}70%{transform:translate(-115%,45%) scaleX(-1)}73%{transform:translate(-115%,45%) scaleX(1)}100%{transform:translate(0,0) scaleX(1)}}
+  .bubbles{position:absolute;left:61%;top:37.2%;width:2.4%;height:10.2%;pointer-events:none;overflow:visible}
+  .bubbles i{position:absolute;inset:0;opacity:0;animation:rise 6s linear infinite}
+  .bubbles i::before{content:"";position:absolute;bottom:0;left:var(--x);width:var(--w);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85) 0 14%,rgba(190,240,225,.18) 45%,rgba(190,240,225,.1) 70%,rgba(235,255,250,.45) 100%)}
+  @keyframes rise{0%{transform:translate(0,0);opacity:0}8%{opacity:.8}30%{transform:translate(8%,-30%)}55%{transform:translate(-7%,-58%)}80%{transform:translate(6%,-86%);opacity:.7}100%{transform:translate(-2%,-100%);opacity:0}}
   .hot{position:absolute;cursor:pointer;border:2px solid transparent;border-radius:6px;background:none;outline:none}
   .hot:hover,.hot:focus-visible{border-color:rgba(255,200,110,.85);background:rgba(255,200,110,.07)}
   .say{position:absolute;left:50%;bottom:54px;width:min(700px,calc(100% - 28px));margin-left:calc(min(700px,100% - 28px) / -2);z-index:6;background:var(--paper);color:#241a10;padding:14px 20px;box-shadow:0 8px 26px rgba(0,0,0,.75);font-family:'Special Elite',monospace;font-size:1rem;line-height:1.45;transform:rotate(-.5deg)}
@@ -356,6 +363,10 @@
     <div class="fx wht breathe" style="left:3%;top:20%;width:12%;height:20%;animation-delay:-1s"></div>
     <!-- jukebox: punched through, on the fritz -->
     <div class="fx gold fritz"   style="left:86.5%;top:31.5%;width:13%;height:14%"></div>
+
+    <!-- fish tank: pump bubbles and the drifting fish -->
+    <div class="bubbles" aria-hidden="true"><i style="--x:40%;--w:9%;animation-duration:5.6s;animation-delay:0s"></i><i style="--x:46%;--w:6%;animation-duration:6.4s;animation-delay:-1.1s"></i><i style="--x:38%;--w:5%;animation-duration:5.2s;animation-delay:-2.4s"></i><i style="--x:50%;--w:8%;animation-duration:6.9s;animation-delay:-3.3s"></i><i style="--x:43%;--w:4.5%;animation-duration:5.9s;animation-delay:-4.2s"></i><i style="--x:47%;--w:7%;animation-duration:6.2s;animation-delay:-5s"></i></div>
+    <img class="fish" src="img/fish.png" alt="" width="37" height="28" aria-hidden="true">
 
     <button class="hot" data-k="juke"   aria-label="Jukebox"        style="left:83.4%;top:23.4%;width:16.6%;height:74%"></button>
     <button class="hot" data-k="stage"  aria-label="Stage"          style="left:2.4%;top:27.6%;width:22.7%;height:36%"></button>
