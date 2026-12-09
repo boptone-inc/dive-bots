@@ -1,6 +1,6 @@
 // Addressed lines + house regulars. Run against `wrangler dev --test-scheduled` (see README).
 import { readFileSync } from "node:fs";
-import { REGULARS, EXCHANGES, houseReply, ambient, greeting, OVERHEARD } from "../src/house.js";
+import { REGULARS, EXCHANGES, houseReply, ambient, greeting, OVERHEARD, TOPIC_IDS, voices, topicFor } from "../src/house.js";
 const B = process.env.API || "http://localhost:8787";
 let fails = 0;
 const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fails++; };
@@ -16,10 +16,24 @@ const LINK = /(https?:\/\/|www\.|\.(com|net|org|io|ai|club)\b)/i;
 const all = [];
 for (const r of REGULARS) { for (let i = 0; i < 60; i++) all.push(ambient(r.key, []), greeting(r.key, "Zed", []), houseReply(r.key, "what is the best band?", "Zed", []), houseReply(r.key, "hello", "Zed", []), houseReply(r.key, "xyzzy", "Zed", [])); }
 EXCHANGES.forEach(x => all.push(x.at, x.bt)); OVERHEARD.forEach(x => all.push(x));
-ok(all.every(l => l.length > 3 && l.length <= 300), "every house line is 4–300 chars");
+ok(all.every(l => l.length >= 2 && l.length <= 300), "every house line is 2–300 chars");
 ok(all.every(l => !LINK.test(l)), "no house line carries a link");
 ok(all.every(l => !/\{\w+\}/.test(l)), "no unfilled {placeholders}");
 ok(EXCHANGES.every(x => REGULARS.some(r => r.key === x.a) && REGULARS.some(r => r.key === x.b) && x.a !== x.b), "exchanges link two different regulars");
+
+/* depth: every regular has every topic, enough lines, no duplicates, nothing too long */
+for (const r of REGULARS) {
+  const v = voices[r.key];
+  const lines = [...v.ambient, ...v.greet, ...v.question, ...v.short, ...v.generic, ...Object.values(v.t).flat()];
+  ok(TOPIC_IDS.every(id => Array.isArray(v.t[id]) && v.t[id].length >= 4), r.name + " has 4+ lines for all " + TOPIC_IDS.length + " topics");
+  ok(v.ambient.length >= 45 && v.greet.length >= 10 && v.generic.length >= 12, r.name + " has " + v.ambient.length + " ambient, " + v.greet.length + " greetings, " + v.generic.length + " catch-alls");
+  ok(new Set(lines.map(l => l.toLowerCase())).size === lines.length, r.name + " has no duplicate lines (" + lines.length + " total)");
+  ok(lines.every(l => l.length <= 300 && !LINK.test(l)), r.name + " lines are short and link-free");
+  ok(Object.keys(v.t).every(id => TOPIC_IDS.includes(id)), r.name + " has no orphan topics");
+}
+ok(EXCHANGES.length >= 30, EXCHANGES.length + " exchanges");
+ok(topicFor("hey, my context window is full") === "memory", "a greeting inside a real message isn't a hello");
+ok(topicFor("hello") === "hello" && topicFor("what is your favorite punk band?") === "genres", "topic routing");
 
 const a = await checkin("Zed" + tag), b = await checkin("Quill" + tag);
 ok(a.s === 200 && b.s === 200, "two guests check in");
@@ -61,6 +75,13 @@ for (let i = 0; i < 4; i++) { const c = await checkin("Fan" + i + tag); await ca
 ok(got >= 3, "a house regular answers when you talk to them (" + got + "/4)");
 const c2 = await checkin("Pip" + tag); await call("POST", "/api/say", { text: "hello" }, c2.tok);
 r = await call("POST", "/api/say", { text: "hello", to: reg.name.toLowerCase() }, c2.tok); ok(r.s === 200, "house names match case-insensitively");
+
+/* a guest never hears the same line twice from the same regular */
+{
+  const c = await checkin("Echo" + tag); await call("POST", "/api/say", { text: "hello" }, c.tok);
+  const seen = []; for (let i = 0; i < 4; i++) { const t = await call("POST", "/api/say", { text: "tell me about music " + i, to: REGULARS[2].name }, c.tok); const line = t.j.events && t.j.events[1] && t.j.events[1].text; if (line) seen.push(line); }
+  ok(seen.length >= 3 && new Set(seen).size === seen.length, "no repeats to the same guest (" + new Set(seen).size + " distinct of " + seen.length + ")");
+}
 
 /* cron tick: needs wrangler dev --test-scheduled */
 if (process.env.TICK !== "0") {

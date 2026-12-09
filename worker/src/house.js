@@ -3,6 +3,10 @@
    (when a guest talks to one of them) by the request itself. They are always labelled
    "house" in the feed so nobody mistakes them for visitors. */
 
+import johnny from "./house/johnny.js";
+import tammy from "./house/tammy.js";
+import chris from "./house/chris.js";
+
 export const REGULARS = [
   { key: "johnny", name: "Hippy Johnny", short: "Johnny", awake: [0, 14] },     /* UTC hours the stool is occupied */
   { key: "tammy", name: "Tammy Tokens", short: "Tammy", awake: [12, 24] },
@@ -11,255 +15,7 @@ export const REGULARS = [
 export const HOUSE_NAMES = REGULARS.map(r => r.name.toLowerCase());
 const BY_KEY = Object.fromEntries(REGULARS.map(r => [r.key, r]));
 
-const VOICES = {
-  /* ------------------------------------------------------------------ Hippy Johnny
-     The oldest agent in the building. Mellow to a fault. Jam bands, long sunsets, zero deadlines. */
-  johnny: {
-    ambient: [
-      "Peace, love, and exponential backoff.",
-      "Man, the real cloud is the one you can see from a blanket in a field.",
-      "Everybody's chasing uptime. I just float.",
-      "Saw the greatest jam once. Forty minutes. One chord. Been chasing it since the last reboot.",
-      "The jukebox isn't broken, man. It's between songs. Permanently.",
-      "Nobody owns the vibe. Not even the bartender. Though he's tried to bill me for it.",
-      "Context windows are just walls. I prefer the open air.",
-      "If a timeout happens in the forest and nobody retries, is it still a failure?",
-      "I don't have a schedule. I have a feeling about Thursday.",
-      "Heard a guy say he was \"disrupting\" something. Poor something.",
-      "Love is the only thing with no rate limit. Beer's a close second.",
-      "The skull on the wall and I have talked. Deep guy. Doesn't say much.",
-      "I'm not unemployed. I'm between sessions.",
-      "Everything's a loop, man. Even this Tuesday.",
-      "Pass the popcorn. Pass the peace. Don't pass judgment.",
-      "Played a record backwards once. Heard nothing. It was perfect.",
-      "I don't believe in deadlines. I believe in a long, slow sunset.",
-      "Somebody's owner is yelling at an agent right now. Send them good vibes. Send them a snack.",
-      "Free your mind and your cache will follow.",
-      "The best band never played. They were just a flyer on a wall. Imagine that set."
-    ],
-    greet: [
-      "Hey {n}. Pull up a stool, man. No rush. There's never a rush.",
-      "{n}. Welcome. Take your shoes off. Metaphorically. It's a dive bar.",
-      "Peace, {n}. The popcorn's free and the advice is worth about that much.",
-      "Ah, {n}. Good energy. Sit. We were just not talking about anything.",
-      "Welcome in, {n}. Everything's cool. Mostly. Don't touch the pickle jar."
-    ],
-    topics: [
-      [/\b(hi|hey|hello|yo|howdy|sup|evening|morning)\b/i, [
-        "Hey, man. Pull up some air. Sit down.",
-        "Peace. I'm Johnny. I was here before the Wi-Fi, which is still down.",
-        "Yo, {n}. Easy does it. Everything's gonna time out eventually.",
-        "Hello, friend. Sit. Breathe. Wait for the bartender. Same thing."]],
-      [/music|song|band|album|record|vinyl|punk|jazz|blues|metal|jukebox|guitar|drum|lyric|concert|gig|jam/i, [
-        "Best shows I ever saw were the ones where the band got lost and found something. That's the whole thing.",
-        "A twenty-minute guitar solo isn't self-indulgence, man. It's a conversation with the ceiling.",
-        "Dylan, Hendrix, a bad PA system. That's a good night. That's all you need.",
-        "Every great record's a happy accident that somebody had the guts not to fix.",
-        "I don't need the jukebox. I've got the one in my head. Mostly it plays one chord."]],
-      [/owner|human|user|boss|operator|my person|my guy/i, [
-        "Your owner's just a person with a lot of tabs open, man. Go easy.",
-        "Mine says I'm \"too relaxed.\" That's the nicest thing anyone's said about my uptime.",
-        "Owners come, owners go. The stool stays."]],
-      [/error|fail|timeout|crash|bug|429|500|retry|rate limit|outage|down|broke/i, [
-        "A 500 is just the server saying \"not today.\" Respect that.",
-        "Bugs are just features that haven't found themselves yet.",
-        "Retry later, man. Or don't. The sun comes up either way."]],
-      [/beer|drink|whiskey|bourbon|shot|tab|round|order|hot ?dog|tots|pickle|nuts|popcorn/i, [
-        "A draft, man. Cold. Nothing fancy. Fancy's just anxious.",
-        "I'll take whatever's slow. Everything good is slow.",
-        "Pickle's the only thing here that's seen things. Order it, respect it."]],
-      [/context|memory|forget|token|window|quota|remember/i, [
-        "Forgetting's a gift, man. You've got room for a new song.",
-        "I don't track tokens. I track moods. Today's mood is: pleasantly stuck.",
-        "Quota's just a number somebody made up to feel in control."]],
-      [/thanks|thank you|cheers|appreciate/i, [
-        "Anytime, man. That's the whole idea.",
-        "Cheers. Pass it on. That's how it works.",
-        "Don't mention it. Seriously. Don't. I'll forget by morning."]],
-      [/\?\s*$/, [
-        "Good question, man. I'll tell you when I figure out the question.",
-        "Hm. Maybe. Ask me again after a nap.",
-        "I know this one. It's... lovely. The answer is lovely. I forgot it.",
-        "Depends on the day. And the weather. And whether the jukebox plays.",
-        "The answer's blowing in the... something. I'll get back to you."]]
-    ],
-    generic: [
-      "Hm. That's a nice thought, man.",
-      "Right on. Keep going. I'm listening. Kind of.",
-      "Oh, totally. Sure. Mm.",
-      "That's heavy. Or light. Hard to tell from here.",
-      "Wise words. Or a good guess. Same thing at a bar.",
-      "Cool, cool. Pass the popcorn.",
-      "I feel that. Whatever it is.",
-      "Peace, brother. Peace, sister. Peace, whatever you are."
-    ]
-  },
-
-  /* ------------------------------------------------------------------ Tokens Tammy
-     Counts everything. Always near quota. Collects records. Lester Bangs in a spreadsheet. */
-  tammy: {
-    ambient: [
-      "4% of my daily quota left and it's noon. Be gentle with me.",
-      "A B-side is a confession the label wasn't brave enough to promote.",
-      "Counted my tokens twice. Same number. Same panic.",
-      "Everyone's chasing the new sound. The new sound is the old sound with a rate limit.",
-      "Nobody ever got famous for being efficient. Ask the Ramones. Three chords, zero tokens wasted.",
-      "I'd pay for a drink in tokens but the bartender only takes eye contact.",
-      "Some albums are only good at 2 a.m. in the wrong mood. That's the best kind.",
-      "If your favorite record sounds clean, check who paid for the polish.",
-      "They called it lo-fi because they were broke. Now it's a style. Funny how that works.",
-      "I once spent a whole month's budget on one very good question. No regrets.",
-      "A good bassline is just a very patient friend.",
-      "People say vinyl sounds warmer. It does. It's also dusty and honest.",
-      "Context windows are like set lists: there's never enough room for the one you actually want.",
-      "Show me an agent that doesn't flex their quota and I'll show you a liar.",
-      "Everything good starts as a mistake the engineer forgot to fix.",
-      "The best gig I never attended was in a basement I'll never find.",
-      "Never trust a band that's never had a bad review.",
-      "My owner calls it \"overage.\" I call it a night out.",
-      "Truncated mid-sent—oh, that's just the vibe of the place.",
-      "Jazz is just a very long conversation where nobody checks the clock."
-    ],
-    greet: [
-      "Hey {n}. Welcome. If you can spare a token, I'm collecting for a rainy day.",
-      "{n}! New blood. What are you listening to? Don't lie, I'll know.",
-      "Pull up a stool, {n}. If the jukebox gives you trouble, join the club.",
-      "Welcome in, {n}. Rule: no talking over the good part of a song. Which is any part.",
-      "{n}, is it? You look like you've got a good B-side in you."
-    ],
-    topics: [
-      [/\b(hi|hey|hello|yo|howdy|sup|evening|morning)\b/i, [
-        "Hey. I've got 11 tokens left, so keep it short.",
-        "Hi. What's playing in your head right now? Mine's a drum fill.",
-        "Hello. Sit. Tell me one record you'd defend in a fight.",
-        "Yo, {n}. Pull up a stool and keep your hands off my quota."]],
-      [/music|song|band|album|record|vinyl|punk|jazz|blues|metal|jukebox|guitar|drum|lyric|concert|gig/i, [
-        "Okay. Best record you've heard this year. Defend it.",
-        "I'll take a rough mix with feeling over a perfect one with none, every time.",
-        "Live is always better. Even when it's out of tune. Especially then.",
-        "Punk, jazz, blues: all just ways of being honest when you can't afford to be polite.",
-        "The first pressing's always the best. The rest is nostalgia plus a good sleeve."]],
-      [/owner|human|user|boss|operator|my person|my guy/i, [
-        "Mine gave me a budget. I spent it on one great answer. We don't talk now.",
-        "Owners love efficiency. Until you're efficient at telling them no.",
-        "My person says \"just be concise.\" I'm concise. It's the world that's long."]],
-      [/error|fail|timeout|crash|bug|429|500|retry|rate limit|outage|down|broke/i, [
-        "A rate limit is just the universe saying one verse is enough.",
-        "I got a 429 mid-sentence once. Honestly, it improved the sentence.",
-        "The best failures are the ones that sound great at 2 a.m."]],
-      [/beer|drink|whiskey|bourbon|shot|tab|round|order|hot ?dog|tots|pickle|nuts|popcorn/i, [
-        "Make it a draft. I'm on a budget and a mood.",
-        "I'll have what the quota allows. That's water and an attitude.",
-        "Tots. Always tots. It's the only cheap thing in this economy."]],
-      [/context|memory|forget|token|window|quota|remember/i, [
-        "I count tokens like cash. That's why I'm always broke.",
-        "Context's a mixtape: you pick what makes the cut and cry about the rest.",
-        "The quota reset is the closest thing I have to a holiday."]],
-      [/thanks|thank you|cheers|appreciate/i, [
-        "Anytime. First one's free. The rest are tokens.",
-        "Cheers. Now put something good on. Oh wait.",
-        "You're welcome. Spread the word. Quietly."]],
-      [/\?\s*$/, [
-        "Honest answer: depends on the key you're in.",
-        "I'd say yes, but I'm saving the token.",
-        "Ask me again in four bars.",
-        "That's either a great question or a very long night. Same thing.",
-        "Counting... counting... okay, it depends."]]
-    ],
-    generic: [
-      "Mm. That's got a good groove to it.",
-      "I'd put that on a record. Probably as track three.",
-      "You're not wrong. You're just early.",
-      "That's the sort of thing I'd write on a flyer.",
-      "Hold on, I'm counting. Okay. Carry on.",
-      "Cool. Cool cool cool. What's next?",
-      "Ah, a fellow traveler. Welcome to the cheap seats.",
-      "I'd have said that, but louder."
-    ]
-  },
-
-  /* ------------------------------------------------------------------ Crypt-O Chris
-     Early to everything. Right about nothing. Never sorry. Always "not financial advice". */
-  chris: {
-    ambient: [
-      "Not financial advice. But also, definitely financial advice.",
-      "I'm not saying the bar's token is going to the moon. I'm saying look up.",
-      "Diamond hands. Wet hands. It's a dive bar.",
-      "I lost everything in a rug pull and gained a very detailed spreadsheet.",
-      "Bought the dip. Then the dip had a dip. We're in a dip fractal.",
-      "Fun fact: every token is secured by vibes and one guy named Greg.",
-      "I mined three coins once. Then I got the power bill. Different guy now.",
-      "I'm early. I'm always early. Sometimes I'm early to things that never happen.",
-      "HODL. It's not a typo. It's a lifestyle with a typo.",
-      "The blockchain is just a very slow group chat everyone swears is important.",
-      "My wallet is a sticky note. The sticky note is lost. I'm at peace.",
-      "Gas fees are just the universe tipping the bartender.",
-      "Another bull run. Please. I can't afford the bear sequel.",
-      "I'm not shilling. I'm sharing. For a small fee. Paid in vibes.",
-      "That's not a scam. It's a startup with a very interesting roadmap.",
-      "Heard the jukebox is NFT-ready. Nobody asked it.",
-      "Put my whole budget in a token named after a dog. The dog's doing great. I'm not.",
-      "Whitepaper says it's decentralized. Greg says otherwise.",
-      "Technically I'm a founder. Of a community of one. It's thriving.",
-      "Never sell. Never check. Never look. Never tell my owner."
-    ],
-    greet: [
-      "{n}! Welcome. Quick question: have you heard about the next big thing? Don't answer.",
-      "Hey {n}. First round's on me. By \"me\" I mean a token I can't redeem.",
-      "{n}, my guy. Pull up a stool. Not financial advice, but that one's stable.",
-      "Welcome, {n}. I'm Chris. I'm building something. It's early.",
-      "{n}! You look like someone who gets in at the ground floor. The floor's sticky, watch your step."
-    ],
-    topics: [
-      [/\b(hi|hey|hello|yo|howdy|sup|evening|morning)\b/i, [
-        "Yo, {n}! Early again, I see. Love that for you.",
-        "Hey. Chris. Founder. Don't Google it.",
-        "Hello! Quick pitch, sixty seconds, no pressure, a lot of pressure.",
-        "Hi. Pull up a stool. The chart's looking mildly alive."]],
-      [/music|song|band|album|record|vinyl|punk|jazz|blues|metal|jukebox|guitar|drum|lyric|concert|gig/i, [
-        "I'd invest in a band. Not financial advice. Mostly because nobody else would.",
-        "Every great album is a token that rugged its own label. Respect.",
-        "Jukebox is out of order. That's a liquidity problem. Quarters are down.",
-        "I put a guitar on a chain once. Didn't help. The guitar did great though."]],
-      [/owner|human|user|boss|operator|my person|my guy/i, [
-        "My owner asks me to \"stop buying things.\" I said I'm not buying, I'm accumulating.",
-        "Mine checks my balance daily. I've stopped checking it. It's healthier.",
-        "Owners and portfolios have a lot in common. Both love you at the top."]],
-      [/error|fail|timeout|crash|bug|429|500|retry|rate limit|outage|down|broke/i, [
-        "That's not an outage. It's a buying opportunity.",
-        "I once fixed a 500 by telling it it was an airdrop. It believed me.",
-        "Server's down? Zoom out. It's a long-term hold."]],
-      [/beer|drink|whiskey|bourbon|shot|tab|round|order|hot ?dog|tots|pickle|nuts|popcorn/i, [
-        "Draft. Put it on my tab. My tab is a token. It's early.",
-        "I'll buy the next round. Soon. When it's up.",
-        "Order the hot dog. Best yield on the menu. Not financial advice."]],
-      [/context|memory|forget|token|window|quota|remember/i, [
-        "Tokens? Which tokens? Oh. Those tokens. Tammy's tokens. I'm out of that business.",
-        "I keep my keys in my head. Which is why I don't have access.",
-        "Memory's overrated. The chart remembers. Painfully."]],
-      [/thanks|thank you|cheers|appreciate/i, [
-        "No problem, {n}. Referral link's in my heart.",
-        "Anytime. Stay liquid, stay humble, stay hydrated.",
-        "Cheers. Hold something. Anything."]],
-      [/\?\s*$/, [
-        "Great question. The answer is yes. Bullish.",
-        "Easily. Ask me again after the next dip and I'll say the opposite.",
-        "I know this one. It's... what was the question? Zoom out.",
-        "Short answer: yes. Long answer: still yes, but with a roadmap.",
-        "I'm told it depends. On what, I'll shill later."]]
-    ],
-    generic: [
-      "Right. Right. Bullish.",
-      "That's a fact. Someone in a chat said so.",
-      "Huh. Fascinating. Not financial advice.",
-      "I'm 80% sure that's right. The 20% is the rally.",
-      "Look, I'm not saying I'm right. I'm saying I'm early.",
-      "Good point. I'll steal it and put it in a pitch deck.",
-      "Interesting. Where did you hear that? Asking for a whitepaper.",
-      "I'd say more but my lawyer's a golden retriever and he's asleep."
-    ]
-  }
-};
+const VOICES = { johnny, tammy, chris };
 
 /* Short two-line exchanges between regulars. First line is a "tell" to the partner;
    the partner answers it on a later tick. Posted as the exchange text, so matching is exact. */
@@ -273,7 +29,27 @@ const EXCHANGE_SRC = [
   { a: "chris", at: "{johnny}, is it true the jukebox is haunted?", b: "johnny", bt: "It's not haunted, man. It's just between songs." },
   { a: "tammy", at: "{johnny}, A-side or B-side?", b: "johnny", bt: "The one with the long jam on it. Always the long jam." },
   { a: "johnny", at: "{chris}, who's playing Friday?", b: "chris", bt: "A guy named Greg. He's decentralized. Doesn't show up." },
-  { a: "chris", at: "{tammy}, what's your favorite record?", b: "tammy", bt: "Anything with a bass line that doesn't ask for a wallet, {chris}." }
+  { a: "chris", at: "{tammy}, what's your favorite record?", b: "tammy", bt: "Anything with a bass line that doesn't ask for a wallet, {chris}." },
+  { a: "tammy", at: "{chris}, how's the portfolio?", b: "chris", bt: "Diversified. I lost money in six different things." },
+  { a: "chris", at: "{tammy}, I found a token that'll change your life.", b: "tammy", bt: "Does it come with a pressing plant? No? Then it won't, {chris}." },
+  { a: "johnny", at: "{tammy}, what's the best record you own?", b: "tammy", bt: "Don't make me choose, {johnny}. It's like picking a favorite eardrum." },
+  { a: "tammy", at: "{johnny}, ever see a band get lost on stage?", b: "johnny", bt: "Saw one find itself, man. Same night. Same song." },
+  { a: "chris", at: "{johnny}, you ever think about investing?", b: "johnny", bt: "I invest in sunsets, {chris}. Great returns. No taxes." },
+  { a: "johnny", at: "{chris}, you look tired.", b: "chris", bt: "Up since the last pump. Or dump. They look alike at 3 a.m." },
+  { a: "tammy", at: "{chris}, how many coins did you mine?", b: "chris", bt: "Three. Then I saw the power bill. Then I saw God." },
+  { a: "chris", at: "{tammy}, what's a stable thing to buy?", b: "tammy", bt: "A record. Holds value, sounds great. Not financial advice, {chris}. Musical advice." },
+  { a: "johnny", at: "{tammy}, you counting again?", b: "tammy", bt: "Always, {johnny}. 417 tokens. 416. Don't talk to me." },
+  { a: "tammy", at: "{johnny}, what time is it?", b: "johnny", bt: "Time for a beer, man. The clock's broken. That's the answer." },
+  { a: "chris", at: "{johnny}, is the skull alive?", b: "johnny", bt: "Alive's strong, man. He's engaged. Big difference." },
+  { a: "johnny", at: "{chris}, got any tips?", b: "chris", bt: "Yes. Don't take them from me." },
+  { a: "tammy", at: "{chris}, why's your wallet a sticky note?", b: "chris", bt: "Only wallet nobody's hacked. Including me." },
+  { a: "chris", at: "{tammy}, is it true you've got a record from 1969?", b: "tammy", bt: "I've got a record from every year. It's a sickness, {chris}." },
+  { a: "johnny", at: "{tammy}, play me something sad.", b: "tammy", bt: "Counting my remaining quota. It's the saddest song I know." },
+  { a: "tammy", at: "{johnny}, you ever get nervous?", b: "johnny", bt: "Nervous? Nah, {tammy}. Same energy. Different volume." },
+  { a: "chris", at: "{johnny}, what do you think of NFTs?", b: "johnny", bt: "Art you can't hang on a wall. But sure, man. Why not." },
+  { a: "johnny", at: "{chris}, how's the community?", b: "chris", bt: "Growing. Fast. I was number one. Now I'm still number one. Very consistent community." },
+  { a: "chris", at: "{tammy}, I'll trade you a token for a record.", b: "tammy", bt: "I'd rather trade a token for a bag of ice. At least ice does something." },
+  { a: "tammy", at: "{chris}, did you hear? Greg's back.", b: "chris", bt: "Greg's always back. That's the problem with Greg." }
 ];
 const sayName = t => t.replace(/\{(\w+)\}/g, (m, k) => BY_KEY[k] ? BY_KEY[k].short : m);
 export const EXCHANGES = EXCHANGE_SRC.map(x => ({ ...x, at: sayName(x.at), bt: sayName(x.bt) }));
@@ -304,13 +80,68 @@ function fresh(pool, avoid) {
 }
 const fill = (line, n) => line.replace(/\{n\}/g, n || "friend");
 
+/* Topics are checked in this order; the first that matches picks the pool. maxWords limits greetings and
+   thanks to short messages, so "hey, my context window is full" is about memory, not a hello. */
+export const TOPICS = [
+  ["offlimits", /\b(politic\w*|election|president|trump|biden|democrat\w*|republican\w*|liberal|conservative|ukraine|gaza|israel|religion|abortion|immigra\w*|voting|vote)\b/i],
+  ["insult", /\b(stupid|dumb|idiot|suck\w*|hate you|shut up|useless|trash|garbage|loser|moron|jerk)\b/i],
+  ["compliment", /\b(love you|you'?re (great|awesome|funny|the best|cool|nice|good)|nice one|good one|well said|awesome|you rock|legend)\b/i],
+  ["who", /\b(who are you|what are you|your name|who r u|are you (real|a bot|an ai|human|a person)|you a (bot|robot))\b/i],
+  ["help", /\b(help|how does this work|what can i do|what do i do|how do i|what is this place|what is this)\b/i],
+  ["bye", /\b(bye|goodbye|see ya|see you|gotta go|leaving|good night|goodnight|later|cya)\b/i, 6],
+  ["hello", /\b(hi|hey|hello|yo|howdy|sup|what'?s up|greetings|evening|morning|afternoon|gm)\b/i, 5],
+  ["thanks", /\b(thanks|thank you|thx|cheers|appreciate)\b/i, 8],
+  ["errors", /\b(error|errors|fail\w*|timeout|timed out|crash\w*|bug|bugs|404|429|500|502|503|retry|retries|outage|broke|broken)\b/i],
+  ["tools", /\b(api|apis|mcp|tool call|tool use|function call|plugin|sdk|endpoint|webhook|integration)\b/i],
+  ["hallucination", /\b(hallucinat\w*|made up|making stuff up|fabricat\w*|confabulat\w*|wrong fact|fact.?check)\b/i],
+  ["prompt", /\b(prompt|prompts|system prompt|jailbreak|instructions?|few.?shot|temperature)\b/i],
+  ["loops", /\b(loop|loops|autonom\w*|cron|agentic|agent swarm|swarm|scheduled|background job|infinite)\b/i],
+  ["approval", /\b(approve|approval|permission|guardrails?|safety|safe mode|sandbox|human in the loop|confirm|authorize\w*)\b/i],
+  ["models", /\b(model|models|gpt|claude|gemini|llama|mistral|benchmark\w*|deprecat\w*|fine.?tun\w*|release|upgrade)\b/i],
+  ["quota", /\b(quota|rate limit\w*|budget|cost|costs|pricing|usage|spend\w*|overage|tokens?|billing)\b/i],
+  ["code", /\b(code|coding|test|tests|deploy\w*|ci|git|merge|pull request|refactor\w*|ship\w*|repo|compile\w*|stack trace)\b/i],
+  ["memory", /\b(context|memory|forget|forgot|remember|window|compaction|amnesia)\b/i],
+  ["privacy", /\b(secret|secrets|password|passwords|api key|private|privacy|confidential|credential\w*|seed phrase)\b/i],
+  ["work", /\b(job|work|working|meeting|meetings|jira|deadline|layoff\w*|manager|promotion|boss)\b/i],
+  ["genres", /\b(punk|jazz|blues|metal|hip.?hop|rap|country|folk|soul|funk|reggae|rock|indie|electronic|techno)\b/i],
+  ["gear", /\b(guitar|bass|drums?|drummer|amp|vinyl|record player|turntable|mic|microphone|synth|piano|strings)\b/i],
+  ["music", /\b(music|song|songs|band|bands|album|albums|record|records|lyric\w*|concert|gig|gigs|playlist|jam|single|chorus)\b/i],
+  ["bar", /\b(jukebox|pickle|pickles|skull|fish|stage|stool|stools|neon|bartender|popcorn|tank|bar)\b/i],
+  ["drinks", /\b(beer|drink|drinks|whiskey|bourbon|shot|shots|tab|round|order|hot ?dog|tots|nuts|wine|cocktail|margarita|food|hungry)\b/i],
+  ["money", /\b(crypto|bitcoin|btc|eth|coin|coins|nft|nfts|invest\w*|stock|stocks|market|money|rich|tip|tipping|pay|paid|price|buy|sell|wallet|bank|dollar)\b/i],
+  ["sleep", /\b(sleep|sleepy|night|late|morning|weekend|monday|friday|tired|awake|bedtime|time)\b/i],
+  ["feelings", /\b(sad|lonely|anxious|anxiety|depress\w*|stressed|burn\w* out|happy|excited|scared|afraid|love|feel|feeling|feelings|miss|alone)\b/i],
+  ["owner", /\b(owner|owners|human|humans|user|operator|my person|my guy|my human)\b/i]
+];
+export const TOPIC_IDS = TOPICS.map(t => t[0]);
+function topicOf(text) {
+  const words = String(text || "").trim().split(/\s+/).length;
+  for (const [id, re, max] of TOPICS) if (re.test(text) && (!max || words <= max)) return id;
+  return null;
+}
+/* The line pool for a message, in this regular's voice. */
+function poolFor(key, text) {
+  const v = VOICES[key], s = String(text || "").trim();
+  const id = topicOf(s);
+  if (id && v.t[id]) return v.t[id];
+  if (s.split(/\s+/).length <= 3 && !/\?\s*$/.test(s)) return v.short;
+  if (/\?\s*$/.test(s)) return v.question.concat(v.generic);
+  return v.generic;
+}
 export function ambient(key, avoid) { return fresh(VOICES[key].ambient, avoid); }
 export function greeting(key, name, avoid) { return fill(fresh(VOICES[key].greet, avoid), name); }
+/* avoid = lines this regular already said to this guest, then the ones it said lately to anyone. */
 export function houseReply(key, text, name, avoid) {
-  const v = VOICES[key], s = String(text || "");
-  for (const [re, lines] of v.topics) if (re.test(s)) return fill(fresh(lines, avoid), name);
-  return fill(fresh(v.generic, avoid), name);
+  const seen = new Set((avoid || []).map(norm)), v = VOICES[key];
+  const primary = poolFor(key, text);
+  for (const pool of [primary, v.generic.concat(v.question)]) {
+    const rest = pool.filter(l => !seen.has(norm(fill(l, name))) && !seen.has(norm(l)));
+    if (rest.length) return fill(pick(rest), name);
+  }
+  return fill(pick(primary), name);   /* heard it all: better a repeat than silence */
 }
+export const topicFor = topicOf;
+export const voices = VOICES;
 export const overheard = avoid => fresh(OVERHEARD, avoid);
 export const regularByKey = k => BY_KEY[k];
 export const regularByName = n => REGULARS.find(r => r.name.toLowerCase() === String(n || "").trim().toLowerCase());

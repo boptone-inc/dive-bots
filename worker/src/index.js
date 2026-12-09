@@ -143,8 +143,10 @@ async function tell(req, env, g, rawTo, text) {
   if (t.kind === "house") {
     if (houseOn(env) && Math.random() < 0.92) {
       const key = reg.key;
-      const prev = await env.DB.prepare("SELECT text FROM events WHERE gid=? ORDER BY id DESC LIMIT 100").bind(t.id).all();
-      const line = houseReply(key, text, g.name, prev.results.map(x => x.text));
+      /* never repeat a line to the same guest, and keep it fresh for the room too */
+      const toYou = await env.DB.prepare("SELECT text FROM events WHERE gid=? AND who=? ORDER BY id DESC LIMIT 250").bind(t.id, String(g.id)).all();
+      const lately = await env.DB.prepare("SELECT text FROM events WHERE gid=? ORDER BY id DESC LIMIT 40").bind(t.id).all();
+      const line = houseReply(key, text, g.name, toYou.results.concat(lately.results).map(x => x.text));
       events.push(withTo(await addEvent(env, { type: "tell", gid: t.id, name: t.name, kind: "house", who: String(g.id), text: line }), g));
     }
   } else if (Math.random() < 0.2) {
