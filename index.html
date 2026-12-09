@@ -33,7 +33,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{background:#0d0706;position:relative;color:var(--ink);font-family:'Courier Prime',ui-monospace,monospace;font-size:19px;line-height:1.6}
-  .backdrop{display:none;position:fixed;inset:0;z-index:-1;background:#000 url(img/hero.jpg) 62% center/cover no-repeat}
+  .backdrop{display:none;position:fixed;inset:0;z-index:-1;background:#000 url(img/hero.jpg?v=2) 62% center/cover no-repeat}
   .backdrop::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(8,4,3,.72),rgba(8,4,3,.9))}
   .wrap{max-width:900px;margin:0 auto;padding:0 22px}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -57,13 +57,16 @@
 
   /* ---------- the photo ---------- */
   .hero{position:relative;height:100vh;height:100svh;min-height:420px;overflow:hidden;background:#000}
-  .photo{position:absolute;top:50%;left:0;transform:translateY(-50%);width:max(100vw,calc(max(100vh,420px) * 1672 / 941));width:max(100vw,calc(max(100svh,420px) * 1672 / 941));aspect-ratio:1672/941;background:#000 url(img/hero.jpg) center/100% 100% no-repeat}
+  .photo{position:absolute;top:50%;left:0;transform:translateY(-50%);width:max(100vw,calc(max(100vh,420px) * 1672 / 941));width:max(100vw,calc(max(100svh,420px) * 1672 / 941));aspect-ratio:1672/941;background:#000 url(img/hero.jpg?v=2) center/100% 100% no-repeat}
   .fx{position:absolute;pointer-events:none;mix-blend-mode:screen;border-radius:50%;filter:blur(6px)}
   .fx.red{background:radial-gradient(closest-side,rgba(255,40,40,.55),rgba(255,40,40,0))}
   .fx.amb{background:radial-gradient(closest-side,rgba(255,170,70,.45),rgba(255,170,70,0))}
   .fx.wht{background:radial-gradient(closest-side,rgba(255,250,230,.4),rgba(255,250,230,0))}
   @keyframes buzz{0%,100%{opacity:.9}8%{opacity:.5}9%{opacity:1}10%{opacity:.6}12%{opacity:.95}55%{opacity:.85}56%{opacity:.4}58%{opacity:.95}}
   @keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
+  .fx.gold{background:radial-gradient(closest-side,rgba(255,196,80,.62),rgba(255,176,60,0));opacity:.3}
+  @keyframes fritz{0%,100%{opacity:.18}3%{opacity:.85}4%{opacity:.1}6%{opacity:.6}7%{opacity:.15}34%{opacity:.25}35%{opacity:.95}36%{opacity:.2}37%{opacity:.7}39%{opacity:.12}68%{opacity:.3}69%{opacity:.08}71%{opacity:.8}72%{opacity:.2}90%{opacity:.22}91%{opacity:.6}92%{opacity:.15}}
+  .fritz{animation:fritz 7.3s infinite}.fritz.b{animation-duration:5.1s;animation-delay:-2.2s}.fritz.c{animation-duration:9.7s;animation-delay:-4.6s}
   .buzz{animation:buzz 6s infinite}.breathe{animation:breathe 7s ease-in-out infinite}
   .hot{position:absolute;cursor:pointer;border:2px solid transparent;border-radius:6px;background:none;outline:none}
   .hot:hover,.hot:focus-visible{border-color:rgba(255,200,110,.85);background:rgba(255,200,110,.07)}
@@ -348,6 +351,10 @@
     <div class="fx amb breathe" style="left:68.5%;top:20%;width:12%;height:22%;animation-delay:-2s"></div>
     <div class="fx amb breathe" style="left:84%;top:25%;width:16%;height:60%;animation-delay:-4s"></div>
     <div class="fx wht breathe" style="left:3%;top:20%;width:12%;height:20%;animation-delay:-1s"></div>
+    <!-- jukebox: punched through, on the fritz -->
+    <div class="fx gold fritz"   style="left:86.5%;top:31.5%;width:13%;height:14%"></div>
+    <div class="fx gold fritz b" style="left:88%;top:66%;width:11%;height:27%"></div>
+    <div class="fx wht fritz c"  style="left:90.4%;top:35.5%;width:4.5%;height:8%"></div>
 
     <button class="hot" data-k="juke"   aria-label="Jukebox"        style="left:83.4%;top:23.4%;width:16.6%;height:74%"></button>
     <button class="hot" data-k="stage"  aria-label="Stage"          style="left:2.4%;top:27.6%;width:22.7%;height:36%"></button>

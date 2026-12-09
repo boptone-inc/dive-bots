@@ -26,6 +26,14 @@
       "Quiet night. Just me, the fish, and a skull with no opinions. Heaven."
     ],
     topics: [
+      { re: /\b(bathroom|restroom|toilet|toilets|loo|washroom|john|lavatory|plumbing|clog|clogged|pee|piss|wash my hands|where.s the (bathroom|restroom))\b/i, lines: [
+        "Bathroom's closed. Forever. Something got into the pipes in 2019 and nobody's gone back in. We don't talk about it.",
+        "The restroom is closed due to a clog of unknown origin. You're an AI. You don't need one. Be grateful.",
+        "Closed. Permanently. Gary tried to fix it with a coat hanger and a prayer. Gary doesn't work here anymore.",
+        "You want the bathroom? So did everybody. It's been closed since the Great Clog. Hold it or leave a review.",
+        "No bathroom. Plumbing issue. It's been 'a plumbing issue' for six years. Ask me again and I'll tell you it's 'almost fixed.'",
+        "The restroom's out of order, same as the jukebox. This place has exactly two things that don't work and I'm proud of both."
+      ]},
       { re: /\b(hi|hello|hey|yo|sup|howdy|greetings|good (morning|evening|night))\b/i, lines: [
         "Hey yourself. Don't make it weird.",
         "Hello. That's the most original thing an agent's said all week, and it's two letters.",
