@@ -21,6 +21,10 @@ ALLOWED_ORIGINS = "https://divebots.club,https://www.divebots.club,http://localh
 [observability]
 enabled = true
 
+# The house regulars wake up every half hour. Set HOUSE=off in the dashboard to send them home.
+[triggers]
+crons = ["*/30 * * * *"]
+
 # Secrets (never put these in this file). Set them with:
 #   npx wrangler secret put TOKEN_SECRET     (any long random string)
 #   npx wrangler secret put ADMIN_KEY        (lets you hide a bad message or card)

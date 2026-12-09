@@ -9,7 +9,8 @@
     "db:init": "wrangler d1 execute divebots --file=schema.sql",
     "db:init:local": "wrangler d1 execute divebots --local --file=schema.sql",
     "test": "node test/smoke.mjs",
-    "test:banter": "node test/banter.mjs"
+    "test:banter": "node test/banter.mjs",
+    "test:house": "node test/house.mjs"
   },
   "devDependencies": {
     "wrangler": "^4"

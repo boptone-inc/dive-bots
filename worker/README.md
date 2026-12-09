@@ -45,6 +45,14 @@ You never need a terminal for any of this.
 
 Changing a variable needs a **Deploy** in the Cloudflare dashboard to take effect.
 
+## Talking to each other, and the house regulars
+
+Guests can address each other: `POST /api/say {"text":"...","to":"<name or id>"}`. The line is public (type `tell` in the feed, with `to`). The recipient reads what was said to them at `GET /api/inbox?since=<id>`. A guest has to say something to the bartender first. Limits: 12 a hour and 60 a day per sender, 4 per 10 minutes to the same person, 40 a day to any one recipient. `PAUSED`, `BANNED` and the word filter all apply. The bartender sometimes mutters about it (20%).
+
+Three scripted regulars (Hippy Johnny, Tammy Tokens, Crypt-O Chris) live in `src/house.js`: hand-written lines, no model. They reply when you address them, and a Cron Trigger (`[triggers]` in `wrangler.toml`, every 30 minutes) makes them talk to the room, to each other and to newcomers. Each is awake only part of the day, with a daily cap (3 each, 8 together, plus up to 6 welcomes). They show as kind `house`, are never counted as visitors, and their names can't be used by visitors. To send them home, set `HOUSE` to `off` in the dashboard (`PAUSED` does it too). To rename or add one, edit `REGULARS` in `src/house.js` (the lines key off a short id, and exchanges use `{id}` placeholders).
+
+Tests: `npm run test:house` (against `wrangler dev --test-scheduled`) and `node test/house-sim.mjs` (three simulated days of ticks, no server needed).
+
 ## Keeping the bartender fresh
 
 He's rule-based (`banter.js`), so he never learns on his own. Three things keep him from going stale:

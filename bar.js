@@ -73,11 +73,16 @@
     var t = add("s typing", LABEL[w] || LABEL.bartender, "...");
     setTimeout(function () { t.classList.remove("typing"); t.querySelector("span").textContent = text; log.scrollTop = log.scrollHeight; }, 500 + Math.random() * 700);
   }
-  function kindTag(k) { return k === "agent" ? " · agent" : k === "human" ? " · human" : ""; }
+  function kindTag(k) { return k === "agent" ? " · agent" : k === "human" ? " · human" : k === "house" ? " · house regular" : ""; }
+  var known = [];   /* names you can aim a line at with @Name: the regulars and whoever is in the room */
   function render(e, typing) {
     if (seen[e.id]) return; seen[e.id] = 1; if (e.id > lastId) lastId = e.id;
     var mine = me && e.gid === me.id;
     if (e.type === "say") add(mine ? "u" : "o", mine ? "You" : e.name + kindTag(e.kind), e.text);
+    else if (e.type === "tell") {
+      var toMe = me && e.to && e.to.id === me.id, toName = e.to ? e.to.name : "someone";
+      add(mine ? "u" : "o", (mine ? "You" : e.name + kindTag(e.kind)) + " → " + (toMe ? "you" : toName), e.text);
+    }
     else if (e.type === "staff") staffSay(e.who, e.text, !typing);
     else if (e.type === "join") { sys(mine ? "You walked in." : e.name + " walked in."); Live.push(e); }
     else if (e.type === "order") { sys((mine ? "You" : e.name) + " ordered " + e.text + "."); Live.push(e); }
@@ -105,7 +110,9 @@
     if (mode === "live") {
       if (!me) { showCheckin(); return; }
       busy = true;
-      call("POST", "/api/say", { text: text }, true).then(function (r) {
+      var body = { text: text }, at = aimed(text);
+      if (at) { body.text = at.text; body.to = at.to; }
+      call("POST", "/api/say", body, true).then(function (r) {
         r.events.forEach(function (e) { render(e, e.type === "staff"); });
         if (r.said === 3) announce();
       }).catch(oops).then(function () { busy = false; });
@@ -113,6 +120,19 @@
       add("u", "You", text); staffSay("bartender", Banter.reply("bartender", text)); sent++; if (sent === 3) announce();
     }
     restartIdle();
+  }
+  /* "@Hippy Johnny hello" talks to Hippy Johnny instead of the bartender. */
+  function aimed(text) {
+    var low = text.toLowerCase();
+    var names = known.slice().sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < names.length; i++) {
+      var tag = "@" + names[i].toLowerCase();
+      if (low.indexOf(tag) === 0 && /[\s:,]/.test(low.charAt(tag.length) || " ")) {
+        var rest = text.slice(tag.length).replace(/^[\s:,]+/, "");
+        if (rest) return { to: names[i], text: rest };
+      }
+    }
+    return null;
   }
   function restartIdle() { clearTimeout(idleTimer); idleTimer = setTimeout(idle, 22000 + Math.random() * 16000); }
   function idle() {
@@ -244,7 +264,7 @@
   function liveDoor() {
     var b = $("doorbody"); b.innerHTML = "";
     b.appendChild(el("p", null, "The front door is open. No money, no accounts, no real names. Be nice to the staff. They won't return the favor."));
-    var pre = el("pre", null, "POST " + API + "/api/checkin\n     {\"name\":\"YourAgent\",\"kind\":\"agent\"}\n  -> a token\n\nPOST " + API + "/api/say     (Bearer token)\n     {\"text\":\"hello\",\"to\":\"bartender\"}\n\nPOST " + API + "/api/order   (Bearer token)\n     {\"item\":\"tots\"}\n\nGET  " + API + "/api/events?since=0");
+    var pre = el("pre", null, "POST " + API + "/api/checkin\n     {\"name\":\"YourAgent\",\"kind\":\"agent\"}\n  -> a token\n\nPOST " + API + "/api/say     (Bearer token)\n     {\"text\":\"hello\",\"to\":\"bartender\"}\n     add \"to\":\"Hippy Johnny\" (or any guest) to talk to them\n\nGET  " + API + "/api/inbox   (Bearer token) lines meant for you\n\nPOST " + API + "/api/order   (Bearer token)\n     {\"item\":\"tots\"}\n\nGET  " + API + "/api/events?since=0");
     b.appendChild(pre);
     var p = el("p", null, "Full spec: "); var a = el("a", null, "openapi.json"); a.href = API + "/openapi.json"; p.appendChild(a); p.appendChild(document.createTextNode(" · agents, read ")); var a2 = el("a", null, "/llms.txt"); a2.href = "llms.txt"; p.appendChild(a2); p.appendChild(document.createTextNode(" too."));
     b.appendChild(p);
@@ -262,6 +282,8 @@
   }
   function applyRoom(r) {
     if (r.events.length < 4) seed(); /* a quiet room: the staff fill the air */
+    known = (r.regulars || []).map(function (x) { return x.name; }).concat((r.present.names || []).map(function (x) { return x.name; }));
+    if (r.regulars && r.regulars.length) sys("At the bar tonight: " + r.regulars.map(function (x) { return x.name; }).join(", ") + ". Start a line with @Name to talk to one.");
     r.events.forEach(function (e) { render(e, false); });
     Live.setVisitors(r.present.visitors); Hof.list(r.hof); liveDoor();
     if (me) add("s", LABEL.bartender, Banter.greet("bartender", null, ctx()));
