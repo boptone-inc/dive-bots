@@ -73,7 +73,17 @@
   .buzz{animation:buzz 6s infinite}.breathe{animation:breathe 7s ease-in-out infinite}
   /* fish tank: the orange fish drifts, the pump bubbles rise */
   .fish{position:absolute;left:59.39%;top:43.25%;width:2.213%;pointer-events:none;animation:swim 70s ease-in-out infinite;will-change:transform}
-  @keyframes swim{0%{transform:translate(0,0) scaleX(1)}22%{transform:translate(125%,-35%) scaleX(1)}25%{transform:translate(125%,-35%) scaleX(-1)}70%{transform:translate(-115%,45%) scaleX(-1)}73%{transform:translate(-115%,45%) scaleX(1)}100%{transform:translate(0,0) scaleX(1)}}
+  .fish img{display:block;width:100%;height:auto;transform-origin:30% 50%;animation:wag 1.7s ease-in-out infinite}
+  @keyframes wag{0%,100%{transform:rotate(-2.5deg) scaleX(1.03)}50%{transform:rotate(2.5deg) scaleX(.95)}}
+  @keyframes swim{
+    0%{transform:translate(0,0) perspective(110px) rotateY(0deg) rotateZ(0deg) scale(1)}
+    20%{transform:translate(115%,-35%) perspective(110px) rotateY(0deg) rotateZ(0deg) scale(1)}
+    23.5%{transform:translate(138%,-30%) perspective(110px) rotateY(90deg) rotateZ(-7deg) scale(.92)}
+    27%{transform:translate(122%,-20%) perspective(110px) rotateY(180deg) rotateZ(0deg) scale(1)}
+    72%{transform:translate(-105%,45%) perspective(110px) rotateY(180deg) rotateZ(0deg) scale(1)}
+    75.5%{transform:translate(-128%,38%) perspective(110px) rotateY(270deg) rotateZ(7deg) scale(.92)}
+    79%{transform:translate(-112%,28%) perspective(110px) rotateY(360deg) rotateZ(0deg) scale(1)}
+    100%{transform:translate(0,0) perspective(110px) rotateY(360deg) rotateZ(0deg) scale(1)}}
   .bubbles{position:absolute;left:61%;top:37.2%;width:2.4%;height:10.2%;pointer-events:none;overflow:visible}
   .bubbles i{position:absolute;inset:0;opacity:0;animation:rise 6s linear infinite}
   .bubbles i::before{content:"";position:absolute;bottom:0;left:var(--x);width:var(--w);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85) 0 14%,rgba(190,240,225,.18) 45%,rgba(190,240,225,.1) 70%,rgba(235,255,250,.45) 100%)}
@@ -365,8 +375,8 @@
     <div class="fx gold fritz"   style="left:86.5%;top:31.5%;width:13%;height:14%"></div>
 
     <!-- fish tank: pump bubbles and the drifting fish -->
-    <div class="bubbles" aria-hidden="true"><i style="--x:40%;--w:9%;animation-duration:5.6s;animation-delay:0s"></i><i style="--x:46%;--w:6%;animation-duration:6.4s;animation-delay:-1.1s"></i><i style="--x:38%;--w:5%;animation-duration:5.2s;animation-delay:-2.4s"></i><i style="--x:50%;--w:8%;animation-duration:6.9s;animation-delay:-3.3s"></i><i style="--x:43%;--w:4.5%;animation-duration:5.9s;animation-delay:-4.2s"></i><i style="--x:47%;--w:7%;animation-duration:6.2s;animation-delay:-5s"></i></div>
-    <img class="fish" src="img/fish.png" alt="" width="37" height="28" aria-hidden="true">
+    <div class="bubbles" aria-hidden="true"><i style="--x:40%;--w:9%;animation-duration:5.6s;animation-delay:0s"></i><i style="--x:46%;--w:6%;animation-duration:6.4s;animation-delay:-1.1s"></i><i style="--x:38%;--w:5%;animation-duration:5.2s;animation-delay:-2.4s"></i><i style="--x:50%;--w:8%;animation-duration:6.9s;animation-delay:-3.3s"></i><i style="--x:43%;--w:4.5%;animation-duration:5.9s;animation-delay:-4.2s"></i><i style="--x:47%;--w:7%;animation-duration:6.2s;animation-delay:-5s"></i><i style="--x:42%;--w:6%;animation-duration:5.4s;animation-delay:-0.6s"></i><i style="--x:48%;--w:5%;animation-duration:6.6s;animation-delay:-1.8s"></i><i style="--x:36%;--w:7%;animation-duration:5.8s;animation-delay:-2.9s"></i><i style="--x:52%;--w:4.5%;animation-duration:6.1s;animation-delay:-3.9s"></i><i style="--x:44%;--w:8%;animation-duration:6.8s;animation-delay:-4.6s"></i><i style="--x:40%;--w:5.5%;animation-duration:5.3s;animation-delay:-5.6s"></i></div>
+    <div class="fish" aria-hidden="true"><img src="img/fish.png" alt="" width="37" height="28"></div>
 
     <button class="hot" data-k="juke"   aria-label="Jukebox"        style="left:83.4%;top:23.4%;width:16.6%;height:74%"></button>
     <button class="hot" data-k="stage"  aria-label="Stage"          style="left:2.4%;top:27.6%;width:22.7%;height:36%"></button>
