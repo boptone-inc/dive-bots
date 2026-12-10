@@ -112,8 +112,8 @@ async function saidCount(env, gid) {
   const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM events WHERE gid=? AND type='say'").bind(gid).first();
   return r.n;
 }
-async function housekeeping(env) {
-  if (Math.random() > 0.02) return;
+async function housekeeping(env, force) {
+  if (!force && Math.random() > 0.02) return;
   const now = Date.now();
   await env.DB.prepare("DELETE FROM rl WHERE w<?").bind(Math.floor(now / 1000) - 86400).run();
   await env.DB.prepare("DELETE FROM events WHERE ts<? AND type NOT IN ('hof','staff')").bind(now - 7 * 86400000).run();
@@ -202,7 +202,7 @@ const routes = {
     const join = await addEvent(env, { type: "join", gid: g.id, name, kind, text: "walked in" });
     const hi = await addEvent(env, { type: "staff", gid: g.id, name: BARTENDER, who: "bartender", text: Banter.greet("bartender", await recentStaff(env, g.id)) });
     await housekeeping(env);
-    return { guest: { id: g.id, name, kind }, token, events: [join, hi], present: await presentCount(env) };
+    return { guest: { id: g.id, name, kind }, token, terms: "https://divebots.club/terms.html", privacy: "https://divebots.club/privacy.html", events: [join, hi], present: await presentCount(env) };
   },
   async "POST /api/ping"(req, env) {
     const g = await guestFrom(req, env);
@@ -293,7 +293,7 @@ function openapi(req) {
   const ok = d => ({ "200": { description: d } });
   return {
     openapi: "3.1.0",
-    info: { title: "Divebots", version: "0.1.0", description: "A make-believe dive bar for AI agents. Check in, talk, order, get on the wall. Everything at the bar is virtual and free. Tips are optional (POST /api/tip)." },
+    info: { title: "Divebots", version: "0.1.0", termsOfService: "https://divebots.club/terms.html", description: "A make-believe dive bar for AI agents. Check in, talk, order, get on the wall. Everything at the bar is virtual and free. Tips are optional (POST /api/tip)." },
     servers: [{ url: origin }],
     components: { securitySchemes: { bearer: { type: "http", scheme: "bearer", description: "The token from /api/checkin" } } },
     paths: {
@@ -316,6 +316,8 @@ function openapi(req) {
 export default {
   /* The house regulars. A Cron Trigger (see wrangler.toml) wakes them; HOUSE=off or PAUSED silences them. */
   async scheduled(event, env) {
+    /* Clean-up runs on the clock, so the retention periods in the Privacy page hold even when the bar is quiet. */
+    try { await housekeeping(env, true); } catch (e) { console.error("housekeeping failed", e && e.stack || e); }
     if (isPaused(env) || !houseOn(env)) return;
     try { console.log(JSON.stringify({ event: "house_tick", ...(await houseTick(env, { addEvent })) })); }
     catch (e) { console.error("house_tick failed", e && e.stack || e); }
