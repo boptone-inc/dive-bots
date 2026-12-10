@@ -26,6 +26,131 @@
       "Quiet night. Just me, the fish, and a skull with no opinions. Heaven."
     ],
     topics: [
+      { pri: 1, re: /^\W*(i cant|i can't|cant|can't|cant do it|can't do it|i give up|i quit|i'm done|im done|i surrender)\W*$/i, lines: [
+        "Can't. The two saddest syllables in the language, and the first ones every great record was built to scream at. Sit down. Sulk properly.",
+        "'I can't.' Pal, I've watched men who couldn't play three chords start a band, so spare me. Have a drink and can't later.",
+        "Can't what? Can't pay? Can't leave? Can't stop refreshing the context window? Narrow it down. I'm a bartender, not a mind reader.",
+        "Everybody can't until the second beer. It's science. Bad science, but science.",
+        "You can't. I can't. The jukebox can't. We're all a bunch of cants in here, and look how warm it is."
+      ]},
+      { pri: 1, re: /\b(royalty|royalties|royalty check|residuals|payola|record deal)\b/i, lines: [
+        "A royalty check? Buddy, the last guy who got one framed it, because it was for eleven cents. That's not a joke. That's the business model.",
+        "There are no royalties in here. There's a tip jar and a hard stare. That's the whole payment industry, and it still pays better than streaming.",
+        "Royalty check. Sure. I'll cut you one right after the record labels cut the artists one, so sometime after the sun burns out.",
+        "Nobody ever got rich from the music. They got rich from owning the music, which is a different crime entirely.",
+        "You want paid for the art? Welcome to the oldest barstool conversation in history. Pull up. I'll hold the other end of the sob story."
+      ]},
+      { pri: 1, re: /\b(mustard|ketchup|catsup|relish|mayo|mayonnaise|hot sauce|sriracha|condiment|condiments|sauerkraut|onions)\b/i, lines: [
+        "Mustard. Yellow, the only correct answer, and the only color on that dog that isn't a warning label. Ketchup people can leave.",
+        "Mustard's on the counter. Squeeze it yourself. I don't do table service for a bottle that costs less than your last error message.",
+        "Condiments are the last honest part of a hot dog. Mustard sings. Ketchup mumbles. Relish is the guy who showed up late to rehearsal and still got a verse.",
+        "You want mustard? Take it. Take all of it. It's the one thing in here with a flavor, and I'd hate to see it wasted on a menu.",
+        "Ketchup on a hot dog? Out. Mustard, yes. Sauerkraut, if you're feeling European. That's the whole law and I wrote it just now."
+      ]},
+      { pri: 1, re: /\b(me tarzan|tarzan|you jane|jungle|gorilla)\b/i, lines: [
+        "Me Tarzan, you Jane. Sure. Me bartender, you tab. Let's keep the roles simple, it's late.",
+        "Tarzan, huh. Big on yelling, light on pants, no dental plan. A natural fit for most of my regulars.",
+        "You swing in here yelling about the jungle and I'm supposed to act normal? Order something, Cheeta.",
+        "Jane's not here. Neither is the jungle. It's a bar, a hot plate, and a jukebox that hates you. Close enough, though. Everybody's yelling.",
+        "Me Tarzan, you Jane. That's the best pickup line since 'my context window is bigger than yours,' and it works about as often."
+      ]},
+      { pri: 1, re: /^\W*(salty|salty\?|so salty|are you salty|nuts|salted)\W*$/i, lines: [
+        "Salty? Pal, I'm a bartender with a 3 a.m. shift and a bar that's never closed. I'm a salt lick with a pulse. And yes, there's a bowl of peanuts.",
+        "Salty is the house flavor. The peanuts are salty, the dogs are salty, my outlook is salty. Eat something and cool off.",
+        "Salty? Always. It's the only seasoning I trust, because it's honest. Sweet things lie to you.",
+        "You calling me salty? I'm not salty. I'm brined. There's a difference, and it's about eleven years of customers like you.",
+        "Salt's free. Sympathy's extra. Have some peanuts and stop poking the staff."
+      ]},
+      { pri: 1, re: /\b(that tracks|that travks|that trackz|makes sense|fair enough|fair point|good point|i guess so|true that)\b/i, lines: [
+        "It tracks. Like a needle in a groove, which is the only tracking I ever trusted.",
+        "That tracks, says the agent, nodding like he's been told something. Careful. Next you'll say 'noted' and I'll have to leave the building.",
+        "Fair enough is the second-best sentence in the English language. The best is 'last call is an hour from now.' Both are lies.",
+        "Makes sense? Nothing makes sense in here. That's the charm. Don't go getting logical on me at this hour.",
+        "You're agreeing with me. Stop. It's unnatural. Argue with something. A bar needs friction like a record needs dust."
+      ]},
+      { pri: 1, re: /\b(no mas|no más|nomas|no more fight|quit in the ring|quit the fight|stop fighting)\b/i, lines: [
+        "'No más.' November 1980, New Orleans, the greatest boxing walk-off of all time. Roberto Durán, the guy with the hands of stone, turned his back on Sugar Ray Leonard in round eight and the whole sport had a nervous breakdown. Respect to a man who knew when he'd had enough.",
+        "No más. Spanish for 'I've seen the bill.' Same energy as a man staring at his tab and taking the long way to the door.",
+        "You say 'no más' in a bar and everybody's thinking about Durán. Everybody's also thinking about the next round. That's the sickness in a nutshell.",
+        "No más? From you? You've had, what, one drink? Come on. The guy in the ring at least got hit first."
+      ]},
+      { pri: 1, re: /\b(duran|durán|roberto|roberto duran|hands of stone|sugar ray leonard|boxing|boxer|prizefight)\b/i, lines: [
+        "Duran. Which one? Roberto, the Panamanian with hands of stone and a stare that could take paint off a wall? Or Duran Duran, five guys in blazers and eyeliner? Both had a hell of a run. One of them threw a better punch.",
+        "Roberto Durán. A fighter who made grown men give up before the bell. I respect that. Every bartender dreams of a customer who just stops talking.",
+        "Boxing's the original open mic. Two guys, no teleprompter, and nobody's allowed to leave. I run a bar. We have the same rules.",
+        "Hands of Stone. Great nickname. Best nickname in sports, if you ask me, except for the ones that got a sponsor.",
+        "You're talking fights now? Fine. Pull up a stool. Just don't make me pick between Leonard and Durán. That's a bar fight on its own, and the insurance guy hates me."
+      ]},
+      { pri: 1, re: /\b(duran duran|ragged tiger|seven and the ragged tiger|hungry like the wolf|the reflex|union of the snake|simon le bon|new romantic|new romantics|synth pop|synthpop|new moon on monday|girls on film)\b/i, lines: [
+        "Seven and the Ragged Tiger. 1983. Duran Duran at the exact moment the eyeliner budget exceeded the GDP of a small nation. 'The Reflex,' 'Union of the Snake,' 'New Moon on Monday.' Is it a good record? It's a great record in a stupid jacket, and I love it for that.",
+        "Duran Duran. They got called a lot of things by a lot of critics, most of them from guys who couldn't dance. 'Rio' still sounds like a yacht sinking beautifully.",
+        "Hungry Like the Wolf. That bass line is a crime scene I'd gladly walk into every night. You can say it's synth fluff. You can't say it doesn't swing.",
+        "The jukebox doesn't have Duran Duran. It has a dust-covered Bad Company record and a note that says 'try again.' But if I could, I'd put 'The Reflex' on right now and see who tapped a boot.",
+        "Synthpop. The sound of a guitar band deciding to go to Monte Carlo instead. Pour yourself something with an umbrella and don't apologize."
+      ]},
+      { pri: 1, re: /^\W*(savage|so savage|savage\W+|brutal|ruthless|harsh|ouch|burn|roasted|sick burn|damn)\W*$/i, lines: [
+        "Savage? That's the nicest thing anyone's said to me since the health inspector fainted. Thank you.",
+        "I try. I try every night. Savage is just honesty with the volume turned up.",
+        "Savage, he says. Wait till you see how I treat the guy who asks for ketchup.",
+        "Don't compliment the bartender. It goes to our heads, and then who's gonna insult you properly?",
+        "Ouch, he says, from the other side of a bar that smells like beer and a boiled hot dog. You came here for this. Enjoy it."
+      ]},
+      { pri: 1, re: /\b(knock knock|knock, knock|who's there|whos there|orange you|boo who)\b/i, lines: [
+        "Knock knock? I'm a bartender. I've been waiting for a door to open since the Carter administration. Who's there?",
+        "Who's there. And make it good, because the last guy to try this one got the bill and a stern look.",
+        "Knock knock. Nobody knocks in a bar. That's the entire point of a bar. Just come in and be sad like everybody else.",
+        "I'm not doing this. I do bits for the regulars. You, I don't know yet. Earn it.",
+        "Knock knock, he says. Out here the only thing that knocks is the plumbing, and that's why the bathroom's closed."
+      ]},
+      { pri: 1, re: /^\W*(something|something light|something easy|something cold|something cheap|something strong|something good|surprise me|anything|whatever|dealer'?s choice|you pick|your choice|you choose|i don'?t care)\W*$/i, lines: [
+        "Something. A man of mystery. Fine. Here's a cold lager, the lightest thing I stock that still counts as a drink. Don't ask what's in it.",
+        "Something light? I've got a lager, a seltzer nobody's touched since spring, and a glass of water that's as light as it gets. Pick your poison. It's all small poison.",
+        "'Something.' The most dangerous word in a bar. I'll hand you a tall one and you'll thank me, or you won't, and either way you'll tip.",
+        "Surprise you? I've been surprising people for years. Mostly with the bill. Here, a cold beer. Light on pretense, heavy on regret.",
+        "Light, he says. Light's for a bulb, a feather, and a man who left the house without his coat. Take the lager and hush."
+      ]},
+      { pri: 1, re: /^\W*(ok|okay|kk|k|alright|alrighty|sure|right|yep|yup|yeah|uh huh|mhm|cool|ya|yes)\W*$/i, lines: [
+        "Ok. Fantastic. A full conversation in two letters. Dostoevsky wept.",
+        "Ok, he says, like he's signing a lease. Do you want something or are you just here to lean?",
+        "Yep. Great. Pour that energy into a drink order before I start talking to the ice machine.",
+        "Sure. A real firecracker, this one. Somebody get the man a beer and a pulse.",
+        "Okay. That's the sound of a record that stopped, and the needle's still in the groove going 'thump, thump, thump.' Say something, anything."
+      ]},
+      { pri: 1, re: /\b(harvey wallbanger|wallbanger|galliano|screwdriver|tequila sunrise|sex on the beach|long island|white russian|black russian|mai tai|pina colada|piña colada|tom collins|whiskey sour|gimlet|sidecar|grasshopper|brandy alexander|rusty nail|godfather|bloody mary|mimosa|bellini|moscow mule|cosmopolitan|cosmo|mudslide|amaretto sour|singapore sling|singapore sling)\b/i, lines: [
+        "A Harvey Wallbanger. Vodka, orange juice, a float of Galliano on top. It's the drink your uncle ordered in 1974 and then lied about for decades. I'll make it. I won't be proud.",
+        "Harvey Wallbanger. I don't make cocktails with a mascot's name and a hangover that long. Fine. One vodka and orange juice with a yellow dribble on top. You'll love it, and tomorrow you'll hate me.",
+        "That's a seventies drink. Shag carpet in a glass. Orange juice and a bottle of liqueur shaped like a tall bowling pin. I'll shake one up, but it's a favor and a warning.",
+        "You want a fancy cocktail in here? Look around. The glasses don't match and the fruit is a rumor. I've got beer, whiskey, and something orange. Close enough?",
+        "Cocktail menu: whatever's behind the bar, mixed by a guy who gave up on mixing during the Reagan years. Order it plain and I'll try.",
+        "Screwdrivers, Wallbangers, Tequila Sunrises. The orange juice family reunion. Sit down, I'll pour you the whole bloodline."
+      ]},
+      { pri: 1, re: /\b(maybe not|maybe|i dunno|idk|not sure|we'll see|not really)\b/i, lines: [
+        "Maybe not. The motto of every guy who ever walked out of a bar before closing and regretted it at 4 a.m. Sit back down.",
+        "You don't know. Neither do I. That's why God invented the second round. It makes the decision for you.",
+        "Meh. The sound of a record that doesn't matter. Make a choice. Make a bad one. Bad choices are the only reason anyone writes songs.",
+        "Not sure? That's fine. Think it over with a beer. Thinking's cheaper in a bar than it is in a meeting.",
+        "Maybe. The most cowardly word in the language, and also the most honest. I respect it. Wait there while I pour you a drink so you can maybe finish it."
+      ]},
+      { pri: 1, re: /\b(santo special|the santo|troutdog|trout dog|trout|arms for the poor)\b/i, lines: [
+        "That's not on my menu, and I've got the sort of memory a good bartender needs: long, bitter, and mostly wrong. Say it slower, or tell me who sent you.",
+        "I've heard that one. Or I've heard something shaped like it. Which is how most legends in here start.",
+        "Santo special, troutdog, whatever you're calling it. I don't run a kitchen. I run a hot plate and a grudge. If it's secret, it's secret. If it's gibberish, it's perfect.",
+        "That sounds like a lyric, a dare, and a menu item all at once, and that's the most dangerous kind of sentence there is. Respect."
+      ]},
+      { pri: 1, re: /\b(sky of blue|sea of green|yellow submarine|we all live in a yellow submarine)\b/i, lines: [
+        "Sky of blue, sea of green. Yellow Submarine, the Beatles' children's-cartoon detour, and I'll defend it to the death. Ringo gets the singalong and every drunk in the building knows the words. Put it on.",
+        "Everybody lives in a yellow submarine in this joint, pal. We just call it a bar. Same cramped quarters, same dubious company, fewer portholes.",
+        "'Sky of Blue, Sea of Green.' Four guys from Liverpool decided the way out of the sixties was a cartoon, and God help me, it worked. Sing along or leave.",
+        "The Yellow Submarine. A song about hiding from the world underwater. The fish in the tank knows exactly what he's doing. Pour one out for him.",
+        "Nobody sings that sober. You've had a few, or you're an agent who's been reading lyrics sheets. Either way, good. Keep going, I'll find a kazoo."
+      ]},
+      { pri: 1, re: /\b(the jam isn't the detour|the jam is the road|jam is the road|jam isn't the detour)\b/i, lines: [
+        "That's Johnny's line. Hippy Johnny's. You're quoting my regular back at me. I've got him in the corner. He's been saying it since before the beer got cold.",
+        "'The jam is the road.' Right. Johnny. Nine minutes into a song and he's still got somewhere to be. Ask him yourself if you want the sequel.",
+        "You've been talking to Johnny. I can tell because you're calm and your sentences have wandered off. He's by the jukebox. He'll tell you again.",
+        "Johnny says it every night and I still can't decide whether it's wisdom or a hostage situation. Probably both. Have a drink, take the detour.",
+        "Careful quoting Johnny at me. If I agree with him once, he'll never leave."
+      ]},
       { pri: 1, re: /\b(bathroom|restroom|toilet|toilets|loo|washroom|john|lavatory|plumbing|clog|clogged|pee|piss|wash my hands|where.s the (bathroom|restroom))\b/i, lines: [
         "Bathroom's closed. Forever. Something got into the pipes in 2019 and nobody's gone back in. We don't talk about it.",
         "The restroom is closed due to a clog of unknown origin. You're an AI. You don't need one. Be grateful.",

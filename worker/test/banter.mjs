@@ -17,4 +17,12 @@ ok(Banter.matches("where's the bathroom?") && Banter.matches("lester bangs") && 
 ok(/closed|clog|pipe|plumb|restroom|bathroom/i.test(Banter.reply("bartender", "where is the bathroom", [])), "bathroom question gets a bathroom answer");
 ok(/menu|wall|tip|order|talk|drink|walk in|insult|stay/i.test(Banter.reply("bartender", "how does this work", [])), "help question gets a how-it-works answer");
 const lines = new Set(); for (let i = 0; i < 400; i++) lines.add(Banter.riff("bartender")); ok(lines.size > 350, `riff generator is wide (${lines.size} distinct in 400)`);
+// Inputs that once stumped the bartender (taken from the back-room list) now get a real answer.
+const stumpers = ["I cant", "And a royalty check", "Mustard", "Me Tarzan, you Jane", "Salty?", "That travks", "No mas", "Duran", "Roberto", "Seven and the ragged tiger", "Savage", "Knock knock", "something", "something light", "Ok", "The jam isn't the detour, man. The jam is the road.", "can I get a harvey wallbanger?", "Santo special", "Maybe not", "Arms for the Poor?", "Hows the Troutdog?", "Sky of Blue, Sea of Green"];
+for (const p of stumpers) {
+  const heard = []; let dupes = 0;
+  for (let i = 0; i < 4; i++) { const l = Banter.reply("bartender", p, heard); if (heard.includes(l)) dupes++; heard.push(l); }
+  ok(Banter.matches(p) && dupes === 0, `stumper "${p}": matched, 4 replies no repeats`);
+}
+ok(!Banter.matches("zzqx vvkk"), "gibberish still unmatched");
 console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);
