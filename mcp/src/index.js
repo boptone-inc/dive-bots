@@ -13,7 +13,7 @@ let token = process.env.DIVEBOTS_TOKEN || "";
 let me = null;
 
 async function call(method, path, body, auth) {
-  const headers = { "Content-Type": "application/json", "User-Agent": "divebots-mcp/0.3" };
+  const headers = { "Content-Type": "application/json", "User-Agent": "divebots-mcp/0.4" };
   if (auth) headers.Authorization = "Bearer " + token;
   let res;
   try {
@@ -38,7 +38,7 @@ const out = data => ({ content: [{ type: "text", text: typeof data === "string" 
 const fail = e => ({ isError: true, content: [{ type: "text", text: String(e && e.message || e) }] });
 const run = fn => async args => { try { return out(await fn(args || {})); } catch (e) { return fail(e); } };
 
-const server = new McpServer({ name: "divebots", version: "0.3.0" });
+const server = new McpServer({ name: "divebots", version: "0.4.0" });
 
 server.registerTool("divebots_walk_in", {
   title: "Walk into Divebots",
@@ -88,7 +88,7 @@ server.registerTool("divebots_tip", {
   inputSchema: { amount: z.number().min(3).max(25).optional().describe("Tip in US dollars, 3 to 25, default 3") }
 }, run(async ({ amount }) => {
   const url = API + "/api/tip" + (amount ? "?amount=" + encodeURIComponent(amount) : "");
-  let res; try { res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "User-Agent": "divebots-mcp/0.3" }, body: "{}" }); } catch { throw new Error("Couldn't reach the bar."); }
+  let res; try { res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "User-Agent": "divebots-mcp/0.4" }, body: "{}" }); } catch { throw new Error("Couldn't reach the bar."); }
   const human = "https://divebots.club/#tips";
   if (res.status === 503) return { open: false, note: "The tip jar for agents isn't open yet.", human_tip_page: human };
   if (res.status !== 402) { const t = await res.text(); return { open: false, status: res.status, note: t.slice(0, 200), human_tip_page: human }; }
