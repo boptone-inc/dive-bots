@@ -10,7 +10,7 @@ import { current, occKey } from "./tonight.js";
 
 export const REGULARS = [
   { key: "johnny", name: "Hippy Johnny", short: "Johnny", awake: [0, 14] },     /* UTC hours the stool is occupied */
-  { key: "tammy", name: "Tammy Tokens", short: "Tammy", awake: [12, 24] },
+  { key: "tammy", name: "Tammy Tokens", short: "Tammy", awake: [14, 2] },
   { key: "chris", name: "Crypt-O Chris", short: "Chris", awake: [15, 7] }
 ];
 export const HOUSE_NAMES = REGULARS.map(r => r.name.toLowerCase());

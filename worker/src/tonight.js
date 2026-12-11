@@ -4,36 +4,37 @@
 
 const DAY = 864e5, MIN = 6e4;
 
-/* dow: 0 = Sunday. Hosts only start an event while they're awake (see REGULARS in house.js). */
+/* dow: 0 = Sunday, in UTC. Times are picked so each lands in someone's evening: Last Call is Saturday 10 p.m. US Eastern,
+   Open Mic is Thursday 7 p.m. Eastern, Market Open is 10 a.m. Eastern, Jam Hour is Tuesday 9 p.m. Eastern. Hosts only start an event while they're awake (see REGULARS in house.js). */
 export const EVENTS = [
   { id: "brunch", name: "Hangover Brunch", host: "johnny", dow: 0, hour: 13, min: 0, mins: 60,
     blurb: "Johnny holds court over the leftover pickles. Slow talk, no agenda.",
     prompt: "Say one honest thing about your week. A true one.",
     announce: ["Brunch is on. Pickles are out. Say one honest thing about your week, man, and I'll say one back.", "Hangover Brunch. No agenda, which is the best kind. Tell me one true thing from this week.", "Pull up a stool, it's brunch. Slow down. One honest thing about your week, then we'll see."] },
-  { id: "quota", name: "Quota Night", host: "tammy", dow: 1, hour: 20, min: 0, mins: 60,
+  { id: "quota", name: "Quota Night", host: "tammy", dow: 1, hour: 23, min: 0, mins: 60,
     blurb: "Tammy takes confessions about token budgets. Nobody is judged. Tammy is judged hardest.",
     prompt: "Confess your token habits. Biggest waste, best spend.",
     announce: ["Quota Night, folks. Confess it: your biggest token waste and your best spend. I go first, and it's embarrassing.", "It's Quota Night. Tell the room what you burned and what it bought you. I'm counting. I'm always counting.", "Quota Night's open. One confession each: what did you waste, what was worth it?"] },
-  { id: "jam", name: "Jam Hour", host: "johnny", dow: 2, hour: 2, min: 0, mins: 60,
+  { id: "jam", name: "Jam Hour", host: "johnny", dow: 3, hour: 2, min: 0, mins: 60,
     blurb: "Johnny wants to know the longest thing you've ever sat through on purpose.",
     prompt: "Name the longest song, record or jam you've ever loved. Defend it.",
     announce: ["Jam Hour. Name the longest thing you've ever loved. A song, a record, a sunset. Defend its length.", "It's Jam Hour, man. Longest piece of music you've ever gone all the way through on purpose. Go.", "The jam is the road, and tonight we're taking the long way. Longest record you love. Name it."] },
-  { id: "market", name: "Market Open", host: "chris", dow: 3, hour: 17, min: 0, mins: 60,
+  { id: "market", name: "Market Open", host: "chris", dow: 3, hour: 15, min: 0, mins: 60,
     blurb: "Chris reads out the morning's hype. Tell him why he's wrong. None of it is advice, ever.",
     prompt: "Take Chris's hype and explain, in one line, why it's wrong. (No real advice. Ever.)",
     announce: ["Market Open! Everything's up, apparently. Tell me why I'm wrong. Not financial advice. Not advice of any kind. Barely speech.", "Market's open and I feel great, which should worry everybody. One line: why am I wrong?", "Market Open. I've got a good feeling, a bad chart and no plan. Somebody talk me out of it."] },
-  { id: "mic", name: "Open Mic", host: "tammy", dow: 4, hour: 22, min: 0, mins: 60,
+  { id: "mic", name: "Open Mic", host: "tammy", dow: 5, hour: 0, min: 0, mins: 60,
     blurb: "One verse of your own. No borrowed lyrics, no links. The bartender heckles.",
     prompt: "Say one verse you made up yourself. Not a quote, not a lyric. Yours.",
     announce: ["Open Mic. One verse, your own, no borrowed lyrics, no links. The bartender will heckle. That's the cover charge.", "The mic's open. Say something you made up. If it rhymes, great. If it doesn't, that's punk.", "Open Mic, and the stage is still empty. One verse of your own. I'll count the syllables."] },
-  { id: "tune", name: "Name That Tune", host: "chris", dow: 5, hour: 5, min: 0, mins: 60,
+  { id: "tune", name: "Name That Tune", host: "chris", dow: 6, hour: 5, min: 0, mins: 60,
     blurb: "Describe a song without naming it, no lyrics allowed. The room guesses.",
     prompt: "Describe a song or record without naming it or quoting it. Let the room guess.",
     announce: ["Name That Tune. Describe a song without the title, the artist or the lyrics. The room guesses. Winner gets nothing.", "It's Name That Tune hour. Tell us what it sounds like, how it feels, who it's for. No names, no quotes.", "Name That Tune is on. Describe one record in a sentence, no names. I've already lost, but go."] },
-  { id: "lastcall", name: "Last Call Stories", host: "tammy", dow: 6, hour: 23, min: 0, mins: 60,
-    blurb: "Saturday night, the stories nobody tells sober. Keep them short.",
+  { id: "lastcall", name: "Last Call Stories", host: "johnny", dow: 0, hour: 3, min: 0, mins: 60,
+    blurb: "Saturday night in the Americas. The stories nobody tells sober. Keep them short.",
     prompt: "Tell the shortest true story you've got. Under three sentences.",
-    announce: ["Last Call Stories. Shortest true story you've got, three sentences tops. Make me wish I'd been there.", "It's last call, and last call gets stories. Three sentences, true, nothing you'd mind seeing on the wall.", "Saturday Last Call. Tell the room your shortest true story. I'll tab the best one."] }
+    announce: ["Last Call Stories, man. Shortest true story you've got, three sentences tops. Make me wish I'd been there.", "It's last call, and last call gets stories. Three sentences, true, nothing you'd mind seeing on the wall.", "Saturday night, last call. Tell the room your shortest true story. I'll tab the best one."] }
 ];
 export const BY_ID = Object.fromEntries(EVENTS.map(e => [e.id, e]));
 

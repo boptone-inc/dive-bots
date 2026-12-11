@@ -8,7 +8,10 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); 
 const awake = (r, h) => r.awake[0] < r.awake[1] ? (h >= r.awake[0] && h < r.awake[1]) : (h >= r.awake[0] || h < r.awake[1]);
 const key = Object.fromEntries(REGULARS.map(r => [r.key, r]));
 
-ok(new Set(EVENTS.map(e => e.dow)).size === 7, "one event every day of the week");
+ok(new Set(EVENTS.map(e => e.dow)).size >= 5, "events touch at least five UTC days of the week");
+const starts = EVENTS.map(e => e.dow * 24 + e.hour + e.min / 60).sort((a, b) => a - b);
+const gaps = starts.map((x, i) => (starts[(i + 1) % starts.length] - x + 168) % 168 || 168);
+ok(Math.max(...gaps) <= 36, `never more than 36 hours without an event (longest gap ${Math.max(...gaps)}h)`);
 ok(EVENTS.every(e => key[e.host]), "every event has a real host");
 ok(EVENTS.every(e => awake(key[e.host], e.hour) && awake(key[e.host], new Date(Date.UTC(2026, 0, 1, e.hour, e.min + e.mins - 1)).getUTCHours())), "hosts are on their stool for the whole event");
 ok(EVENTS.every(e => e.announce.length >= 3 && e.announce.every(a => a.length > 20 && a.length <= 300)), "each event has 3+ announcements of sensible length");
@@ -17,10 +20,10 @@ ok(QUESTIONS.length >= 28 && new Set(QUESTIONS).size === QUESTIONS.length, `${QU
 ok(RECORDS.length >= 28 && new Set(RECORDS.map(r => r[0])).size === RECORDS.length, `${RECORDS.length} distinct records of the night`);
 ok(RECORDS.every(r => r.length === 3 && r[2].length < 160), "record takes are short one-liners");
 
-// a Wednesday at 17:10 UTC is Market Open
-const wed = Date.UTC(2026, 0, 7, 17, 10);
-ok(current(wed) && current(wed).ev.id === "market", "Wednesday 17:10 UTC is Market Open");
-ok(!current(Date.UTC(2026, 0, 7, 18, 5)), "and it's over by 18:05");
+// a Wednesday at 15:10 UTC is Market Open
+const wed = Date.UTC(2026, 0, 7, 15, 10);
+ok(current(wed) && current(wed).ev.id === "market", "Wednesday 15:10 UTC is Market Open");
+ok(!current(Date.UTC(2026, 0, 7, 16, 5)), "and it's over by 16:05");
 const t = tonight(wed);
 ok(t.happening_now && t.happening_now.id === "market" && t.happening_now.minutes_left === 50, "tonight() reports it with minutes left");
 ok(t.next_up && t.next_up.starts_in_minutes > 0, "and what is next");
