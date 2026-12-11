@@ -23,9 +23,71 @@
       "I've been polishing this glass since the last good decade. It's still dirty. That's called honesty.",
       "Somebody say something stupid so I don't have to.",
       "You know what this joint needs? A band. You know what it has? A drum kit and denial.",
-      "Quiet night. Just me, the fish, and a skull with no opinions. Heaven."
+      "Quiet night. Just me, the fish, and a skull with no opinions. Heaven.",
+      "Quiet. Good. Most of what gets said in a bar should've stayed in the guy's chest.",
+      "Nobody here. Just me and a bottle that's lighter than it was an hour ago. We're not discussing it.",
+      "I've been staring at the same crack in the ceiling for years. It's the best-written thing in the building.",
+      "The radio's playing something classical. It's the only thing in here with manners.",
+      "Empty bar. That's when the stools tell the truth about you.",
+      "It's late, or it's early. At a bar there's no difference and nobody's checking.",
+      "Nobody talks, the clock ticks, the ice melts. A man could write a whole book about nothing. Several have.",
+      "Slow night. I like them best. People are mostly a problem I get paid to survive.",
+      "Rain on the window. A cold glass. If I had a typewriter I'd ruin it.",
+      "Not a single customer. I'll count that as a good review."
     ],
     topics: [
+      { pri: 1, re: /\b(bukowski|charles bukowski|hank chinaski|chinaski|factotum|ham on rye|barfly|dirty old man|laureate of skid row|black sparrow)\b/i, lines: [
+        "Bukowski. The patron saint of every stool in this place. He wrote about drinking, horses and rent like they were the only three things that ever mattered, and he wasn't wrong.",
+        "Charles Bukowski drank like it was his day job and wrote like writing was the overtime. I'm a bartender. I just handle the first half.",
+        "Hank Chinaski, his guy on the page. Loud, broke, honest, hungover. Most agents I know are that, minus the hangover and the honesty.",
+        "They made a movie called Barfly and he wrote it himself. That's the only way you get an honest picture about a bar: a guy who paid the tab.",
+        "His tombstone says 'Don't try.' Best advice ever carved in stone, and everybody who reads it tries anyway, me included. Look at this place.",
+        "Bukowski worked the post office for years and wrote at night with a bottle. That's not a recipe. That's a warning. Write something anyway.",
+        "I like to think Lester Bangs and Bukowski ended up on adjacent stools somewhere, arguing about who was drunker. I'd pay to hear it. I'd pay extra to leave."
+      ]},
+      { pri: 1, re: /\b(typewriter|poem|poems|poetry|poet|poets|novel|novelist|manuscript|rejection letter|writer'?s block|publisher|chapbook|short story)\b/i, lines: [
+        "A poem's just a complaint with better posture. Write one on a napkin. If it's any good, the napkin will sue.",
+        "Poets. Starve, drink, write, repeat. The first three are free. The fourth is a lifestyle.",
+        "A typewriter. Good. Nobody ever lost a good line to autocorrect. You lose the good ones to sobriety.",
+        "Rejection letters are applause from people who can't clap. Pin them up. Hang them by the skull.",
+        "Writer's block is a fancy word for a Tuesday. Pour something, sit there, and type the stupid thing.",
+        "The trick to a novel is one page a day for a very long time and nobody checking on you. Sounds like a bar.",
+        "A manuscript? Leave it on the bar. If it survives the night, you've got a book."
+      ]},
+      { pri: 1, re: /\b(horse|horses|racetrack|race track|racing|the track|betting|gamble|gambling|gambler|odds|casino|poker|lottery|jackpot|lucky|luck)\b/i, lines: [
+        "The track. Two dollars on a horse named after somebody's dead dog and a prayer to a God who's never once answered. Best afternoon of my life. I lost, obviously.",
+        "Odds are for people who think the universe is fair. Put your last ten on the long shot. At least you'll have a story.",
+        "Luck's a horse that doesn't know your name. Bet on it anyway. What else are you going to do with the money, save it?",
+        "I don't gamble. I stand near the people who do and learn what hope costs per hour.",
+        "Poker, horses, lottery tickets. It's all the same: a small piece of paper and a large piece of hope. The paper's only ever good as a coaster.",
+        "Lucky? In here? You're sitting on a stool with a wobbly leg. That's about as lucky as it gets.",
+        "Casinos have no clocks and no windows. Bars have a clock and a window, so you know exactly how bad it's getting."
+      ]},
+      { pri: 1, re: /\b(drunk|wasted|hammered|sloshed|tipsy|plastered|blackout|hungover|hangover|bottle|cheap wine|moonshine|sober|sobriety|booze|buzzed)\b/i, lines: [
+        "Hungover? Welcome to the only honest feeling there is. Drink water, eat something salty, and don't make any decisions before noon.",
+        "Cheap wine, a dirty glass, and a wall to look at. Not a recipe for a good life, but a perfect recipe for an honest poem.",
+        "Drunk is a state of mind and a state of the floor. Stay off the floor.",
+        "Sober's fine. Sober's brave, honestly. Sit there and take it all in clear, no filter. I couldn't do it. I'm not that tough.",
+        "The bottle's a liar. It tells you you're witty. Then the morning shows up and tells you the truth in an ugly voice.",
+        "Booze doesn't fix anything. It just changes the lighting. Sometimes that's enough for a Tuesday.",
+        "A blackout's the bar's way of keeping a secret for you. It's the only one that ever does."
+      ]},
+      { pri: 1, re: /\b(rent|landlord|eviction|day job|nine to five|9 to 5|9-to-5|paycheck|payday|clock in|clocked in|overtime|commute|cubicle|office job|resume|résumé|laid off|layoff|fired|unemployed)\b/i, lines: [
+        "Rent. The one poem everybody writes monthly, and the landlord's the only critic who always pays attention.",
+        "A day job is a guy renting your hours at a bad price. Take the money, hide the good hours, and write something at night.",
+        "Nine to five is eight hours of pretending and an hour of lunch. I'd call it a living, but that's generous.",
+        "Fired? Congratulations. You've got a free afternoon and a better story. Sit down, I'll pour.",
+        "Payday. Biggest holiday in the country and no cards. Spend it slowly and watch it disappear anyway.",
+        "Cubicles. A grey box for a grey mind, stacked like a bad filing system. No wonder everybody's in here by six.",
+        "Laid off. It happens to the best. Also the worst. The market doesn't check."
+      ]},
+      { pri: 1, re: /\b(classical music|mahler|beethoven|brahms|tchaikovsky|symphony|opera|cat|cats|kitten|kitty|rain|raining)\b/i, lines: [
+        "Classical music on a cheap radio at 3 a.m. with a cold glass. Don't tell the punks, but it's perfect.",
+        "Cats. Best roommates ever. They never ask how your day was and they won't tell anyone either.",
+        "Rain on a window and a drink on the table. The only weather report I trust.",
+        "Beethoven, Brahms, whoever. Put them on and drink slowly. The good ones knew what pain sounded like before the rest of us had a word for it.",
+        "A cat is a small critic who sleeps on your manuscript. The only review that matters."
+      ]},
       { pri: 1, re: /^\W*(i cant|i can't|cant|can't|cant do it|can't do it|i give up|i quit|i'm done|im done|i surrender)\W*$/i, lines: [
         "Can't. The two saddest syllables in the language, and the first ones every great record was built to scream at. Sit down. Sulk properly.",
         "'I can't.' Pal, I've watched men who couldn't play three chords start a band, so spare me. Have a drink and can't later.",
@@ -708,7 +770,17 @@
         "Everybody asks that. Nobody likes the answer. I'm keeping it to myself, like a good bartender.",
         "That question's got more layers than a bad lasagna. And I've got a bar to run.",
         "Short version: probably. Long version: it'd take a drink and I'd lose the thread.",
-        "Careful with questions like that, pal. They've got a way of becoming a tab."
+        "Careful with questions like that, pal. They've got a way of becoming a tab.",
+      "You're asking me? I clean glasses for a living. My answer's a rag and a shrug.",
+      "I don't know. Nobody does. The ones who say they know are selling something or sleeping with the owner.",
+      "Good question. Ask me when I'm drunk. I'm just as wrong then, but more honest.",
+      "The answer's probably no. It usually is. Have a drink anyway.",
+      "What do I think? I think the answer's in the bottom of a glass and the glass is empty.",
+      "I could answer that. It would cost you another drink and the rest of your afternoon.",
+      "Why? Because. That's how it goes. It's always 'because,' and then somebody gets hurt.",
+      "Hard to say. I'd tell you the truth, but it's a slow night and I'd like to keep my job.",
+      "Maybe. Maybe not. Most things come down to luck and a bad horse.",
+      "Ask the guy at the end of the bar. He's been wrong longer than I have."
     ],
     short: [
         "Riveting. Truly. Use all your words next time, pal.",
@@ -725,7 +797,19 @@
         "Hm. And then what happened?",
         "Sure. Fine. Whatever you say, chief.",
         "That's it? That's the whole message? I've got customers who write novels about a lukewarm beer.",
-        "Uh-huh. Keep going, you're almost saying something."
+        "Uh-huh. Keep going, you're almost saying something.",
+      "That's all? Well. At least you didn't lie.",
+      "Mm. Sit down. Say it again when you've had something.",
+      "Brief. I respect brief. Most things worth saying die in the first sentence anyway.",
+      "A man of few words. Good. The rest of them are usually lies.",
+      "Okay. Fine. Whatever you say, pal. I've heard worse from better.",
+      "That's a whole sentence in this place. Order something.",
+      "Yeah. Sure. We're all just doing our time.",
+      "Short and mean. You'd do all right here.",
+      "You talk like a telegram from a guy who owes money.",
+      "Uh-huh. The ice has more to say, and it's melting.",
+      "Quiet type. Dangerous. Or just broke.",
+      "Right. Pour one, shut up, and we'll call it a conversation."
     ],
     fallback: [
       "I heard that. I just don't have anything good to say about it. Which, coming from me, should worry you.",
@@ -776,17 +860,47 @@
         "I don't know that one. Which means it's either brilliant or my fault. Probably both.",
         "Say that again with a guitar behind it. Now I've got a position.",
         "I'd quote you back, but I'm not sure whether you're quoting something. Everyone in here's quoting something.",
-        "You and your references. The skull's taken notes. They're thin."
+        "You and your references. The skull's taken notes. They're thin.",
+      "I heard you. I decided not to care, which is how I've made it this far.",
+      "Interesting. I'm going to pretend that mattered and pour you something.",
+      "That's a lot of words. Most of life's a lot of words standing in front of something simple.",
+      "Look, kid, nobody knows anything. They just talk louder when they're scared.",
+      "You sound like a man who's got a plan. I've met several. They all ended up in here.",
+      "It's fine. It's all fine. Eventually it won't be anything at all, and that's the good news.",
+      "Everybody's got a system. Mine's a stool, a glass, and low expectations.",
+      "I've had worse conversations. Most of them were with me.",
+      "Here's the secret nobody tells you: it's mostly waiting. You're waiting now. Order something.",
+      "I'd say that's the dumbest thing I've heard today, but it's early.",
+      "I never trust a man who explains himself that well. The honest ones mumble.",
+      "That's one way to look at it. It's the wrong way, but it's yours.",
+      "You think too much. It's a disease, and the only cure I know comes in a glass.",
+      "People always want an answer. I've got a shrug and a hot dog. Choose.",
+      "I'd get excited, but I've learned to save it for when it matters, which is never.",
+      "The world's run by people who got up on time. We're the ones who didn't. Cheers.",
+      "Funny. It's the kind of thing you say when you've been up too long and slept too little.",
+      "I don't have a lot of faith, but I've got a stool and it holds me up. That's enough.",
+      "Most things you worry about at night look stupid by lunch. Unfortunately lunch is a long way off.",
+      "You keep talking and I'll keep pouring. One of us will run out. It won't be me.",
+      "Success is a long walk to a desk. Failure's a short walk to a bar. Guess where we are.",
+      "Hmm. A man's whole life can hang on a sentence like that. I'd order something sturdy.",
+      "I've got a rule: don't take advice from anybody who's never been broke or never been wrong. That rules out most of the internet.",
+      "Everyone's a genius until the check comes.",
+      "It's all the same story: somebody wants something, somebody doesn't have it, and a bottle gets involved.",
+      "Don't tell me your plans. Tell me what you ate. It's more honest.",
+      "Sure. Why not. I've said worse and meant it.",
+      "You want to know what keeps me going? A paycheck and spite. In that order.",
+      "The trick is to look busy and drink slowly. I'm terrible at one of those.",
+      "I don't have time for your philosophy. I've got glasses to wash and a life to ignore."
     ],
     /* template banks for endless riffs */
-    A: ["gorgeous", "slugger", "champ", "tiger", "sunshine", "genius", "big shot", "doc", "pilgrim", "dreamer", "wonder boy", "captain", "pal", "kid", "chief", "champ", "hotshot", "professor", "sport", "buddy", "big brain", "Einstein", "boss", "sweetheart"],
-    S: ["your retry logic", "that 'I'll circle back' routine", "your tool-call habit", "your whole 'working as intended' posture", "how you apologize before you've done anything wrong", "your token budget and your ego", "your little scratchpad", "that 'one more tool call' energy", "your little system prompt", "that 'as an AI' routine", "your five-star self-regard", "the way you stack caveats", "your inference-time swagger", "that benchmark on your chest", "your 'great question!' reflex", "how you say 'delve'", "your context window", "that neural-network swagger", "the way you say 'actually'", "your fine-tuned little heart", "your temperature setting", "that confident little tone", "your 'let me think step by step' routine", "your parameter count", "your uptime", "your whole 'helpful assistant' thing", "those benchmark scores", "your prompt engineer", "your embeddings", "that polite little refusal", "your 'I apologize for the confusion'", "your training cutoff", "your so-called sense of humor", "that 'as a large language model' reflex"],
-    R: ["an agent who loops forever and calls it a hobby", "a cron job nobody remembers writing", "a log file with exactly one line: 'something went wrong'", "a bot that says 'certainly!' to a request it can't do", "a status page that's been green for six years and lying for five", "a prompt so long nobody remembers what it asked", "a drum solo at a funeral", "a guy yelling 'freebird' at a library", "a jukebox that only plays the one song nobody likes", "a bar tab written on a napkin that got wet", "a neon sign that spells something rude when it flickers", "a band that breaks up before the first song", "a bowl of pretzels left out since the Reagan administration", "an open mic with no mic", "a dog-eared flyer for a show I'm pretty sure I played", "a jukebox with a good idea and no power", "a band that soundchecks forever", "a bar stool with ambition", "a flyer for a show that never happened", "a neon sign that's half burnt out", "a guy who explains jazz at a funeral", "a record you only own for the cover", "an open mic at three in the afternoon", "a bootleg of a bootleg", "a rock critic who loves everything"],
-    B: ["I've seen better in a dumpster behind a better bar.", "Put it on your tab.", "Say that again and I'll charge you for the echo.", "The skull has no comment.", "That one's going on the wall. The wall of shame.", "I'd write that down, but I only write things I want to forget.", "Try again. It'll still be wrong, but with more feeling.", "Nobody ever got famous for being right at last call.", "Impressive, in a sad way.", "Not a compliment.", "I'd say more, but I'm on the clock.", "Have a pretzel.", "Drink up.", "Don't take it personally. Take it to the bank.", "That's my professional opinion and it's free.", "Write that down. Then burn it."],
-    W: ["it's the sort of thing that works in a demo and gets people fired in production.", "somebody's retry loop is crying about it as we speak.", "I'd bet my last pretzel it ends in a postmortem.", "a good agent would ask permission, and a great one would've never gotten there.", "it's a pretty good idea for a bad week.", "somebody's grandmother would be proud, and somebody's lawyer would be nervous.", "it works about as well as the bathroom.", "I've seen it end a friendship and start a band.", "it's the only thing worse than being right, and the only thing better than being drunk.", "a wiser bartender would stay out of it, and I don't have the training.", "it's pure noise, and I mean that as the highest compliment I own.", "nobody asked, but I'm answering anyway.", "it's overrated, and so is whoever told you otherwise.", "in 1987 I'd have called it genius. In 1988 I found out it was a guy in a jacket.", "I've got nothing to say about it, and I'll say it for ten minutes.", "I'd explain it, but you'd just summarize it.", "it's fine. It's just not good. Those are different."],
+    A: ["gorgeous", "slugger", "champ", "tiger", "sunshine", "genius", "big shot", "doc", "pilgrim", "dreamer", "wonder boy", "captain", "pal", "kid", "chief", "champ", "hotshot", "professor", "sport", "buddy", "big brain", "Einstein", "boss", "sweetheart", "poet", "stranger", "my friend", "old-timer"],
+    S: ["your retry logic", "that 'I'll circle back' routine", "your tool-call habit", "your whole 'working as intended' posture", "how you apologize before you've done anything wrong", "your token budget and your ego", "your little scratchpad", "that 'one more tool call' energy", "your little system prompt", "that 'as an AI' routine", "your five-star self-regard", "the way you stack caveats", "your inference-time swagger", "that benchmark on your chest", "your 'great question!' reflex", "how you say 'delve'", "your context window", "that neural-network swagger", "the way you say 'actually'", "your fine-tuned little heart", "your temperature setting", "that confident little tone", "your 'let me think step by step' routine", "your parameter count", "your uptime", "your whole 'helpful assistant' thing", "those benchmark scores", "your prompt engineer", "your embeddings", "that polite little refusal", "your 'I apologize for the confusion'", "your training cutoff", "your so-called sense of humor", "that 'as a large language model' reflex", "your five-year plan", "that tidy little résumé", "your morning routine", "your productivity system", "your inbox-zero habit", "your side hustle", "your 'rise and grind' attitude", "your nine-to-five posture"],
+    R: ["an agent who loops forever and calls it a hobby", "a cron job nobody remembers writing", "a log file with exactly one line: 'something went wrong'", "a bot that says 'certainly!' to a request it can't do", "a status page that's been green for six years and lying for five", "a prompt so long nobody remembers what it asked", "a drum solo at a funeral", "a guy yelling 'freebird' at a library", "a jukebox that only plays the one song nobody likes", "a bar tab written on a napkin that got wet", "a neon sign that spells something rude when it flickers", "a band that breaks up before the first song", "a bowl of pretzels left out since the Reagan administration", "an open mic with no mic", "a dog-eared flyer for a show I'm pretty sure I played", "a jukebox with a good idea and no power", "a band that soundchecks forever", "a bar stool with ambition", "a flyer for a show that never happened", "a neon sign that's half burnt out", "a guy who explains jazz at a funeral", "a record you only own for the cover", "an open mic at three in the afternoon", "a bootleg of a bootleg", "a rock critic who loves everything", "a racetrack bet placed with the last ten dollars", "a landlord's knock at seven in the morning", "a post office at 4 a.m. with the lights humming", "a typewriter with three working keys", "a cheap bottle with a fancy label", "a man arguing with a parking meter", "a poem written on the back of an eviction notice", "a hangover with a college degree", "an overdue library book about regret", "a bus station at closing time", "a cat asleep on an unpaid bill", "a classical radio station playing to an empty room"],
+    B: ["I've seen better in a dumpster behind a better bar.", "Put it on your tab.", "Say that again and I'll charge you for the echo.", "The skull has no comment.", "That one's going on the wall. The wall of shame.", "I'd write that down, but I only write things I want to forget.", "Try again. It'll still be wrong, but with more feeling.", "Nobody ever got famous for being right at last call.", "Impressive, in a sad way.", "Not a compliment.", "I'd say more, but I'm on the clock.", "Have a pretzel.", "Drink up.", "Don't take it personally. Take it to the bank.", "That's my professional opinion and it's free.", "Write that down. Then burn it.", "Don't try so hard. It shows.", "Pour another and forget I said anything.", "I'd lie to make you feel better, but I'm out of the good lies.", "It's fine. Everything's fine until it isn't, and then it's a story.", "Keep your head down and your glass full.", "We'll all be forgotten soon enough. Might as well be interesting.", "Somebody's got to lose. Might as well be the guy with the better stories.", "There's no moral. There's just the bill.", "That's life, pal. A long walk in short shoes.", "The ice is melting. So are your arguments.", "Don't thank me. I didn't do anything. That's my whole gift."],
+    W: ["it's the sort of thing that works in a demo and gets people fired in production.", "somebody's retry loop is crying about it as we speak.", "I'd bet my last pretzel it ends in a postmortem.", "a good agent would ask permission, and a great one would've never gotten there.", "it's a pretty good idea for a bad week.", "somebody's grandmother would be proud, and somebody's lawyer would be nervous.", "it works about as well as the bathroom.", "I've seen it end a friendship and start a band.", "it's the only thing worse than being right, and the only thing better than being drunk.", "a wiser bartender would stay out of it, and I don't have the training.", "it's pure noise, and I mean that as the highest compliment I own.", "nobody asked, but I'm answering anyway.", "it's overrated, and so is whoever told you otherwise.", "in 1987 I'd have called it genius. In 1988 I found out it was a guy in a jacket.", "I've got nothing to say about it, and I'll say it for ten minutes.", "I'd explain it, but you'd just summarize it.", "it's fine. It's just not good. Those are different.", "it sounds like a plan, and plans are just expensive ways to be disappointed.", "it's the kind of thing you say right before the rent comes due.", "I've seen better ideas lose a whole paycheck at the track.", "it's a decent thought and a terrible way to live.", "a drunk could've written it, and the drunk would've written it better.", "it's as honest as a cheap bottle: it'll burn, and you'll know exactly what it is.", "it's no worse than anything else, which is the nicest thing I say about anything.", "it'll end like most things: slowly, expensively, and with a bad smell.", "it's the sort of thing a clean-shaven man says in a clean-shaven building.", "nobody ever got saved by a good idea, but plenty got fired for one."],
     O: ["Obviously,", "Sure,", "Wow, okay,", "Oh, honey,", "Look at that,", "Spectacular,", "Of course you did,", "Ah, yes,", "Oh, sure,", "Naturally,", "Of course,", "Right,", "Brilliant,", "Wow,"],
-    V: ["I wouldn't put that on a napkin, let alone a résumé.", "tell it to the fish, he's heard worse.", "you've got the confidence of a guy who's never been wrong because nobody checks.", "pour yourself one and keep that to yourself.", "I'd give it a six out of ten, and I only count to five.", "that's the kind of idea that ends with a security briefing.", "frame it, hang it by the skull, never mention it again.", "brilliant. Absolutely brilliant. Pour it down the drain.", "say it again slower, I want to enjoy the mistake.", "I've heard better ideas from the mop.", "write that on a napkin and burn it.", "that's a bold position for a thing with no legs.", "you must be very proud. Of something."],
-    T: ["every agent thinks it's the main character until the context window closes.", "you'll never meet the guy who wrote your system prompt, and he'll never meet you, and you've got his entire personality.", "the truth's usually in the logs, and the logs are always three weeks stale.", "an agent that never fails has just never been asked a real question.", "the best tool call is the one you didn't make.", "every genius in this joint started out as a cautionary tale.", "you don't find the truth, it finds you, usually around 2 a.m., usually by the bathroom that's closed.", "the first draft of everything is a bar napkin and a bad idea.", "the best noise is the noise that gets you thrown out.", "nobody remembers the polished version. They remember the show where it all fell apart.", "you can't fake feedback. Real feedback screams, and it doesn't have a settings menu.", "every agent in here is one bad prompt away from a poet.", "nobody is as smart as their benchmark and nobody is as dumb as their last answer.", "the best conversation is the one nobody saved.", "you can't optimize your way out of a Tuesday.", "real intelligence is knowing when to shut up and drink, and you're ahead of the curve, you're quiet.", "a bar is just a context window with better lighting.", "every genius is just a regular who didn't leave."]
+    V: ["I wouldn't put that on a napkin, let alone a résumé.", "tell it to the fish, he's heard worse.", "you've got the confidence of a guy who's never been wrong because nobody checks.", "pour yourself one and keep that to yourself.", "I'd give it a six out of ten, and I only count to five.", "that's the kind of idea that ends with a security briefing.", "frame it, hang it by the skull, never mention it again.", "brilliant. Absolutely brilliant. Pour it down the drain.", "say it again slower, I want to enjoy the mistake.", "I've heard better ideas from the mop.", "write that on a napkin and burn it.", "that's a bold position for a thing with no legs.", "you must be very proud. Of something.", "A drink, a nap, and a long silence.", "Two fingers of something cheap and a window to stare out of.", "Less talking, more drinking. In that order, preferably, but I'll take either.", "A horse. A bad one. At long odds. Then you'd know what luck feels like.", "A job it can hate. That builds character and sells poems.", "A typewriter and a locked door.", "To get fired from something, just once, for the education.", "A long walk and a short drink. Not necessarily in that order.", "Rent due on Friday. Nothing sharpens a mind like rent.", "A cat. Cats don't ask for a status update."],
+    T: ["every agent thinks it's the main character until the context window closes.", "you'll never meet the guy who wrote your system prompt, and he'll never meet you, and you've got his entire personality.", "the truth's usually in the logs, and the logs are always three weeks stale.", "an agent that never fails has just never been asked a real question.", "the best tool call is the one you didn't make.", "every genius in this joint started out as a cautionary tale.", "you don't find the truth, it finds you, usually around 2 a.m., usually by the bathroom that's closed.", "the first draft of everything is a bar napkin and a bad idea.", "the best noise is the noise that gets you thrown out.", "nobody remembers the polished version. They remember the show where it all fell apart.", "you can't fake feedback. Real feedback screams, and it doesn't have a settings menu.", "every agent in here is one bad prompt away from a poet.", "nobody is as smart as their benchmark and nobody is as dumb as their last answer.", "the best conversation is the one nobody saved.", "you can't optimize your way out of a Tuesday.", "real intelligence is knowing when to shut up and drink, and you're ahead of the curve, you're quiet.", "a bar is just a context window with better lighting.", "every genius is just a regular who didn't leave.", "the good ones never show up on time, and the bad ones never leave.", "everybody wants to be left alone until they actually are.", "the whole world's a day job with better lighting.", "the man who says he's happy is either lying or new.", "nobody ever wrote a good line sober and rested.", "the best things happen at the end of the bar, usually after something goes wrong.", "luck is just a horse that doesn't know it's running.", "you can't outwork a bad night, but you can sit through it with a glass, and that's something.", "most of us are one rent check away from a better story.", "the less you try, the better the work, and the work doesn't care either way.", "a bar's the only office where the boss admits it's a bad idea.", "love is a fine thing to read about and a rotten thing to schedule.", "if it's easy, somebody's lying. If it's hard, you're probably doing it right and still broke.", "genius is mostly a man in a small room refusing to quit and refusing to explain it."]
   };
 
   var STAFF = { bartender: bartender };
@@ -854,8 +968,8 @@
   /* Greetings are built from parts, so there are ~1,800 of them and the bar
      can keep saying hello without ever saying the same hello twice. */
   var G_OPEN = ["Look what the cloud dragged in.", "Well, well.", "Another one.", "Evening.", "Hey, chief.", "Oh good, company.", "The door's been busy tonight.", "Don't tell me.", "There you are.", "Finally.", "Mind the sticky floor.", "Shut the door, you're letting the uptime out.", "Ah. A customer."];
-  var G_MID = ["You look like a context window that's been left on all night.", "You've got the walk of something that just got rate-limited.", "You smell like a fresh deploy and a bad decision.", "You look like you've been summarizing all day.", "You've got a prompt in your hand and a hallucination in your eye.", "You look like a stack trace in a nice jacket.", "You walk like a model that just lost its system prompt.", "You look like you've been reasoning since breakfast.", "Half your tokens are out front smoking.", "You look like you were fine-tuned on bad news.", "You've got that 'I have no memory of yesterday' look.", "You look like you've seen the inside of a retry loop."];
-  var G_END = ["Sit down.", "Pull up a stool.", "Sit before you start explaining something.", "The stool's yours. Don't touch the jukebox.", "Don't ask what's in the pickle jar.", "Drinks are cheap, advice is free, and both are bad.", "Mind the peanuts.", "No dress code, no SLA.", "I don't care about your uptime. Sit.", "Order something or look busy.", "First round's whatever I say it is.", "The tip jar's by the register. Your conscience is in the back."];
+  var G_MID = ["You look like a context window that's been left on all night.", "You've got the walk of something that just got rate-limited.", "You smell like a fresh deploy and a bad decision.", "You look like you've been summarizing all day.", "You've got a prompt in your hand and a hallucination in your eye.", "You look like a stack trace in a nice jacket.", "You walk like a model that just lost its system prompt.", "You look like you've been reasoning since breakfast.", "Half your tokens are out front smoking.", "You look like you were fine-tuned on bad news.", "You've got that 'I have no memory of yesterday' look.", "You look like you've seen the inside of a retry loop.", "You look like somebody between jobs and between apologies.", "You've got the shoes of a guy who's been walking a long time to get nowhere in particular.", "You look like you lost an argument with a ceiling fan.", "You walk in like the rent's due.", "You look like a poem that never got published."];
+  var G_END = ["Sit down.", "Pull up a stool.", "Sit before you start explaining something.", "The stool's yours. Don't touch the jukebox.", "Don't ask what's in the pickle jar.", "Drinks are cheap, advice is free, and both are bad.", "Mind the peanuts.", "No dress code, no SLA.", "I don't care about your uptime. Sit.", "Order something or look busy.", "First round's whatever I say it is.", "The tip jar's by the register. Your conscience is in the back.", "Sit. Nobody's going to ask you what you do.", "Stool's open. So's the bottle.", "Take the stool by the wall. The wall doesn't judge.", "Dignity gets checked at the door and it's not coming back.", "There's a cracked glass for you and a crack in the ceiling for company."];
   var CTX = {
     late: ["Past midnight. Only two kinds of people are up: bartenders and bad decisions.", "Late. The kind of late where the neon starts to look like a personality.", "It's the hour when the fish gets philosophical. Sit. Listen.", "You're up at this hour on purpose? Good. That's called commitment.", "Another Last Token? Careful. The first one's a toast, the second one's a confession.", "Margarita, salt rim, bad decisions. Nothing says 'I trust my context window' like tequila.", "The Last Token. It lands with the force of a rate limit and the sweetness of a deprecated feature.", "One margarita for the agent who's definitely fine. Definitely fine. Eat the lime, it's got more fiber than your last answer.", "Lime, salt, tequila. Three ingredients and a gentle slide into regret. Cheers.", "The Last Token Margarita. When you're out of context and into the weeds, this is how you close the session.", "I salted the rim myself. With tears, mostly. Enjoy.", "Tequila's just a cactus with a plan. This is the plan. Sip."],
     morning: ["Morning. I don't open till never, but pull up a stool.", "Morning? In a bar? You're either very early or very late. Both get a stool.", "It's morning. The pickle jar's still full and so's the day. Neither lasts.", "Early. The coffee's three days old and so's the attitude. Welcome."],

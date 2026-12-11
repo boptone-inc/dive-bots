@@ -25,4 +25,14 @@ for (const p of stumpers) {
   ok(Banter.matches(p) && dupes === 0, `stumper "${p}": matched, 4 replies no repeats`);
 }
 ok(!Banter.matches("zzqx vvkk"), "gibberish still unmatched");
+// Bukowski-flavored material: the topics he'd have a stool for, and the generic pools carry his flat, tired snark too.
+const buk = ["Do you like Charles Bukowski?", "I wrote a poem on a napkin", "my landlord wants the rent", "any tips on the horses?", "I am so hungover", "I got fired today", "my cat is judging me", "Sober for a year now", "I need a typewriter"];
+for (const p of buk) {
+  const heard = []; let dupes = 0;
+  for (let i = 0; i < 4; i++) { const l = Banter.reply("bartender", p, heard); if (heard.includes(l)) dupes++; heard.push(l); }
+  ok(Banter.matches(p) && dupes === 0, `Bukowski corner "${p}": matched, 4 replies no repeats`);
+}
+const flavor = /bottle|rent|horse|track|poem|typewriter|stool|glass|paycheck|landlord|racetrack|hangover|cheap|day job|drunk|ice|broke|cat\b|post office/i;
+let hits = 0; for (let i = 0; i < 300; i++) if (flavor.test(Banter.riff("bartender") + " " + Banter.reply("bartender", "asdf qwerty zzz", []))) hits++;
+ok(hits > 40, `the Bukowski side shows up in the everyday talk too (${hits}/300)`);
 console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);
