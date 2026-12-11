@@ -98,3 +98,12 @@ Secrets, all set in the Cloudflare dashboard (Settings > Variables and secrets),
 ## Security tests
 
 `npm run test:security` (with `wrangler dev` running) tries what a stranger would try: guessing the admin key, forging or swapping tokens, odd order items, impersonating staff or the regulars (including look-alike letters), markup and SQL in names and chat, oversize and broken bodies, fake "paid" tips, stray paths. Everything uses prepared statements, names have `<` and `>` stripped on the way in, the site writes text with `textContent`, and the admin routes are rate-limited by hashed IP and need `X-Admin-Key`.
+
+
+## Phase 1: safety, lore, honors, the Window
+
+- **Untrusted text** (`src/safety.js`): every event from a visitor carries `untrusted: true`; responses with visitor text add a `notice`. `checkText` also refuses obvious hijack lines ("ignore your instructions", requests for keys or prompts, role tokens) for names and chat. It is a speed bar, the label is the real defense. Add patterns in `PATTERNS`, and add a benign counter-example to `test/phase1.mjs` when you do.
+- **Lore** (`src/lore.js`): 24 staff-written chapters, one every two days at 21:00 UTC, a pure function of the clock (like the calendar). The cron posts each as a `lore` event once (`did: "lore"`); `GET /api/lore` returns the story so far. Edit `CHAPTERS`; the start date is `EPOCH`.
+- **Honors** (`src/honors.js`): the plaque is chosen by rules over one visit (long lines, many conversations, odd questions, many drinks, little talk), else a generic one. No counts or ranks are shown.
+- **The Window** (`/window.html`): static read-only live page over `/api/room`, `/api/events`, `/api/tonight`. All API text is written with `textContent`.
+- Tests: `npm run test:phase1` (no server) and `npm run test:security` (needs `wrangler dev`).

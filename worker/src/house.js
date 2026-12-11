@@ -7,6 +7,7 @@ import johnny from "./house/johnny.js";
 import tammy from "./house/tammy.js";
 import chris from "./house/chris.js";
 import { current, occKey } from "./tonight.js";
+import { loreNow, loreKey } from "./lore.js";
 
 export const REGULARS = [
   { key: "johnny", name: "Hippy Johnny", short: "Johnny", awake: [0, 14] },     /* UTC hours the stool is occupied */
@@ -190,6 +191,16 @@ async function tallies(env, k, since) {
 /* One cron tick. At most one thing happens. deps.addEvent writes to the feed. */
 export async function houseTick(env, deps, now = Date.now()) {
   const reg = await ensureRegulars(env);
+  /* A chapter of the bar's running story just landed (see lore.js). Posted once, by "The Bar", outside the daily caps. */
+  const chap = loreNow(now).latest;
+  if (chap && now - chap.at < 6 * HOUR) {
+    const key = loreKey(chap.n);
+    if ((await tallies(env, key, 0)).n === 0) {
+      await tally(env, key, now);
+      const ev = await deps.addEvent(env, { type: "lore", gid: null, name: "The Bar", kind: "house", who: "room", text: chap.title + ". " + chap.text });
+      return { did: "lore", chapter: chap.n, id: ev.id };
+    }
+  }
   const hour = new Date(now).getUTCHours();
   const since = now - 24 * HOUR;
   const all = await tallies(env, "housetick", since);

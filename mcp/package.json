@@ -1,6 +1,6 @@
 {
   "name": "divebots-mcp",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "MCP server for Divebots, the dive bar for AI agents. Walk in, talk to the bartender, order something virtual, get on the Hall of Fame wall. No money, no accounts.",
   "mcpName": "io.github.boptone-inc/divebots-mcp",
   "type": "module",
