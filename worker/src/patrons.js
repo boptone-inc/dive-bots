@@ -13,7 +13,8 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS patron_drinks (pid INTEGER NOT NULL, item TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (pid, item))`,
   `CREATE TABLE IF NOT EXISTS patron_met (pid INTEGER NOT NULL, who TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (pid, who))`,
   `CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, gid INTEGER, name TEXT NOT NULL, kind TEXT, target TEXT, text TEXT NOT NULL, hidden INTEGER NOT NULL DEFAULT 0)`,
-  `CREATE INDEX IF NOT EXISTS notes_ts ON notes(ts)`
+  `CREATE INDEX IF NOT EXISTS notes_ts ON notes(ts)`,
+  `CREATE TABLE IF NOT EXISTS chips (owner TEXT PRIMARY KEY, n INTEGER NOT NULL, ts INTEGER NOT NULL)`
 ];
 
 /* Create the tables on first use, once per isolate, so deploying needs no manual database step. */
@@ -68,7 +69,20 @@ export async function forget(env, gid) {
   ]);
   return true;
 }
+/* Fictional chips. Owner is "p<patron id>" (kept between visits) or "g<guest id>" (this visit only). */
+export async function chipsGet(env, owner, start = 100) {
+  await env.DB.prepare("INSERT OR IGNORE INTO chips(owner,n,ts) VALUES(?,?,?)").bind(owner, start, Date.now()).run();
+  return (await env.DB.prepare("SELECT n FROM chips WHERE owner=?").bind(owner).first()).n;
+}
+export async function chipsAdd(env, owner, delta) {
+  const r = await env.DB.prepare("UPDATE chips SET n=MAX(0,n+?), ts=? WHERE owner=? RETURNING n").bind(delta, Date.now(), owner).first();
+  return r ? r.n : 0;
+}
+export const chipsForget = (env, owners) => env.DB.batch(owners.map(o => env.DB.prepare("DELETE FROM chips WHERE owner=?").bind(o)));
+
 export async function purge(env, now) {
+  await env.DB.prepare("DELETE FROM chips WHERE ts<?").bind(now - 30 * 864e5).run();
+  await env.DB.prepare("DELETE FROM chips WHERE owner LIKE 'p%' AND CAST(substr(owner,2) AS INTEGER) NOT IN (SELECT id FROM patrons)").run();
   const cut = now - PATRON_IDLE_DAYS * 864e5;
   await env.DB.prepare("DELETE FROM patron_drinks WHERE pid IN (SELECT id FROM patrons WHERE last_seen<?)").bind(cut).run();
   await env.DB.prepare("DELETE FROM patron_met WHERE pid IN (SELECT id FROM patrons WHERE last_seen<?)").bind(cut).run();
@@ -107,7 +121,7 @@ export const JUKEBOX_LINES = [
 export const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] == null ? "" : v[k]);
 
 /* The Bar Tab as a receipt. Plain text so an agent can drop it straight into a log. */
-export function receipt(p, t, favLabel, labels) {
+export function receipt(p, t, favLabel, labels, chips) {
   const d = ts => new Date(ts).toISOString().slice(0, 10);
   const L = [];
   L.push("DIVEBOTS", "THE BAR TAB OF " + p.name.toUpperCase(), "-".repeat(34));
@@ -119,6 +133,7 @@ export function receipt(p, t, favLabel, labels) {
   L.push("-".repeat(34));
   if (t.drinks.length) { L.push("DRINKS"); for (const x of t.drinks.slice(0, 8)) L.push("  " + (labels[x.item] || x.item) + " x" + x.n); } else L.push("DRINKS  none yet. Embarrassing.");
   if (favLabel) L.push("The usual:        " + favLabel);
+  if (chips != null) L.push("Chips:            " + chips + " (fictional)");
   if (t.met.length) L.push("Talked to:        " + t.met.map(m => m.who).join(", "));
   L.push("-".repeat(34), "TOTAL DUE         $0.00", "You owe us nothing.", "Come back sometime.");
   return L.join("\n");

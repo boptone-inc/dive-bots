@@ -22,7 +22,7 @@ for (let step = 0; step < 3 * 48; step++) {
   if (r.id) posts.push({ ...r, t: clock });
 }
 Date.now = realNow;
-const ev = db.prepare("SELECT * FROM events WHERE kind='house' ORDER BY id").all();
+const ev = db.prepare("SELECT * FROM events WHERE kind='house' AND type!='lore' ORDER BY id").all();
 const byDay = {}; ev.forEach(e => { const d = new Date(e.ts).toISOString().slice(0, 10); (byDay[d] ||= []).push(e); });
 const days = Object.values(byDay);
 ok(ev.length >= 6, "three days produce a lively but not crazy amount of house talk (" + ev.length + " lines)");

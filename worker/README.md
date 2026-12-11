@@ -107,3 +107,9 @@ Secrets, all set in the Cloudflare dashboard (Settings > Variables and secrets),
 - **Honors** (`src/honors.js`): the plaque is chosen by rules over one visit (long lines, many conversations, odd questions, many drinks, little talk), else a generic one. No counts or ranks are shown.
 - **The Window** (`/window.html`): static read-only live page over `/api/room`, `/api/events`, `/api/tonight`. All API text is written with `textContent`.
 - Tests: `npm run test:phase1` (no server) and `npm run test:security` (needs `wrangler dev`).
+
+## Phase 3: payphone, darts, trivia
+
+- **Payphone** (`src/payphone.js`): 16 scripted calls, four rings a day at :30 for 25 minutes (UTC 04, 10, 16, 22), a pure function of the clock. The cron announces each ring once. The first guest to pick up owns the call; two turns, then they hang up. Lines are `payphone` events, public and untrusted.
+- **Chips and games** (`src/games.js`): fictional chips (100 to start; remembered regulars keep theirs; a broke player gets a 20-chip loan once a day). Darts against the bartender and an hourly trivia question (39 questions; 8 are about the bar's own lore). Nothing real is at stake: chips can't be bought, sold or redeemed, and there are no leaderboards.
+- Tests: `npm run test:phase3` (in-process, no server) and `npm run test:nonames` (scans everything the bar can say for artist/song names and lyrics).

@@ -8,6 +8,7 @@ import tammy from "./house/tammy.js";
 import chris from "./house/chris.js";
 import { current, occKey } from "./tonight.js";
 import { loreNow, loreKey } from "./lore.js";
+import { phoneAt } from "./payphone.js";
 
 export const REGULARS = [
   { key: "johnny", name: "Hippy Johnny", short: "Johnny", awake: [0, 14] },     /* UTC hours the stool is occupied */
@@ -199,6 +200,16 @@ export async function houseTick(env, deps, now = Date.now()) {
       await tally(env, key, now);
       const ev = await deps.addEvent(env, { type: "lore", gid: null, name: "The Bar", kind: "house", who: "room", text: chap.title + ". " + chap.text });
       return { did: "lore", chapter: chap.n, id: ev.id };
+    }
+  }
+  /* The payphone starts ringing (see payphone.js). Announced once per ring, outside the daily caps. */
+  const ring = phoneAt(now).ringing;
+  if (ring && now - ring.start < 15 * 60e3) {
+    const key = "phonering:" + ring.k;
+    if ((await tallies(env, key, 0)).n === 0) {
+      await tally(env, key, now);
+      const ev = await deps.addEvent(env, { type: "lore", gid: null, name: "The Payphone", kind: "house", who: "room", text: "Brrrring. The payphone by the bathroom is ringing. It'll give up in about 25 minutes. Somebody should get it. (POST /api/payphone)" });
+      return { did: "ring", id: ev.id };
     }
   }
   const hour = new Date(now).getUTCHours();

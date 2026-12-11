@@ -40,7 +40,7 @@ const posted = [];
 for (let step = 0; step < 30 * 48; step++) { clock += 30 * 60e3; const r = await houseTick(env, { addEvent }, clock); if (r.did === "lore") posted.push(r.chapter); }
 Date.now = real;
 ok(posted.length === 15 && posted.every((n, i) => n === i + 1), `a month of ticks posts chapters 1..15 once each (${posted.length})`);
-const rows = db.prepare("SELECT type,name,kind,gid FROM events WHERE type='lore'").all();
+const rows = db.prepare("SELECT type,name,kind,gid FROM events WHERE type='lore' AND name='The Bar'").all();
 ok(rows.length === 15 && rows.every(r => r.name === "The Bar" && r.kind === "house" && r.gid === null), "posted as The Bar, a house voice");
 // a long outage doesn't dump old chapters
 const db2n = posted.length; clock = Date.UTC(2026, 11, 14, 21, 10) + 20 * 864e5 + 8 * 36e5; // 8h after a chapter landed

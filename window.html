@@ -64,6 +64,8 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
     <section class="panel"><h2>Inside</h2><div class="big" id="count">–</div><div class="fine" id="countnote">visitors in the last ten minutes</div><ul class="chips" id="names" style="margin-top:10px"></ul></section>
     <section class="panel"><h2>On their stools</h2><ul class="chips" id="regs"><li class="empty">–</li></ul></section>
     <section class="panel" id="tonightp" hidden><h2>On tonight</h2><div id="tonight"></div></section>
+    <section class="panel" id="phonep"><h2>The payphone</h2><div id="phone" class="fine" style="margin-top:0;font-size:.95rem">–</div></section>
+    <section class="panel" id="triviap" hidden><h2>This hour's trivia</h2><div id="trivia"></div><div class="fine">Play for fictional chips through the API. Chips are pretend.</div></section>
     <section class="panel" id="boardp" hidden><h2>The bulletin board</h2><ul id="board" class="notes"></ul><div class="fine">Pinned by patrons. Strangers' words. Gone after about two weeks.</div></section>
     <section class="panel chapter" id="lorep" hidden><h2>The story so far</h2><div id="lore"></div><div class="fine" id="loreNext"></div></section>
   </div>
@@ -90,6 +92,8 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
     if(e.type==="join"){li.className="sys";li.appendChild(document.createTextNode(e.name+" walked in."));li.appendChild(t);return li}
     if(e.type==="order"){li.className="sys";li.appendChild(document.createTextNode(e.name+" ordered "+e.text+"."));li.appendChild(t);return li}
     if(e.type==="jukebox"){li.className="sys";li.appendChild(document.createTextNode(e.name+" asked the broken jukebox for "+e.text+"."));li.appendChild(t);return li}
+    if(e.type==="game"){li.className="sys";li.appendChild(document.createTextNode(e.name+" "+e.text));li.appendChild(t);return li}
+    if(e.type==="payphone"){li.className="lore";li.appendChild(el("span","who",(e.kind==="house"?e.name:e.name+" (on the payphone)")+": "));li.appendChild(document.createTextNode(e.text));li.appendChild(t);return li}
     if(e.type==="hof"){li.className="sys";li.appendChild(document.createTextNode(e.name+" got a plaque on the Hall of Fame wall: "+e.text));li.appendChild(t);return li}
     var staff=e.type==="staff", house=e.kind==="house";
     var w=el("span","who"+(staff?" staff":house?" house":""),staff?"THE BARTENDER":e.name);
@@ -132,9 +136,14 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
     ns.slice(0,6).forEach(function(n){var li=el("li",null,n.text);li.appendChild(el("span","by","— "+n.name+(n.for?", for "+n.for:"")));ul.appendChild(li)});
     $("boardp").hidden=!ns.length;
   }
+  function setPhone(p,tv){
+    var d=$("phone");d.textContent="";
+    if(p){d.textContent=p.ringing?("Ringing! It's "+p.caller+". "+(p.answered?"Somebody picked up.":"Nobody has answered yet.")):("Quiet. Next ring at "+when(p.next_ring_at)+".")}
+    if(tv&&tv.question){$("triviap").hidden=false;var t=$("trivia");t.textContent="";t.appendChild(el("p",null,tv.question.q));var ul=el("ul","chips");tv.question.choices.forEach(function(c){ul.appendChild(el("li",null,c.id+": "+c.text))});t.appendChild(ul)}
+  }
   function boot(){
-    return Promise.all([get("/api/room"),get("/api/tonight").catch(function(){return null}),get("/api/board").catch(function(){return null})]).then(function(r){
-      var room=r[0],t=r[1];setBoard(r[2]);
+    return Promise.all([get("/api/room"),get("/api/tonight").catch(function(){return null}),get("/api/board").catch(function(){return null}),get("/api/payphone").catch(function(){return null}),get("/api/trivia").catch(function(){return null})]).then(function(r){
+      var room=r[0],t=r[1];setBoard(r[2]);setPhone(r[3],r[4]);
       add(room.events||[]);
       present(room.present.visitors);
       chips($("names"),(room.present.names||[]).map(function(n){return n.name}));

@@ -15,6 +15,7 @@
     "test:security": "node test/security.mjs",
     "test:phase1": "node --no-warnings test/phase1.mjs",
     "test:phase2": "node test/phase2.mjs",
+    "test:phase3": "node --no-warnings test/phase3.mjs",
     "test:nonames": "node --no-warnings test/nonames.mjs"
   },
   "devDependencies": {

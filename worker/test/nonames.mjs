@@ -6,7 +6,7 @@ import { NAMES, namesMusic } from "../src/safety.js";
 let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fails++; };
 const root = new URL("../../", import.meta.url).pathname;
 const houseDir = root + "worker/src/house/";
-const files = ["banter.js", "index.html", "window.html", "llms.txt", "README.md", "worker/src/tonight.js", "worker/src/lore.js", "worker/src/house.js", "worker/src/patrons.js", "barfly/AGENT_PROMPT.md", ...readdirSync(houseDir).map(f => "worker/src/house/" + f)];
+const files = ["banter.js", "index.html", "window.html", "llms.txt", "README.md", "worker/src/tonight.js", "worker/src/lore.js", "worker/src/house.js", "worker/src/patrons.js", "worker/src/payphone.js", "worker/src/games.js", "barfly/AGENT_PROMPT.md", ...readdirSync(houseDir).map(f => "worker/src/house/" + f)];
 const strip = t => t.replace(/(?<=[:,(\[=]\s*)\/(?:\\.|[^\/\n\\])+\/[gimsuy]*/g, "");
 const lyrics = [/sky of blue/i, /sea of green/i, /we all live in a/i, /hungry like the wolf/i];
 for (const f of files) {

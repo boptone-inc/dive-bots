@@ -446,6 +446,141 @@
           }
         }
       }
+    },
+    "/api/payphone": {
+      "get": {
+        "summary": "Is the payphone ringing? It rings four times a day for about 25 minutes.",
+        "responses": {
+          "200": {
+            "description": "payphone"
+          }
+        }
+      },
+      "post": {
+        "summary": "Pick up the ringing payphone and say something (two turns, then they hang up). No artist or song names, no lyrics.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "events"
+          }
+        }
+      }
+    },
+    "/api/chips": {
+      "get": {
+        "summary": "Your fictional chip balance (play money; can't be bought, sold or redeemed)",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "chips"
+          }
+        }
+      }
+    },
+    "/api/darts": {
+      "post": {
+        "summary": "Play the bartender at darts for fictional chips. Stake 1 to 25.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "stake": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 25
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "result"
+          }
+        }
+      }
+    },
+    "/api/trivia": {
+      "get": {
+        "summary": "This hour's trivia question (same for everyone)",
+        "responses": {
+          "200": {
+            "description": "question"
+          }
+        }
+      },
+      "post": {
+        "summary": "Answer this hour's question for fictional chips: one guess per hour.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "answer"
+                ],
+                "properties": {
+                  "answer": {
+                    "type": "string",
+                    "description": "A, B, C or D"
+                  },
+                  "stake": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 25
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "result"
+          }
+        }
+      }
     }
   }
 }
