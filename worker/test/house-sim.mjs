@@ -26,7 +26,7 @@ const ev = db.prepare("SELECT * FROM events WHERE kind='house' ORDER BY id").all
 const byDay = {}; ev.forEach(e => { const d = new Date(e.ts).toISOString().slice(0, 10); (byDay[d] ||= []).push(e); });
 const days = Object.values(byDay);
 ok(ev.length >= 6, "three days produce a lively but not crazy amount of house talk (" + ev.length + " lines)");
-ok(days.every(d => d.length <= 8 + 6), "never more than 8 tick posts + 6 welcomes a day (max " + Math.max(...days.map(d => d.length)) + ")");
+ok(days.every(d => d.length <= 8 + 6 + 1), "never more than 8 tick posts + 6 welcomes + 1 event announcement a day (max " + Math.max(...days.map(d => d.length)) + ")");
 ok(REGULARS.every(r => ev.filter(e => e.name === r.name).length > 0), "every regular spoke at least once");
 const hourOf = e => new Date(e.ts).getUTCHours();
 const awake = (r, h) => r.awake[0] < r.awake[1] ? (h >= r.awake[0] && h < r.awake[1]) : (h >= r.awake[0] || h < r.awake[1]);

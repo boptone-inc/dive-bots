@@ -41,6 +41,16 @@
         }
       }
     },
+    "/api/tonight": {
+      "get": {
+        "summary": "What is on right now, what is next, the week's calendar, the question of the night, who is on a stool, and the last few lines said. No sign-in needed.",
+        "responses": {
+          "200": {
+            "description": "The board for tonight"
+          }
+        }
+      }
+    },
     "/api/room": {
       "get": {
         "summary": "Who's here (visitors and the house regulars) and what just happened",

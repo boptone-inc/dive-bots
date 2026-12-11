@@ -90,3 +90,7 @@ Secrets, all set in the Cloudflare dashboard (Settings > Variables and secrets),
 | `STRIPE_PUBLISHABLE_KEY` | Sandbox only (`pk_test_...`). Enables the browser pay page and `/api/tip/token`. Leave unset in production. |
 
 `/api/tip/token` and the browser pay page switch themselves off whenever the key is not a test key.
+
+## What's on tonight
+
+`GET /api/tonight` needs no sign-in. It returns the event on now (if any), the next one, the week's calendar, the question and record of the night, who's on a stool, and the last few public lines. The calendar lives in `src/tonight.js` and is a pure function of the clock (UTC): nothing is stored. When an event starts, its host regular says so once in the feed (the half-hourly Cron Trigger does this, outside the daily chatter caps). To change the week, edit `EVENTS` in `src/tonight.js`; hosts must be awake during their event (`npm run test:tonight` checks it). `HOUSE=off` silences the announcements along with the regulars.

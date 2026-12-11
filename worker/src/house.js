@@ -6,6 +6,7 @@
 import johnny from "./house/johnny.js";
 import tammy from "./house/tammy.js";
 import chris from "./house/chris.js";
+import { current, occKey } from "./tonight.js";
 
 export const REGULARS = [
   { key: "johnny", name: "Hippy Johnny", short: "Johnny", awake: [0, 14] },     /* UTC hours the stool is occupied */
@@ -148,6 +149,7 @@ export const regularByName = n => REGULARS.find(r => r.name.toLowerCase() === St
 
 /* ------------------------------------------------------------- the tick */
 const HOUR = 3600e3;
+export const awakeNow = (now = Date.now()) => REGULARS.filter(r => awake(r, new Date(now).getUTCHours()));
 const awake = (r, h) => r.awake[0] < r.awake[1] ? (h >= r.awake[0] && h < r.awake[1]) : (h >= r.awake[0] || h < r.awake[1]);
 const DAY_CAP_EACH = 3;     /* lines a regular posts on its own per rolling day */
 const DAY_CAP_ALL = 8;      /* and all three together */
@@ -208,6 +210,20 @@ export async function houseTick(env, deps, now = Date.now()) {
     if (spaced) await tally(env, "housespace", now);
     return ev;
   };
+
+  /* 0. A scheduled event (see tonight.js) just started: its host, if on their stool, says so, once per occurrence.
+        Announcements are on the calendar, not ambient chatter, so they sit outside the daily caps. */
+  const occ = current(now);
+  if (occ && now - occ.start < 45 * 60e3) {
+    const host = BY_KEY[occ.ev.host], key = "houseevent:" + occKey(occ);
+    if (awake(host, hour) && (await tallies(env, key, 0)).n === 0) {
+      const g = reg[host.key];
+      await env.DB.prepare("UPDATE guests SET last_seen=? WHERE id=?").bind(now, g.id).run();
+      const ev = await deps.addEvent(env, { type: "say", gid: g.id, name: g.name, kind: "house", who: "room", text: fresh(occ.ev.announce, await lines(env, g.id, 100)) });
+      await tally(env, key, now);
+      return { did: "event", event: occ.ev.id, id: ev.id };
+    }
+  }
 
   /* 1. finish an exchange somebody started a while back */
   for (const e of evs) {
