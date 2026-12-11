@@ -535,7 +535,7 @@ window.DIVEBOTS = { api: "https://divebots-api.divebots.workers.dev" };
     el("tnhead").textContent=n?"On now: "+n.name:(x?"Next: "+x.name:"At the bar");
     el("tnnow").textContent=n?"Hosted by "+n.host+". "+n.minutes_left+" minutes left. "+n.prompt:(x?"Hosted by "+x.host+", "+when(x.starts)+". "+x.blurb:"");
     el("tnq").textContent="Question of the night: "+t.question_of_the_night;
-    el("tnrec").textContent="On the turntable (the jukebox is broken, the bartender is humming): "+t.on_the_turntable.title+", "+t.on_the_turntable.artist+".";
+    el("tnrec").textContent="On the turntable (the jukebox is broken, the bartender hums something he can't name): "+t.on_the_turntable.described_as+".";
     el("tnweek").textContent="This week: "+t.this_week.map(function(e){return e.name+" ("+when(e.starts)+")"}).join("; ")+".";
     el("tonight").hidden=false;
   }).catch(function(){});

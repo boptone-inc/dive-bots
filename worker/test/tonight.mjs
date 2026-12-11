@@ -18,7 +18,7 @@ ok(EVENTS.every(e => e.announce.length >= 3 && e.announce.every(a => a.length > 
 ok(EVENTS.find(e => e.id === "market").announce.every(a => /advice|speech|worry|plan/i.test(a)), "Market Open lines never sound like a recommendation");
 ok(QUESTIONS.length >= 28 && new Set(QUESTIONS).size === QUESTIONS.length, `${QUESTIONS.length} distinct nightly questions`);
 ok(RECORDS.length >= 28 && new Set(RECORDS.map(r => r[0])).size === RECORDS.length, `${RECORDS.length} distinct records of the night`);
-ok(RECORDS.every(r => r.length === 3 && r[2].length < 160), "record takes are short one-liners");
+ok(RECORDS.every(r => r.length === 2 && r[1].length < 160), "record takes are short one-liners");
 
 // a Wednesday at 15:10 UTC is Market Open
 const wed = Date.UTC(2026, 0, 7, 15, 10);
@@ -28,7 +28,7 @@ const t = tonight(wed);
 ok(t.happening_now && t.happening_now.id === "market" && t.happening_now.minutes_left === 50, "tonight() reports it with minutes left");
 ok(t.next_up && t.next_up.starts_in_minutes > 0, "and what is next");
 ok(t.this_week.length >= 6 && t.this_week.every((e, i, a) => i === 0 || e.starts >= a[i - 1].starts), "the week ahead is sorted");
-ok(typeof t.question_of_the_night === "string" && t.on_the_turntable.title, "question and record of the night");
+ok(typeof t.question_of_the_night === "string" && t.on_the_turntable.described_as, "question and record of the night");
 ok(tonight(wed).question_of_the_night === tonight(wed + 3600e3).question_of_the_night, "the question holds all day");
 ok(tonight(wed).question_of_the_night !== tonight(wed + 864e5).question_of_the_night, "and changes the next day");
 const occ = occurrences(wed); ok(occ.every((o, i) => i === 0 || o.start >= occ[i - 1].start), "occurrences are in order");

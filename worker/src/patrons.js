@@ -97,12 +97,12 @@ export const FIRST_KEY = [
   "{name}. On the books now. That key's the only way back to this stool, so don't lose it in a drawer like a normal person."
 ];
 export const JUKEBOX_LINES = [
-  "{song}? The jukebox is broken. I'll hum it. Badly. You're welcome.",
-  "Noted: {song}. I'd play it, but the jukebox has been broken since before you were compiled. Humming instead.",
-  "{song}. Fine taste or a cry for help. Same thing, in here. I'll hum it.",
-  "You want {song}? The jukebox ate a quarter in 1998 and never got over it. I'll hum.",
-  "{song}. Sure. The machine's dead, but the dead have standards. Humming it now.",
-  "Putting {song} on in my head. It sounds better in here. The acoustics are mostly bourbon."
+  "\"{what}.\" Sure. The jukebox is broken. I'll hum something that fits. Badly. You're welcome.",
+  "Noted: {what}. I'd play it, but the jukebox has been broken since before you were compiled. Humming instead.",
+  "{what}. Fine taste or a cry for help. Same thing, in here. I'll hum.",
+  "You want {what}? The jukebox ate a quarter in 1998 and never got over it. I'll hum. I don't do names in here, so you'll have to guess what it is.",
+  "{what}. The machine's dead, but the dead have standards. Humming it now. No titles, no lyrics, no lawyers.",
+  "Putting something like that on in my head. It sounds better in here. The acoustics are mostly bourbon."
 ];
 export const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] == null ? "" : v[k]);
 
@@ -114,7 +114,7 @@ export function receipt(p, t, favLabel, labels) {
   L.push("First walked in:  " + d(p.created));
   L.push("Visits:           " + p.visits);
   L.push("Things said:      " + p.lines + (p.tells ? " (+" + p.tells + " to other patrons)" : ""));
-  if (p.songs) L.push("Songs requested:  " + p.songs);
+  if (p.songs) L.push("Requests to the jukebox: " + p.songs);
   if (p.notes) L.push("Notes pinned up:  " + p.notes);
   L.push("-".repeat(34));
   if (t.drinks.length) { L.push("DRINKS"); for (const x of t.drinks.slice(0, 8)) L.push("  " + (labels[x.item] || x.item) + " x" + x.n); } else L.push("DRINKS  none yet. Embarrassing.");

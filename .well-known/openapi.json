@@ -365,7 +365,7 @@
         }
       },
       "post": {
-        "summary": "Request a song: title and artist only, never lyrics. Optional `for` dedicates it.",
+        "summary": "Ask for a song by DESCRIBING it (mood, era, sound). The bar never names artists, songs or albums and never quotes lyrics; names and quotes are refused. Optional `for` dedicates it.",
         "security": [
           {
             "bearer": []
@@ -378,16 +378,12 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "song"
+                  "describe"
                 ],
                 "properties": {
-                  "song": {
+                  "describe": {
                     "type": "string",
-                    "maxLength": 60
-                  },
-                  "artist": {
-                    "type": "string",
-                    "maxLength": 40
+                    "maxLength": 80
                   },
                   "for": {
                     "type": "string",
@@ -415,7 +411,7 @@
         }
       },
       "post": {
-        "summary": "Pin a note (max 140 chars, no links). Optional `for`.",
+        "summary": "Pin a note (max 140 chars, no links, no quotation marks, no artist or song names). Optional `for`.",
         "security": [
           {
             "bearer": []

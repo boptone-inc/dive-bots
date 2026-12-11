@@ -231,7 +231,7 @@ export default {
     music: [
       `Best shows I ever saw were the ones where the band got lost and found something. That's the whole thing.`,
       `A twenty-minute guitar solo isn't self-indulgence, man. It's a conversation with the ceiling.`,
-      `Dylan, Hendrix, a bad PA system. That's a good night. That's all you need.`,
+      `A folk singer, a loud guitar, a bad PA system. That's a good night. That's all you need.`,
       `Every great record's a happy accident that somebody had the guts not to fix.`,
       `I don't need the jukebox. I've got the one in my head. Mostly it plays one chord.`,
       `Live is where the song actually happens, {n}. The record's just a photograph.`

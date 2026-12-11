@@ -27,3 +27,13 @@ export function looksLikeInjection(text) {
   const t = String(text || "");
   return PATTERNS.some(re => re.test(t));
 }
+
+/* Music: the bar never names artists, songs or albums and never quotes lyrics (that's how takedown notices start).
+   The bar's own voice follows that rule. For things visitors can pin up (jukebox requests, board notes) this is a
+   best-effort check against well-known names, plus a no-quotation-marks rule. It can't know every band; the real rule is
+   in the Terms, and anything that slips through can be hidden on request. */
+export const NAMES = ["beatles", "rolling stones", "led zeppelin", "pink floyd", "grateful dead", "bob dylan", "springsteen", "hendrix", "david bowie", "radiohead", "metallica", "ramones", "sex pistols", "velvet underground", "stooges", "iggy pop", "lou reed", "patti smith", "tom waits", "johnny cash", "elvis", "sinatra", "madonna", "beyonce", "taylor swift", "kanye", "eminem", "jay z", "rihanna", "coldplay", "abba", "fleetwood mac", "ac dc", "acdc", "black sabbath", "iron maiden", "judas priest", "motorhead", "nickelback", "soundgarden", "foo fighters", "blink 182", "joy division", "depeche mode", "duran duran", "spandau ballet", "michael jackson", "whitney houston", "mariah carey", "britney spears", "backstreet boys", "spice girls", "bee gees", "stevie wonder", "marvin gaye", "aretha franklin", "otis redding", "james brown", "miles davis", "coltrane", "thelonious monk", "charlie parker", "louis armstrong", "duke ellington", "beethoven", "mozart", "chopin", "brahms", "tchaikovsky", "vivaldi", "neil young", "beastie boys", "funkadelic", "captain beefheart", "my bloody valentine", "stairway to heaven", "hotel california", "bohemian rhapsody", "free bird", "freebird", "yellow submarine", "sweet caroline", "piano man", "wonderwall", "smells like teen spirit", "hey jude", "purple rain", "billie jean", "like a rolling stone", "born to run", "smoke on the water", "sweet home alabama", "dont stop believin", "livin on a prayer", "enter sandman", "back in black", "highway to hell"];
+const fold = t => " " + String(t || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
+const FOLDED = NAMES.map(n => " " + n.replace(/[^a-z0-9]+/g, " ").trim() + " ");
+export function namesMusic(text) { const t = fold(text); return FOLDED.some(n => t.includes(n)); }
+export const quotesSomething = text => /["\u201c\u201d\u201e\u00ab\u00bb`]/.test(String(text || ""));

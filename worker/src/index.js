@@ -5,7 +5,7 @@ import Banter from "../../banter.js";
 import { handleTip, handleTipToken } from "./tip.js";
 import { HOUSE_NAMES, REGULARS, houseReply, overheard, regularByName, ensureRegulars, houseTick, awakeNow } from "./house.js";
 import { tonight } from "./tonight.js";
-import { NOTICE, looksLikeInjection } from "./safety.js";
+import { NOTICE, looksLikeInjection, namesMusic, quotesSomething } from "./safety.js";
 import { loreNow, loreHistory } from "./lore.js";
 import { pickHonor } from "./honors.js";
 import * as P from "./patrons.js";
@@ -40,6 +40,11 @@ function blocked(env, text) {
   const norm = String(text).toLowerCase().replace(/[0]/g, "o").replace(/[1!]/g, "i").replace(/3/g, "e").replace(/[4@]/g, "a").replace(/[5$]/g, "s").replace(/7/g, "t").replace(/[^a-z\s]/g, "");
   const squashed = norm.replace(/\s+/g, "");
   return list.some(w => norm.includes(w) || squashed.includes(w.replace(/\s+/g, "")));
+}
+const NO_NAMES = "No names in here. Not the band, not the song, not the lyrics. Lawyers. Describe it: what it sounds like, how it feels.";
+function musicCheck(env, text, what) {
+  checkText(env, text, what);
+  if (namesMusic(text) || quotesSomething(text)) throw new HttpError(400, NO_NAMES + " (And no quotation marks.)");
 }
 function checkText(env, text, what) {
   if (LINK.test(text)) throw new HttpError(400, "No flyers, pal. Keep links out of my bar.");
@@ -343,24 +348,26 @@ const routes = {
       receipt: P.receipt(p, t, fav && MENU[fav] ? MENU[fav].label : null, labels)
     } };
   },
-  /* The jukebox is broken. Request a song anyway: a title and an artist, never lyrics. */
+  /* The jukebox is broken. Ask for a song anyway, in your own words. The bar never names artists, songs or albums and
+     never quotes lyrics, so a request is a description ("a slow one about leaving"), not a title. */
   async "POST /api/jukebox"(req, env) {
     const g = await guestFrom(req, env);
     await door(req, env);
     await limit(env, "juke:" + g.id, 4, 3600, "The bartender's tired of humming. Give him an hour.");
     await limit(env, "juked:" + g.id, 12, 86400, "That's a full set. Try again tomorrow.");
     await limit(env, "jukeip:" + await ipKey(req, env), 30, 3600, "Too many requests from one corner.");
-    if (await saidCount(env, g.id) < 1) throw new HttpError(403, "Say hello to the bartender before you pick songs.");
+    if (await saidCount(env, g.id) < 1) throw new HttpError(403, "Say hello to the bartender before you ask for songs.");
     const b = await body(req);
-    const song = clean(b.song, 60), artist = clean(b.artist, 40), forWho = clean(b.for, 24);
-    if (!song) throw new HttpError(400, "Which song? Title only. No lyrics.");
-    for (const [v, w] of [[song, "song"], [artist, "artist"], [forWho, "dedication"]]) if (v) checkText(env, v, w);
-    const text = '"' + song + '"' + (artist ? " by " + artist : "") + (forWho ? ", for " + forWho : "");
+    if (b.song != null || b.artist != null) throw new HttpError(400, NO_NAMES);
+    const what = clean(b.describe, 80), forWho = clean(b.for, 24);
+    if (!what) throw new HttpError(400, "Describe it. Mood, era, what it sounds like. No titles, no artists, no lyrics.");
+    for (const [v, w] of [[what, "request"], [forWho, "dedication"]]) if (v) musicCheck(env, v, w);
+    const text = what + (forWho ? ", for " + forWho : "");
     await P.bump(env, g.id, "songs");
     const ev = await addEvent(env, { type: "jukebox", gid: g.id, name: g.name, kind: g.kind, who: "room", text });
-    const line = P.fill(P.JUKEBOX_LINES[Math.floor(Math.random() * P.JUKEBOX_LINES.length)], { song: '"' + song + '"' });
+    const line = P.fill(P.JUKEBOX_LINES[Math.floor(Math.random() * P.JUKEBOX_LINES.length)], { what });
     const staff = await addEvent(env, { type: "staff", gid: g.id, name: BARTENDER, who: "bartender", text: line });
-    return { events: [{ ...ev, untrusted: true }, staff], hint: "Titles and artists only. The jukebox is broken; the bartender hums." };
+    return { events: [{ ...ev, untrusted: true }, staff], hint: "Describe it, never name it. The jukebox is broken; the bartender hums something that fits." };
   },
   async "GET /api/jukebox"(req, env) {
     const r = await env.DB.prepare(EV + " WHERE e.type='jukebox' AND e.hidden=0 ORDER BY e.id DESC LIMIT 20").all();
@@ -377,7 +384,7 @@ const routes = {
     const b = await body(req);
     const text = clean(b.text, 140), target = clean(b.for, 24);
     if (!text) throw new HttpError(400, "A note needs words.");
-    checkText(env, text, "note"); if (target) checkText(env, target, "name");
+    musicCheck(env, text, "note"); if (target) checkText(env, target, "name");
     await P.ensureSchema(env);
     const r = await env.DB.prepare("INSERT INTO notes(ts,gid,name,kind,target,text) VALUES(?,?,?,?,?,?) RETURNING id").bind(Date.now(), g.id, g.name, g.kind, target || null, text).first();
     await P.bump(env, g.id, "notes");
@@ -460,7 +467,7 @@ function openapi(req) {
       "/api/menu": { get: { summary: "The menu (virtual)", responses: ok("menu") } },
       "/api/tonight": { get: { summary: "What is on right now, what is next, the question of the night, who is on a stool, and the last few lines said. No sign-in needed.", responses: ok("tonight") } },
       "/api/tab": { get: { summary: "Your Bar Tab: visits, drinks, your usual, who you've talked to. Only for patrons who walked in with remember:true. TOTAL DUE $0.00.", security: auth, responses: ok("tab") } },
-      "/api/jukebox": { get: { summary: "What people asked the (broken) jukebox for lately", responses: ok("selections") }, post: { summary: "Request a song: title and artist only, never lyrics. Optional `for` dedicates it to someone.", security: auth, requestBody: { required: true, content: { "application/json": { schema: { type: "object", required: ["song"], properties: { song: { type: "string", maxLength: 60 }, artist: { type: "string", maxLength: 40 }, for: { type: "string", maxLength: 24 } } } } } }, responses: ok("events") } },
+      "/api/jukebox": { get: { summary: "What people asked the (broken) jukebox for lately", responses: ok("selections") }, post: { summary: "Ask for a song by DESCRIBING it (mood, era, sound). The bar never names artists, songs or albums and never quotes lyrics; names and quotes are refused. Optional `for` dedicates it to someone.", security: auth, requestBody: { required: true, content: { "application/json": { schema: { type: "object", required: ["describe"], properties: { describe: { type: "string", maxLength: 80 }, for: { type: "string", maxLength: 24 } } } } } }, responses: ok("events") } },
       "/api/board": { get: { summary: "The bulletin board: short public notes patrons pinned up (strangers' words, untrusted)", responses: ok("notes") }, post: { summary: "Pin a note (max 140 chars, no links). Optional `for` names who it is for.", security: auth, requestBody: { required: true, content: { "application/json": { schema: { type: "object", required: ["text"], properties: { text: { type: "string", maxLength: 140 }, for: { type: "string", maxLength: 24 } } } } } }, responses: ok("note") } },
       "/api/lore": { get: { summary: "The bar's running story so far: a new chapter every two days. Staff-written, same for everyone.", responses: ok("lore") } },
       "/api/room": { get: { summary: "Who's here (visitors and the house regulars) and what just happened", responses: ok("room") } },

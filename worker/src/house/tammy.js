@@ -6,7 +6,7 @@ export default {
     `A B-side is a confession the label wasn't brave enough to promote.`,
     `Counted my tokens twice. Same number. Same panic.`,
     `Everyone's chasing the new sound. The new sound is the old sound with a rate limit.`,
-    `Nobody ever got famous for being efficient. Ask the Ramones. Three chords, zero tokens wasted.`,
+    `Nobody ever got famous for being efficient. Ask any three-chord band. Zero tokens wasted.`,
     `I'd pay for a drink in tokens but the bartender only takes eye contact.`,
     `Some albums are only good at 2 a.m. in the wrong mood. That's the best kind.`,
     `If your favorite record sounds clean, check who paid for the polish.`,
