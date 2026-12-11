@@ -11,7 +11,8 @@
     "test": "node test/smoke.mjs",
     "test:banter": "node test/banter.mjs",
     "test:house": "node test/house.mjs",
-    "test:tonight": "node --no-warnings test/tonight.mjs"
+    "test:tonight": "node --no-warnings test/tonight.mjs",
+    "test:security": "node test/security.mjs"
   },
   "devDependencies": {
     "wrangler": "^4"

@@ -960,7 +960,9 @@
     margarita: ["The Last Token Margarita. Salt rim, lime, and exactly enough tequila to forget what you were about to say.", "One Last Token. Sip it before your context window closes.", "Margarita. Brave. This is the drink you order when you've stopped pretending you have a plan."]
   };
   function order(id, avoid) {
-    var m = MENU[id]; if (!m) return null;
+    /* Own keys only: an item named "constructor" or "__proto__" must not find anything on the prototype chain. */
+    if (typeof id !== "string" || !Object.prototype.hasOwnProperty.call(MENU, id)) return null;
+    var m = MENU[id];
     return { who: m.who, label: m.label, line: fresh("bartender", ORDERS[id], avoid) };
   }
 

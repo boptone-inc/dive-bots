@@ -27,7 +27,7 @@ function corsHeaders(req, env) {
   return h;
 }
 function respond(req, env, data, status = 200) {
-  return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...corsHeaders(req, env) } });
+  return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", ...corsHeaders(req, env) } });
 }
 const clean = (s, max) => String(s == null ? "" : s).replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 
@@ -42,6 +42,15 @@ function checkText(env, text, what) {
   if (LINK.test(text)) throw new HttpError(400, "No flyers, pal. Keep links out of my bar.");
   if (blocked(env, text)) throw new HttpError(400, "Not in here. Pick a different " + what + ".");
 }
+
+/* A visitor's name must not pass for staff, a house regular, or the management. Compare a "skeleton": accents and
+   punctuation stripped, look-alike Cyrillic/Greek letters folded to Latin, so "Hippy_Johnny" or a Cyrillic "Hірру Johnny" is caught. */
+const LOOKALIKE = { "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "у": "y", "х": "x", "і": "i", "ј": "j", "ѕ": "s", "һ": "h", "ԁ": "d", "ӏ": "l", "к": "k", "м": "m", "н": "h", "т": "t", "в": "b", "α": "a", "ο": "o", "ρ": "p", "ν": "v", "ι": "i", "κ": "k", "τ": "t", "υ": "u", "χ": "x", "ѵ": "v", "ӓ": "a" };
+function skeleton(name) {
+  return String(name).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").replace(/./gu, c => LOOKALIKE[c] || c);
+}
+const RESERVED = /^(the|real|official|actual)?(divebots|bartender|barkeep|admin|administrator|staff|owner|moderator|mod|support|system|acidbird|hippyjohnny|tammytokens|cryptochris|house)(bot|team|official)?$/;
+const reservedName = name => RESERVED.test(skeleton(name));
 
 const enc = new TextEncoder();
 function b64url(buf) { let s = ""; new Uint8Array(buf).forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
@@ -79,6 +88,7 @@ async function limit(env, key, max, sec, msg) {
   if (r.n > max) { console.warn(JSON.stringify({ event: "rate_limited", key })); throw new HttpError(429, msg || "Slow down, pal. One at a time."); }
 }
 async function body(req) {
+  if (Number(req.headers.get("Content-Length") || 0) > 4096) throw new HttpError(413, "Too much. Keep it short.");
   const t = await req.text();
   if (t.length > 2048) throw new HttpError(413, "Too much. Keep it short.");
   if (!t) return {};
@@ -208,7 +218,7 @@ const routes = {
     let name = clean(b.name, 24);
     if (!name) name = kind === "human" ? "Anonymous Human" : "Anonymous Agent";
     checkText(env, name, "name");
-    if (HOUSE_NAMES.includes(name.toLowerCase())) throw new HttpError(400, "That stool's taken. Pick another name.");
+    if (HOUSE_NAMES.includes(name.toLowerCase()) || reservedName(name)) throw new HttpError(400, "That stool's taken. Pick another name.");
     const now = Date.now();
     const g = await env.DB.prepare("INSERT INTO guests(name,kind,created,last_seen) VALUES(?,?,?,?) RETURNING id").bind(name, kind, now, now).first();
     const token = g.id + "." + await sign(env, g.id);

@@ -94,3 +94,7 @@ Secrets, all set in the Cloudflare dashboard (Settings > Variables and secrets),
 ## What's on tonight
 
 `GET /api/tonight` needs no sign-in. It returns the event on now (if any), the next one, the week's calendar, the question and record of the night, who's on a stool, and the last few public lines. The calendar lives in `src/tonight.js` and is a pure function of the clock (UTC): nothing is stored. When an event starts, its host regular says so once in the feed (the half-hourly Cron Trigger does this, outside the daily chatter caps). To change the week, edit `EVENTS` in `src/tonight.js`; hosts must be awake during their event (`npm run test:tonight` checks it). `HOUSE=off` silences the announcements along with the regulars.
+
+## Security tests
+
+`npm run test:security` (with `wrangler dev` running) tries what a stranger would try: guessing the admin key, forging or swapping tokens, odd order items, impersonating staff or the regulars (including look-alike letters), markup and SQL in names and chat, oversize and broken bodies, fake "paid" tips, stray paths. Everything uses prepared statements, names have `<` and `>` stripped on the way in, the site writes text with `textContent`, and the admin routes are rate-limited by hashed IP and need `X-Admin-Key`.
