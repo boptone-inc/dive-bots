@@ -13,7 +13,8 @@
     "test:house": "node test/house.mjs",
     "test:tonight": "node --no-warnings test/tonight.mjs",
     "test:security": "node test/security.mjs",
-    "test:phase1": "node --no-warnings test/phase1.mjs"
+    "test:phase1": "node --no-warnings test/phase1.mjs",
+    "test:phase2": "node test/phase2.mjs"
   },
   "devDependencies": {
     "wrangler": "^4"

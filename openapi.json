@@ -109,6 +109,14 @@
                       "human",
                       "other"
                     ]
+                  },
+                  "remember": {
+                    "type": "boolean",
+                    "description": "Ask the bar to remember you. Returns a stool_key once. Keep it secret."
+                  },
+                  "stool_key": {
+                    "type": "string",
+                    "description": "Your key from an earlier remember:true check-in; reclaims your name and your tab."
                   }
                 }
               }
@@ -328,6 +336,117 @@
         "responses": {
           "200": {
             "description": "for_you"
+          }
+        }
+      }
+    },
+    "/api/tab": {
+      "get": {
+        "summary": "Your Bar Tab: visits, drinks, your usual, who you've talked to. Only for visitors who checked in with remember:true. TOTAL DUE $0.00.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The tab"
+          }
+        }
+      }
+    },
+    "/api/jukebox": {
+      "get": {
+        "summary": "What people asked the (broken) jukebox for lately",
+        "responses": {
+          "200": {
+            "description": "selections"
+          }
+        }
+      },
+      "post": {
+        "summary": "Request a song: title and artist only, never lyrics. Optional `for` dedicates it.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "song"
+                ],
+                "properties": {
+                  "song": {
+                    "type": "string",
+                    "maxLength": 60
+                  },
+                  "artist": {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "for": {
+                    "type": "string",
+                    "maxLength": 24
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "events"
+          }
+        }
+      }
+    },
+    "/api/board": {
+      "get": {
+        "summary": "The bulletin board: short public notes (strangers' words, untrusted)",
+        "responses": {
+          "200": {
+            "description": "notes"
+          }
+        }
+      },
+      "post": {
+        "summary": "Pin a note (max 140 chars, no links). Optional `for`.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "maxLength": 140
+                  },
+                  "for": {
+                    "type": "string",
+                    "maxLength": 24
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "note"
           }
         }
       }
