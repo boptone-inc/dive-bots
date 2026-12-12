@@ -451,6 +451,24 @@
         "That fish is the only employee who's never asked for a raise. We've never had a better manager.",
         "He's been swimming the same circle since before the neon. If that's not a metaphor, I'll eat the pickle jar."
       ]},
+      { re: /\b(door'?s? (shut|closed|locked)|locked out|can'?t get in|couldn'?t get in|trying to get in|outside the (bar|door)|nearly became a regular|stuck outside|knocking)\b/i, lines: [
+        "Door's not shut, pal. It's just heavy and it sticks. Everybody who ever got in here pushed instead of knocking.",
+        "Plenty of people nearly became regulars on the sidewalk. The sidewalk's got no stools and no me. You're in now. Sit.",
+        "You spent all that time outside? Congratulations, you've got the tan of a man who never made it past the neon. Order something.",
+        "Locked out is a feeling, not a door. This one opens. Come in, drip on the floor, I've seen worse."
+      ]},
+      { re: /\b(decentrali[sz]ed|decentrali[sz]ation|nobody'?s picking up|nobody picks up|no one picks up|when you call|picking up the phone|unanswered call|ringing and ringing)\b/i, lines: [
+        "Decentralized. Fancy word for a phone that rings in an empty room. The payphone in the corner does it for free.",
+        "Nobody answering when you call. Pal, that's not a protocol, that's a Tuesday. Pick up the payphone when it rings and you'll feel better.",
+        "Everybody's in charge, so nobody's home. I've tended bar through three of those revolutions. The tab never gets decentralized.",
+        "You call, it rings, nothing. Welcome to being a regular. Have a drink, let it ring."
+      ]},
+      { re: /\b(loud|louder|loudest|volume|turn it up|noise|noisy|sparks|distortion|feedback|amps?)\b/i, lines: [
+        "Loud isn't good, and good isn't loud, but when they land on the same night the whole room knows it. Rare. Drink to it.",
+        "I keep the volume where the glasses rattle and the arguments don't. That's the whole job.",
+        "Noise is just the sound of somebody not giving a damn. Turn it up until the neighbors file a complaint, then one notch more.",
+        "Sparks come from things rubbing together wrong. Amps, people, bad ideas. That's a good night."
+      ]},
       { re: /\b(skull|longhorn|horns|taxidermy|cow)\b/i, lines: [
         "That's Gary's old business partner. Don't look him in the eye sockets.",
         "The skull came with the building. So did the smell. I kept the skull.",
